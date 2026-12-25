@@ -64,7 +64,7 @@ jobs:
           php-version: '8.1'
           coverage: none
           tools: composer:v2
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '20'
       - run: composer install --prefer-dist --no-progress --no-interaction
@@ -116,7 +116,7 @@ jobs:
       # vendor/ is gitignored and the plugin loads Core only through its Composer autoloader:
       # without it activation silently does nothing and bin/e2e-env.sh cannot see the schema option.
       - run: composer install --prefer-dist --no-progress --no-interaction
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '20'
           cache: npm

@@ -1,0 +1,301 @@
+name: CI
+
+on:
+  push:
+    # `main` is the private monorepo; `1.x` is the public repository's branch (ADR-123), and without
+    # it here the public push — including the nightly schedule's branch — would never run CI.
+    branches: [main, 1.x]
+    # No `paths-ignore` here on purpose: the public repository is an orphan tree pushed with
+    # `--force`, and GitHub cannot compute its changed files — an `on: push` workflow that filters on
+    # paths is then skipped entirely, so the public push would never run CI at all. A docs-only push
+    # therefore runs the fast legs too; after phase 2.6 they cost the public repo nothing (ADR-115 budget
+    # is no longer the binding constraint, docs/VPS-PLAN.md § CI budget).
+  pull_request:
+  workflow_dispatch:
+  # Nightly in the public repository (unlimited minutes): the fast legs plus the T12 matrix.
+  # The Sunday cron keeps the weekly slot for the same matrix job — its `if:` decides which.
+  schedule:
+    - cron: '0 3 * * *'
+    - cron: '0 4 * * 0'
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  # The private repository (no PUBLIC_TREE variable) runs only the fast legs on push/PR — static,
+  # security, arch+unit, coverage — because its 2 000 monthly minutes are a hard cap that cannot be
+  # bought (docs/VPS-PLAN.md § CI budget). The heavy legs (e2e, integration, nightly T12 compat) run
+  # in the public repository, where minutes are unlimited: every job below that carries
+  # `vars.PUBLIC_TREE == 'true'` is that split, and the nightly schedule skips the fast legs in the
+  # private repository for the same reason (docs/REPO-PLAN.md phase 2.6).
+  static:
+    name: static (phpstan 9 + wpcs)
+    if: github.event_name != 'schedule' || vars.PUBLIC_TREE == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: shivammathur/setup-php@4424c9aab975b57bd706ee5a39c6b4334d6e4f60 # 2.40.0
+        with:
+          php-version: '8.1'
+          coverage: none
+          tools: composer:v2
+      - run: composer install --prefer-dist --no-progress --no-interaction
+      - run: composer ci:static
+
+  mirror:
+    name: public mirror (no paid half in the public tree)
+    # ADR-116 §7.3 item 8 / §7.5 step 6. The public repository sets the variable PUBLIC_TREE=true; the
+    # private monorepo leaves it unset, so this job skips instead of failing on its own pro/ directory.
+    if: vars.PUBLIC_TREE == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - run: bin/public-tree-check.sh
+
+  security:
+    name: security (advisories + secrets)
+    if: github.event_name != 'schedule' || vars.PUBLIC_TREE == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          # The secret scan reads the object database, not the diff: a key committed once stays in the
+          # history even after it is deleted from HEAD (ADR-089).
+          fetch-depth: 0
+      - uses: shivammathur/setup-php@4424c9aab975b57bd706ee5a39c6b4334d6e4f60 # 2.40.0
+        with:
+          php-version: '8.1'
+          coverage: none
+          tools: composer:v2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '20'
+      - run: composer install --prefer-dist --no-progress --no-interaction
+      # Both audits fail the job on an advisory: PHP from the lock file, JavaScript from package-lock.
+      - run: composer audit --no-dev --locked
+      - run: npm audit --omit=dev
+      - name: gitleaks (secret scan)
+        run: |
+          version="8.30.1"
+          checksum="551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+          curl -sSfL -o gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v${version}/gitleaks_${version}_linux_x64.tar.gz"
+          echo "${checksum}  gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf gitleaks.tar.gz gitleaks
+          ./gitleaks detect --source . --config .gitleaks.toml --redact --no-banner --verbose
+
+  tests:
+    name: arch + unit (php ${{ matrix.php }})
+    if: github.event_name != 'schedule' || vars.PUBLIC_TREE == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.1', '8.2', '8.3', '8.4']
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: shivammathur/setup-php@4424c9aab975b57bd706ee5a39c6b4334d6e4f60 # 2.40.0
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: composer:v2
+      - run: composer install --prefer-dist --no-progress --no-interaction
+      - run: composer ci:arch
+      - run: composer test:unit
+
+  e2e:
+    name: e2e (axe + keyboard, wp latest)
+    # Heavy leg: public repository only (unlimited minutes) — phase 2.6.
+    if: vars.PUBLIC_TREE == 'true'
+    # Pinned, not ubuntu-latest: the stand installs php8.3 and MariaDB from the distro archives
+    # (bin/dev-php.sh, bin/dev-db.sh), and those packages are gone from later Ubuntu releases.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: shivammathur/setup-php@4424c9aab975b57bd706ee5a39c6b4334d6e4f60 # 2.40.0
+        with:
+          php-version: '8.3'
+          extensions: mysqli, pdo_mysql
+          coverage: none
+          tools: composer:v2
+      # vendor/ is gitignored and the plugin loads Core only through its Composer autoloader:
+      # without it activation silently does nothing and bin/e2e-env.sh cannot see the schema option.
+      - run: composer install --prefer-dist --no-progress --no-interaction
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '20'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run typecheck
+      # bin/e2e-env.sh provisions MariaDB and WordPress by itself: no root, no Docker, no services.
+      - run: npm run e2e
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: failure()
+        with:
+          name: playwright-report
+          path: |
+            test-results/
+            playwright-report/
+          retention-days: 7
+
+  integration:
+    name: integration (T6, real WP + real MySQL)
+    # Heavy leg: public repository only (unlimited minutes) — phase 2.6.
+    if: vars.PUBLIC_TREE == 'true'
+    # Same pin as e2e: the stand's toolchain (bin/dev-php.sh, bin/dev-db.sh) uses the distro's
+    # php8.3/MariaDB packages, which later Ubuntu releases no longer ship.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: shivammathur/setup-php@4424c9aab975b57bd706ee5a39c6b4334d6e4f60 # 2.40.0
+        with:
+          php-version: '8.3'
+          extensions: mysqli, pdo_mysql
+          coverage: none
+          tools: composer:v2
+      - run: composer install --prefer-dist --no-progress --no-interaction
+      # bin/wp-tests-env.sh would otherwise install its own hermetic PHP via bin/dev-php.sh, and that
+      # fetches distro packages (php8.3-cli …) a runner's newer apt mirror no longer carries: 404 and
+      # "FAIL cannot install the PHP toolchain". The PHP setup-php just installed has mysqli.
+      - run: echo "ANTISPAM_PHP_BIN=$(command -v php)" >> "$GITHUB_ENV"
+      # bin/wp-tests-env.sh provisions MariaDB, the WP test library (pinned to the core version) and
+      # the polyfills by itself: no root, no Docker, no services.
+      - run: composer test:int
+        env:
+          WP_TESTS_DB_NAME: wordpress_tests
+      # Same suite on a network: per-site tables, isolation between sites, uninstall across the
+      # network. Own database, because a network install writes extra tables.
+      - run: composer test:int:ms
+        env:
+          WP_TESTS_DB_NAME: wordpress_tests_ms
+
+  coverage:
+    name: coverage (src/Core >= 90%)
+    if: github.event_name != 'schedule' || vars.PUBLIC_TREE == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: shivammathur/setup-php@4424c9aab975b57bd706ee5a39c6b4334d6e4f60 # 2.40.0
+        with:
+          php-version: '8.3'
+          coverage: xdebug
+          tools: composer:v2
+      - run: composer install --prefer-dist --no-progress --no-interaction
+      - run: composer test:coverage
+      # Enforcement of the threshold lands with stage S6 (mutation + coverage gate).
+
+  # T12 — compatibility matrix (docs/TESTING.md T12, S7): PHP x WP x multisite x MySQL/MariaDB.
+  # Nightly in the public repository (unlimited minutes), on demand everywhere, or by putting
+  # [matrix] in a commit message — 14 legs nightly was ~490 of the private 2 000 monthly minutes.
+  # Every leg installs WordPress from scratch, activates the *packaged* plugin (vendor/psr
+  # included) and runs docs/examples/wp-smoke.php.
+  compatibility:
+    name: compat php${{ matrix.php }} wp${{ matrix.wp }} ${{ matrix.db }} ${{ matrix.multisite }}
+    if: vars.PUBLIC_TREE == 'true' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[matrix]'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.1', '8.3']
+        wp: ['6.4', 'latest']
+        db: ['mysql', 'mariadb']
+        multisite: [single, multisite]
+        exclude:
+          # One leg per axis pair is enough for the min-PHP/max-WP corner; the full cross is 16 legs.
+          - php: '8.3'
+            wp: '6.4'
+            db: 'mariadb'
+            multisite: multisite
+    services:
+      db:
+        image: ${{ matrix.db == 'mariadb' && 'mariadb:10.11' || 'mysql:8.0' }}
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: wordpress
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -proot --silent"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: shivammathur/setup-php@4424c9aab975b57bd706ee5a39c6b4334d6e4f60 # 2.40.0
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: composer:v2, wp-cli
+      - name: Build the shippable package
+        run: |
+          composer install --prefer-dist --no-progress --no-interaction
+          bin/build-package.sh --out "$RUNNER_TEMP/dist"
+      - name: Install WordPress
+        env:
+          WP_PATH: ${{ runner.temp }}/wp
+          WP_URL: http://localhost:8080
+        run: |
+          set -euo pipefail
+          if [ '${{ matrix.wp }}' = 'latest' ]; then
+            wp core download --path="$WP_PATH"
+          else
+            wp core download --path="$WP_PATH" --version='${{ matrix.wp }}'
+          fi
+          wp config create --path="$WP_PATH" --dbname=wordpress --dbuser=root --dbpass=root \
+            --dbhost=127.0.0.1:3306 --skip-check
+          wp config set WP_DEBUG true --raw --path="$WP_PATH"
+          wp config set WP_DEBUG_LOG true --raw --path="$WP_PATH"
+          if [ '${{ matrix.multisite }}' = 'multisite' ]; then
+            wp core multisite-install --path="$WP_PATH" --url="$WP_URL" --title="T12" \
+              --admin_user=admin --admin_password=password --admin_email=t12@example.test --skip-email
+          else
+            wp core install --path="$WP_PATH" --url="$WP_URL" --title="T12" \
+              --admin_user=admin --admin_password=password --admin_email=t12@example.test --skip-email
+          fi
+      - name: Activate the packaged plugin
+        env:
+          WP_PATH: ${{ runner.temp }}/wp
+        run: |
+          set -euo pipefail
+          mkdir -p "$WP_PATH/wp-content/plugins/lean-antispam"
+          unzip -q "$(ls "$RUNNER_TEMP"/dist/lean-antispam-*.zip | head -1)" -d "$WP_PATH/wp-content/plugins/lean-antispam"
+          # The package must be self-sufficient: no composer install after unpacking.
+          test -f "$WP_PATH/wp-content/plugins/lean-antispam/vendor/autoload.php"
+          # The manifest stays (Plugin Check wants it next to vendor/, ADR-041); the lock file does not.
+          test -f "$WP_PATH/wp-content/plugins/lean-antispam/composer.json"
+          test ! -e "$WP_PATH/wp-content/plugins/lean-antispam/composer.lock"
+          if [ '${{ matrix.multisite }}' = 'multisite' ]; then
+            wp plugin activate --network lean-antispam --path="$WP_PATH"
+            # A network-activated plugin is not in the site's `active_plugins`, so the site-scoped
+            # listing below would report it as inactive and fail every multisite leg.
+            wp plugin is-active --network lean-antispam --path="$WP_PATH"
+          else
+            wp plugin activate lean-antispam --path="$WP_PATH"
+            wp plugin is-active lean-antispam --path="$WP_PATH"
+          fi
+      - name: Smoke (guards, decision log, datasets, REST, uninstall path)
+        env:
+          WP_PATH: ${{ runner.temp }}/wp
+        run: wp eval-file docs/examples/wp-smoke.php --path="$WP_PATH"
+      - name: No PHP notices, warnings or deprecations in debug.log
+        env:
+          WP_PATH: ${{ runner.temp }}/wp
+        run: |
+          log="$WP_PATH/wp-content/debug.log"
+          if [ -f "$log" ] && [ -s "$log" ]; then
+            printf 'PHP diagnostics written during the run:\n' >&2
+            head -40 "$log" >&2
+            exit 1
+          fi

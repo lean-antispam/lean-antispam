@@ -1,0 +1,86 @@
+<?php
+/**
+ * PHPStan stubs for WP-CLI, which is only present at runtime on a box that has it (ADR-099).
+ *
+ * Not autoloaded and never shipped: `phpstan.neon` lists it under `stubFiles`, so the analysis knows
+ * the two symbols the plugin touches and stops reporting "unknown class WP_CLI". The `@return never`
+ * on `error()` is the part that matters — it is what lets the output port promise "failure() stops".
+ *
+ * Bracketed namespaces on purpose: a file that mixes a global declaration with a named namespace is a
+ * parse error ("Namespace declaration statement has to be the very first statement").
+ *
+ * @package AntiSpam\Tests
+ */
+
+declare( strict_types = 1 );
+
+namespace {
+
+	/**
+	 * Static façade WP-CLI defines at runtime.
+	 */
+	class WP_CLI {
+
+		/**
+		 * Prints an error and exits with a non-zero status.
+		 *
+		 * @param string $message Message.
+		 * @return never
+		 */
+		public static function error( string $message ) {
+			throw new \RuntimeException( $message );
+		}
+
+		/**
+		 * Prints a plain line.
+		 *
+		 * @param string $message Message.
+		 * @return void
+		 */
+		public static function log( string $message ): void {
+		}
+
+		/**
+		 * Prints a success line.
+		 *
+		 * @param string $message Message.
+		 * @return void
+		 */
+		public static function success( string $message ): void {
+		}
+
+		/**
+		 * Prints a warning.
+		 *
+		 * @param string $message Message.
+		 * @return void
+		 */
+		public static function warning( string $message ): void {
+		}
+
+		/**
+		 * Registers a command.
+		 *
+		 * @param string                       $name Command name.
+		 * @param class-string|object|callable $command Handler.
+		 * @param array<string,mixed>          $args Optional command arguments.
+		 * @return void
+		 */
+		public static function add_command( string $name, $command, array $args = array() ): void {
+		}
+	}
+}
+
+namespace WP_CLI\Utils {
+
+	/**
+	 * Formats rows as a table, CSV or JSON.
+	 *
+	 * @param string                           $format Output format.
+	 * @param list<array<string,mixed>>|object $items Rows.
+	 * @param array<int,string>|string         $fields Field order.
+	 * @return void
+	 */
+	function format_items( string $format, $items, $fields ): void {
+	}
+}

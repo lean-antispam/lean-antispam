@@ -1,0 +1,9 @@
+{
+    "ham": 2500,
+    "ham_flagged": 0,
+    "spam": 2500,
+    "spam_flagged": 2500,
+    "false_positive_rate": 0,
+    "recall": 1,
+    "avg_score": 47.53
+}

@@ -1,0 +1,80 @@
+{
+    "CacheInterface": [],
+    "ChallengeVerifierInterface": [
+        "accepts():bool"
+    ],
+    "CustomListInterface": [
+        "allows(Submission$submission):bool",
+        "denies(Submission$submission):array"
+    ],
+    "DatasetProviderInterface": [
+        "version(DatasetId$id):DatasetVersion",
+        "has(DatasetId$id,Subject$subject):bool",
+        "entries(DatasetId$id):iterable"
+    ],
+    "DetectorInterface": [
+        "key():DetectorKey",
+        "supports(SubmissionKind$kind):bool",
+        "inspect(Submission$submission,Context$context):Detection"
+    ],
+    "DnsResolverInterface": [
+        "mx(string$domain):DnsAnswer"
+    ],
+    "EventDispatcherInterface": [
+        "dispatch(string$event,array$payload=array()):void"
+    ],
+    "HistorySourceInterface": [
+        "kinds():array",
+        "page(HistoryKind$kind,?int$after,int$limit):HistorySlice",
+        "estimate(HistoryKind$kind):int"
+    ],
+    "LicenseProviderInterface": [
+        "entitlement():Entitlement"
+    ],
+    "MigrationInterface": [
+        "version():int",
+        "up():void",
+        "down():void"
+    ],
+    "PipelineInterface": [
+        "process(Submission$submission,Context$context):Decision",
+        "detectorKeys():array"
+    ],
+    "PrivacyEraserInterface": [
+        "erase(string$email):int"
+    ],
+    "PrivacyExporterInterface": [
+        "export(string$email):array"
+    ],
+    "RandomInterface": [
+        "bytes(int$length):string"
+    ],
+    "RateLimiterInterface": [
+        "consume(RateLimitKey$key,RateLimitPolicy$policy):RateLimitResult",
+        "peek(RateLimitKey$key,RateLimitPolicy$policy):RateLimitResult"
+    ],
+    "ReputationProviderInterface": [
+        "hashCode():string",
+        "lookup(IpAddress$ip,?EmailAddress$email=null):Result"
+    ],
+    "SettingsRepositoryInterface": [
+        "get(SettingKey$key):SettingValue",
+        "set(SettingKey$key,SettingValue$value):void",
+        "revision():int"
+    ],
+    "StrikeLedgerInterface": [
+        "strikes(Subject$subject,int$window_seconds):int",
+        "repeats(string$fingerprint,int$window_seconds):int"
+    ],
+    "SuppressionStoreInterface": [
+        "isSuppressed(Subject$subject,Context$context):bool",
+        "suppress(Subject$subject,Context$context,Reason$reason):void"
+    ],
+    "TelemetryInterface": [
+        "isEnabled():bool",
+        "record(TelemetryEvent$event):void"
+    ],
+    "TranslatorInterface": [
+        "t(string$key,array$args=array()):string"
+    ]
+}

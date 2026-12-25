@@ -1,0 +1,508 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"X-Domain: lean-antispam\n"
+
+msgid "Lean Anti-Spam"
+msgstr "Lean Anti-Spam"
+
+msgid "https://github.com/masteritua/lean-antispam"
+msgstr "https://github.com/masteritua/lean-antispam"
+
+msgid "Local-first anti-spam for WordPress: honeypot, timing, rate limits and bundled datasets. No cloud calls, no API key, no visitor data leaves the site."
+msgstr "Antispam local para WordPress: honeypot, tiempo de relleno, límites de peticiones y conjuntos de datos incluidos. Sin llamadas a la nube, sin clave de API, ningún dato del visitante sale del sitio."
+
+msgid "Local Spam"
+msgstr "Local Spam"
+
+msgid "https://github.com/masteritua"
+msgstr "https://github.com/masteritua"
+
+msgid "Lean Anti-Spam Pro needs the free Lean Anti-Spam plugin: install and activate it to use your licence."
+msgstr "Lean Anti-Spam Pro necesita el plugin gratuito Lean Anti-Spam: instálalo y actívalo para usar tu clave."
+
+msgid "Anti-spam decisions"
+msgstr "Decisiones antispam"
+
+msgid "Hashed identifier"
+msgstr "Identificador con hash"
+
+msgid "Stored records"
+msgstr "Registros guardados"
+
+msgid "This request was blocked."
+msgstr "Esta petición fue bloqueada."
+
+msgid "Anti-Spam"
+msgstr "Anti-Spam"
+
+msgid "Local-first spam protection. No data leaves this site."
+msgstr "Protección antispam local. Ningún dato sale de este sitio."
+
+msgid "When the remote service is unavailable"
+msgstr "Cuando el servicio remoto no está disponible"
+
+msgid "Let submissions through (recommended)"
+msgstr "Dejar pasar los envíos (recomendado)"
+
+msgid "Hold submissions for review"
+msgstr "Retener los envíos para revisión"
+
+msgid "Block threshold"
+msgstr "Umbral de bloqueo"
+
+msgid "Hold orders scoring at least"
+msgstr "Retener pedidos con puntuación de al menos"
+
+msgid "Review threshold"
+msgstr "Umbral de revisión"
+
+msgid "Challenge threshold"
+msgstr "Umbral de reto"
+
+msgid "Remote lookup timeout (ms)"
+msgstr "Tiempo de espera de la consulta remota (ms)"
+
+msgid "Reputation cache lifetime (s)"
+msgstr "Vida de la caché de reputación (s)"
+
+msgid "Reputation API key (optional)"
+msgstr "Clave de API de reputación (opcional)"
+
+msgid "Usage counters"
+msgstr "Contadores de uso"
+
+msgid "Opt-in, local only: this version sends nothing anywhere. Counted: the events listed below — no IP address, email address, comment text, user agent or site URL is ever stored with them. Switching the option off deletes them."
+msgstr "Con consentimiento, solo local: esta versión no envía nada a ningún sitio. Se cuentan los eventos de abajo: nunca se guarda con ellos la dirección IP, el correo, el texto del comentario, el agente de usuario ni la URL del sitio. Desactivar la opción los borra."
+
+msgid "Record anonymous usage counters on this site"
+msgstr "Registrar contadores de uso anónimos en este sitio"
+
+msgid "activation — that the plugin was switched on, counted once per activation"
+msgstr "activación — que el plugin se activó, contada una vez por activación"
+
+msgid "trial start — that the 14-day trial was begun, counted once, with the plan it unlocks"
+msgstr "inicio de prueba — que se inició la prueba de 14 días, contada una vez, con el plan que desbloquea"
+
+msgid "plan change — that the plan in force changed (for example free to paid, or paid to free), with the two plan names and no account detail"
+msgstr "cambio de plan — que cambió el plan vigente (por ejemplo de gratis a pago, o al contrario), con los dos nombres de plan y sin datos de cuenta"
+
+msgid "licence rejected — that a key did not verify, or that the public key file on this site is not the one this build was published with, counted once per request"
+msgstr "licencia rechazada: que una clave no se pudo verificar o que el archivo de clave pública de este sitio no es el de esta compilación, contado una vez por petición"
+
+msgid "Pause logins from one address after 10 failed attempts in 10 minutes"
+msgstr "Pausar los accesos desde una dirección tras 10 intentos fallidos en 10 minutos"
+
+msgid "Keep the decision log for (days)"
+msgstr "Conservar el registro de decisiones (días)"
+
+msgid "Refused before the page (30 days)"
+msgstr "Rechazado antes de la página (30 días)"
+
+msgid "Would have been refused (30 days)"
+msgstr "Se habría rechazado (30 días)"
+
+msgid "Crawlers refused"
+msgstr "Rastreadores rechazados"
+
+msgid "Estimated bytes never sent"
+msgstr "Bytes estimados nunca enviados"
+
+msgid "Counting"
+msgstr "Recuento"
+
+msgid "exact (object cache)"
+msgstr "exacto (caché de objetos)"
+
+msgid "sampled (no object cache)"
+msgstr "por muestreo (sin caché de objetos)"
+
+msgid "Early layer policy (Studio and Agency)"
+msgstr "Política de la capa temprana (Studio y Agency)"
+
+msgid "One JSON document: per-route request windows, addresses and networks you always refuse, addresses you always trust, and the crawlers you want to keep out. Leave it empty to keep the defaults. The same document travels through wp antispam policy export and import, so one site can configure the rest."
+msgstr "Un documento JSON: ventanas de peticiones por ruta, direcciones y redes que siempre rechazas, direcciones en las que siempre confías y los rastreadores que quieres dejar fuera. Déjalo vacío para mantener los valores por defecto. El mismo documento viaja con wp antispam policy export e import, así un sitio configura el resto."
+
+msgid "Example: {\"hardMode\":false,\"routes\":[{\"path\":\"/checkout\",\"limit\":5,\"window\":60}],\"ips\":[\"203.0.113.0/24\"],\"allowIps\":[\"198.51.100.7\"],\"bots\":{\"deny\":[\"bytespider\"]}}"
+msgstr "Ejemplo: {\"hardMode\":false,\"routes\":[{\"path\":\"/checkout\",\"limit\":5,\"window\":60}],\"ips\":[\"203.0.113.0/24\"],\"allowIps\":[\"198.51.100.7\"],\"bots\":{\"deny\":[\"bytespider\"]}}"
+
+msgid "That policy was not applied: the previous one is still in force. Reason"
+msgstr "Esa política no se aplicó: la anterior sigue vigente. Motivo"
+
+msgid "Also refuse a client that sends too many requests (deny instead of only logging)"
+msgstr "Rechazar también al cliente que envía demasiadas peticiones (rechazar en lugar de solo registrar)"
+
+msgid "Counts requests that change something — a comment, a registration, a checkout — per address, and refuses the ones over the limit with a 429 and a Retry-After. Off by default: a shared address (an office, a phone network, a school) can look like a flood. While it is off, the count is still written to the log, so you can see what would have happened."
+msgstr "Cuenta las peticiones que cambian algo — un comentario, un registro, un checkout — por dirección, y rechaza las que superan el límite con un 429 y un Retry-After. Desactivado por defecto: una dirección compartida (una oficina, una red móvil, una escuela) puede parecer una avalancha. Mientras está desactivado, el recuento se sigue registrando, para que veas qué habría pasado."
+
+msgid "Requests allowed per window"
+msgstr "Peticiones permitidas por ventana"
+
+msgid "Window length in seconds"
+msgstr "Duración de la ventana en segundos"
+
+msgid "Refuse known hostile addresses before the page is built"
+msgstr "Rechazar direcciones hostiles conocidas antes de construir la página"
+
+msgid "Requests that change something — a comment, a registration, a checkout — are refused with a 403 when the address is on the signed list. Normal page views, signed-in visitors and the login screen are never touched. Turn this off if a real customer is caught: the decision is still recorded, nothing is blocked."
+msgstr "Las peticiones que cambian algo — un comentario, un registro, un checkout — se rechazan con un 403 cuando la dirección está en la lista firmada. Las visitas normales, los usuarios identificados y la pantalla de acceso nunca se tocan. Desactívalo si se atrapa a un cliente real: la decisión se sigue registrando, nada se bloquea."
+
+msgid "Dry run: record what would have happened, block nothing"
+msgstr "Modo de prueba: registrar qué habría pasado, no bloquear nada"
+
+msgid "Every decision is still scored and logged, and the log shows what the thresholds wanted. Nothing is blocked, held or challenged while this is on — useful for a first week, or before tightening the thresholds."
+msgstr "Cada decisión se sigue puntuando y registrando, y el registro muestra qué querían los umbrales. Nada se bloquea, retiene ni reta mientras está activo: útil la primera semana o antes de endurecer los umbrales."
+
+msgid "dry run — would have been %action%"
+msgstr "modo de prueba — habría sido %action%"
+
+msgid "Anti-Spam lists"
+msgstr "Listas de Anti-Spam"
+
+msgid "Your own allow and deny lists"
+msgstr "Tus propias listas de permitidos y bloqueados"
+
+msgid "Patterns you write yourself, checked before the heuristics: an allow match is never scored again, a deny match blocks on its own. Use * for any run of characters and ? for one."
+msgstr "Patrones que escribes tú, comprobados antes de las heurísticas: una coincidencia de permiso nunca se vuelve a puntuar, una de bloqueo bloquea por sí sola. Usa * para cualquier secuencia de caracteres y ? para uno."
+
+msgid "%used% patterns stored."
+msgstr "%used% patrones guardados."
+
+msgid "%used% of %limit% patterns stored."
+msgstr "%used% de %limit% patrones guardados."
+
+msgid "List"
+msgstr "Lista"
+
+msgid "Matches"
+msgstr "Coincidencias"
+
+msgid "Pattern"
+msgstr "Patrón"
+
+msgid "Remove"
+msgstr "Quitar"
+
+msgid "Deny (block)"
+msgstr "Bloquear (deny)"
+
+msgid "Allow (never touch)"
+msgstr "Permitir (no tocar nunca)"
+
+msgid "Email address"
+msgstr "Dirección de correo"
+
+msgid "Email domain"
+msgstr "Dominio de correo"
+
+msgid "IP address"
+msgstr "Dirección IP"
+
+msgid "User agent"
+msgstr "Agente de usuario"
+
+msgid "Add a pattern"
+msgstr "Añadir un patrón"
+
+msgid "Add"
+msgstr "Añadir"
+
+msgid "Import CSV"
+msgstr "Importar CSV"
+
+msgid "One entry per line: list,kind,pattern — for example deny,email,*@spam.example. Lines starting with # are ignored, and an entry that already exists is skipped."
+msgstr "Una entrada por línea: lista,tipo,patrón — por ejemplo deny,email,*@spam.example. Las líneas que empiezan por # se ignoran y una entrada que ya existe se omite."
+
+msgid "Import"
+msgstr "Importar"
+
+msgid "No patterns yet."
+msgstr "Aún no hay patrones."
+
+msgid "Pattern added."
+msgstr "Patrón añadido."
+
+msgid "Pattern removed."
+msgstr "Patrón eliminado."
+
+msgid "Nothing was changed: the pattern was invalid or already in the list."
+msgstr "No se cambió nada: el patrón no era válido o ya estaba en la lista."
+
+msgid "Import finished."
+msgstr "Importación terminada."
+
+msgid "The list is full for this plan. Nothing was lost; remove a pattern or move to a plan without a limit."
+msgstr "La lista está llena para este plan. No se perdió nada; quita un patrón o pasa a un plan sin límite."
+
+msgid "You are not allowed to change these lists."
+msgstr "No tienes permiso para cambiar estas listas."
+
+msgid "Your own allow and deny lists are part of the paid plans. Nothing was changed."
+msgstr "Tus propias listas de permitidos y bloqueados forman parte de los planes de pago. No se cambió nada."
+
+msgid "Anti-Spam log"
+msgstr "Registro de Anti-Spam"
+
+msgid "Decision log"
+msgstr "Registro de decisiones"
+
+msgid "Every submission with its score and the reasons behind the chosen action. Subjects are stored as salted hashes — no comment text, email address or IP is kept."
+msgstr "Cada envío con su puntuación y los motivos de la acción elegida. Los sujetos se guardan como hashes con sal: no se conserva el texto del comentario, el correo ni la IP."
+
+msgid "No decisions recorded yet."
+msgstr "Aún no hay decisiones registradas."
+
+msgid "When"
+msgstr "Cuándo"
+
+msgid "Entry point"
+msgstr "Punto de entrada"
+
+msgid "Action"
+msgstr "Acción"
+
+msgid "Score"
+msgstr "Puntuación"
+
+msgid "Reasons"
+msgstr "Motivos"
+
+msgid "Allow list"
+msgstr "Lista de permitidos"
+
+msgid "Never touch this client"
+msgstr "No tocar nunca a este cliente"
+
+msgid "One click adds the hashed subject to the allow list, so it is never scored again."
+msgstr "Un clic añade el sujeto con hash a la lista de permitidos, así nunca se vuelve a puntuar."
+
+msgid "Client added to the allow list."
+msgstr "Cliente añadido a la lista de permitidos."
+
+msgid "What the log adds up to"
+msgstr "Qué suma el registro"
+
+msgid "Aggregates over the last %days% days: no extra storage, the same decisions counted a second way."
+msgstr "Agregados de los últimos %days% días: sin almacenamiento extra, las mismas decisiones contadas de otra forma."
+
+msgid "Actions"
+msgstr "Acciones"
+
+msgid "Top reasons"
+msgstr "Motivos más frecuentes"
+
+msgid "Per day"
+msgstr "Por día"
+
+msgid "Nothing recorded in this period."
+msgstr "No se registró nada en este periodo."
+
+msgid "You are not allowed to change the allow list."
+msgstr "No tienes permiso para cambiar la lista de permitidos."
+
+msgid "The one-click allow list is part of the suppression workflow plan. Nothing was changed."
+msgstr "La lista de permitidos en un clic forma parte del plan con flujo de supresión. No se cambió nada."
+
+msgid "Decision log export"
+msgstr "Exportación del registro de decisiones"
+
+msgid "Download the decision log (CSV)"
+msgstr "Descargar el registro de decisiones (CSV)"
+
+msgid "Timestamps, entry points, actions, scores, reasons and hashed subjects — never comment text, email addresses or IP addresses."
+msgstr "Marcas de tiempo, puntos de entrada, acciones, puntuaciones, motivos y sujetos con hash: nunca el texto de los comentarios, las direcciones de correo ni las IP."
+
+msgid "Download fresher spam lists when they are published"
+msgstr "Descargar listas de spam más recientes cuando se publiquen"
+
+msgid "Opt-in: the site fetches the published list and sends nothing but the plugin version. Every file is checked against its published sha256 before it replaces the bundled one, and a failed check keeps the list you already have."
+msgstr "Con consentimiento: el sitio descarga la lista publicada y solo envía la versión del plugin. Cada archivo se comprueba con su sha256 publicado antes de sustituir el incluido, y una comprobación fallida conserva la lista que ya tienes."
+
+msgid "Plan and licence"
+msgstr "Plan y licencia"
+
+msgid "A licence key unlocks optional extras. It is verified on this site — nothing is sent anywhere, and spam protection works without a key."
+msgstr "Una clave de licencia desbloquea extras opcionales. Se verifica en este sitio: nada se envía a ningún lugar y la protección antispam funciona sin clave."
+
+msgid "Licence key"
+msgstr "Clave de licencia"
+
+msgid "No licence installed — the Free plan."
+msgstr "No hay licencia instalada: plan Free."
+
+msgid "That key is not valid. Check that you pasted all of it; the previous key, if any, was kept."
+msgstr "Esa clave no es válida. Comprueba que la pegaste entera; la clave anterior, si había, se conservó."
+
+msgid "The licence public key on this site is not the one this build was published with, so no key can be checked. Reinstall the plugin from the official archive."
+msgstr "El archivo de clave pública de licencia de este sitio no es el de esta compilación, así que no se puede verificar ninguna clave. Reinstala el plugin desde el archivo oficial."
+
+msgid "Active: %plan% plan."
+msgstr "Activo: plan %plan%."
+
+msgid "Trial: %plan% plan, %days% days left."
+msgstr "Prueba: plan %plan%, quedan %days% días."
+
+msgid "The 14-day trial has ended — the Free plan. Spam protection is unchanged."
+msgstr "La prueba de 14 días ha terminado: plan Free. La protección antispam no cambia."
+
+msgid "Start the 14-day trial (no card, every extra included)"
+msgstr "Empezar la prueba de 14 días (sin tarjeta, con todos los extras)"
+
+msgid "Expired: the %plan% plan is no longer active. Extras are off, spam protection is unchanged."
+msgstr "Caducada: el plan %plan% ya no está activo. Los extras están desactivados, la protección antispam no cambia."
+
+msgid "This key was refunded or revoked. Extras are off, spam protection is unchanged. If you bought it again, paste the new key."
+msgstr "Esta clave se reembolsó o se revocó. Los extras están desactivados, la protección antispam no cambia. Si la has vuelto a comprar, pega la nueva clave."
+
+msgid "Dataset refresh: %recurrence%."
+msgstr "Actualización de conjuntos de datos: %recurrence%."
+
+msgid "Sites: %used% of %limit%."
+msgstr "Sitios: %used% de %limit%."
+
+msgid "Sites: %used% of %limit% — this network is over the licence budget. Extras stay on; nothing was switched off, because only the vendor can count your other installs."
+msgstr "Sitios: %used% de %limit%: esta red supera el presupuesto de la licencia. Los extras siguen activos; nada se desactivó, porque solo el proveedor puede contar tus otras instalaciones."
+
+msgid "Recorded so far"
+msgstr "Registrado hasta ahora"
+
+msgid "Nothing recorded yet."
+msgstr "Aún no hay nada registrado."
+
+msgid "Save changes"
+msgstr "Guardar cambios"
+
+msgid "You are not allowed to change these settings."
+msgstr "No tienes permiso para cambiar estos ajustes."
+
+msgid "Your submission was blocked as spam."
+msgstr "Tu envío se bloqueó como spam."
+
+msgid "We could not verify this order. Please try again or contact us."
+msgstr "No pudimos verificar este pedido. Inténtalo de nuevo o contáctanos."
+
+msgid "You are not allowed to do that."
+msgstr "No tienes permiso para hacer eso."
+
+msgid "That email address is not valid."
+msgstr "Esa dirección de correo no es válida."
+
+msgid "Too many requests. Please try again in a minute."
+msgstr "Demasiadas peticiones. Inténtalo de nuevo en un minuto."
+
+msgid "Too many login attempts from your address. Please wait a few minutes and try again."
+msgstr "Demasiados intentos de acceso desde tu dirección. Espera unos minutos e inténtalo de nuevo."
+
+msgid "Held for review by Anti-Spam: score %score%. The reasons are in the decision log; approve or cancel the order as usual."
+msgstr "Retenido para revisión por Anti-Spam: puntuación %score%. Los motivos están en el registro de decisiones; aprueba o cancela el pedido como siempre."
+
+msgid "You are not allowed to download the decision log."
+msgstr "No tienes permiso para descargar el registro de decisiones."
+
+msgid "The CSV export is part of the extended retention plan. Nothing was lost: the log is still kept for the days shown on this screen."
+msgstr "La exportación CSV forma parte del plan con retención ampliada. No se perdió nada: el registro se conserva por los días que muestra esta pantalla."
+
+msgid "Existing spam"
+msgstr "Spam existente"
+
+msgid "Anti-Spam cleanup"
+msgstr "Limpieza de Anti-Spam"
+
+msgid "Check what was on this site before the plugin was installed. Nothing is changed here: this screen only lists what looks like spam and why."
+msgstr "Comprueba qué había en este sitio antes de instalar el plugin. Aquí no se cambia nada: esta pantalla solo lista lo que parece spam y por qué."
+
+msgid "Scanned %scanned%."
+msgstr "%scanned% analizados."
+
+msgid "About %total% rows in this history."
+msgstr "Unas %total% filas en este historial."
+
+msgid "%blocked% look like spam."
+msgstr "%blocked% parecen spam."
+
+msgid "Scan the next 100"
+msgstr "Analizar las siguientes 100"
+
+msgid "Start over"
+msgstr "Empezar de nuevo"
+
+msgid "Nothing scanned yet. Press the button above to read the first hundred rows."
+msgstr "Aún no se ha analizado nada. Pulsa el botón de arriba para leer las primeras cien filas."
+
+msgid "Object"
+msgstr "Objeto"
+
+msgid "Kind"
+msgstr "Tipo"
+
+msgid "Clean up what the scan found"
+msgstr "Limpiar lo que encontró el análisis"
+
+msgid "%count% rows are waiting for a decision."
+msgstr "%count% filas esperan una decisión."
+
+msgid "Spam and trash are reversible: spam can be undone from the comments screen, trash waits in the WordPress trash. Delete is permanent."
+msgstr "Spam y papelera son reversibles: el spam se puede deshacer desde la pantalla de comentarios y la papelera espera en la de WordPress. Borrar es permanente."
+
+msgid "Mark as spam"
+msgstr "Marcar como spam"
+
+msgid "Move to trash"
+msgstr "Mover a la papelera"
+
+msgid "Delete permanently"
+msgstr "Borrar permanentemente"
+
+msgid "Bulk cleanup is part of the Solo, Studio and Agency plans. Nothing was changed."
+msgstr "La limpieza masiva forma parte de los planes Solo, Studio y Agency. No se cambió nada."
+
+msgid "What this site is doing"
+msgstr "Qué está haciendo este sitio"
+
+msgid "One glance: the version that is running, the datasets it has, and what the engine decided in the last thirty days. The same numbers `wp antispam status` prints."
+msgstr "De un vistazo: la versión en marcha, los conjuntos de datos que tiene y qué decidió el motor en los últimos treinta días. Las mismas cifras que imprime `wp antispam status`."
+
+msgid "Field"
+msgstr "Campo"
+
+msgid "Value"
+msgstr "Valor"
+
+msgid "Plugin version"
+msgstr "Versión del plugin"
+
+msgid "Database schema"
+msgstr "Esquema de la base de datos"
+
+msgid "Dataset files"
+msgstr "Archivos de conjuntos de datos"
+
+msgid "Mode"
+msgstr "Modo"
+
+msgid "On provider failure"
+msgstr "Si falla el proveedor"
+
+msgid "Log kept for (days)"
+msgstr "Registro conservado (días)"
+
+msgid "Decisions in 30 days"
+msgstr "Decisiones en 30 días"
+
+msgid "Fail-open events in 30 days"
+msgstr "Eventos fail-open en 30 días"
+
+msgid "Last decision"
+msgstr "Última decisión"
+
+msgid "Enforce"
+msgstr "Aplicar"
+
+msgid "Observe only (dry run)"
+msgstr "Solo observar (modo de prueba)"
+
+msgid "Nothing yet"
+msgstr "Nada todavía"
+

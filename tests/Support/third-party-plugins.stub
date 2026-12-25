@@ -1,0 +1,330 @@
+<?php
+/**
+ * PHPStan stubs for the third-party plugins the integration suite exercises (GAP-2/GAP-3).
+ *
+ * They are not dependencies: WooCommerce, Contact Form 7 and WPForms are installed in the test
+ * WordPress, never in the plugin. `phpstan.neon` lists this under `scanFiles` so the analysis knows
+ * the handful of symbols the tests touch (the same reason `wp-cli.stub` exists) — not autoloaded and
+ * never shipped.
+ *
+ * @package AntiSpam\Tests
+ */
+
+declare( strict_types = 1 );
+
+namespace {
+
+	/**
+	 * WooCommerce order.
+	 */
+	class WC_Order {
+
+		/**
+		 * Order id.
+		 *
+		 * @return int
+		 */
+		public function get_id(): int {
+			return 0;
+		}
+
+		/**
+		 * Order status without the `wc-` prefix.
+		 *
+		 * @return string
+		 */
+		public function get_status(): string {
+			return '';
+		}
+
+		/**
+		 * Billing address.
+		 *
+		 * @return string
+		 */
+		public function get_billing_email(): string {
+			return '';
+		}
+
+		/**
+		 * Sets the billing address.
+		 *
+		 * @param string $email Address.
+		 * @return void
+		 */
+		public function set_billing_email( string $email ): void {
+		}
+
+		/**
+		 * Sets the order total.
+		 *
+		 * @param string $total Total.
+		 * @return void
+		 */
+		public function set_total( string $total ): void {
+		}
+
+		/**
+		 * Persists the order.
+		 *
+		 * @return int
+		 */
+		public function save(): int {
+			return 0;
+		}
+	}
+
+	/**
+	 * WooCommerce session store.
+	 */
+	class WC_Session_Handler {
+
+		/**
+		 * Starts the session.
+		 *
+		 * @return void
+		 */
+		public function init(): void {
+		}
+	}
+
+	/**
+	 * Creates an order.
+	 *
+	 * @param array<string,mixed> $args Arguments.
+	 * @return WC_Order|null
+	 */
+	function wc_create_order( array $args = array() ): ?WC_Order {
+		return null;
+	}
+
+	/**
+	 * Loads an order by id.
+	 *
+	 * @param mixed $id Order id or object.
+	 * @return WC_Order|null
+	 */
+	function wc_get_order( $id ): ?WC_Order {
+		return null;
+	}
+
+	/**
+	 * Clears the queued notices.
+	 *
+	 * @return void
+	 */
+	function wc_clear_notices(): void {
+	}
+
+	/**
+	 * Queued notices, optionally of one type.
+	 *
+	 * @param string $notice_type Type.
+	 * @return array<int|string, array<string,mixed>>
+	 */
+	function wc_get_notices( string $notice_type = '' ): array {
+		return array();
+	}
+
+	/**
+	 * The WooCommerce container.
+	 */
+	class WC_Container {
+
+		/**
+		 * Resolves a service.
+		 *
+		 * @param string $id Service class or id.
+		 * @return object
+		 */
+		public function get( string $id ): object {
+			return new \stdClass();
+		}
+	}
+
+	/**
+	 * The WooCommerce container.
+	 *
+	 * @return WC_Container
+	 */
+	function wc_get_container(): WC_Container {
+		return new WC_Container();
+	}
+
+	/**
+	 * WPForms process object — carries the errors the guard writes.
+	 */
+	class WPForms_Process {
+
+		/**
+		 * Submitted-entry errors, keyed by form id then field.
+		 *
+		 * @var array<int|string, array<string,string>>
+		 */
+		public array $errors = array();
+	}
+
+	/**
+	 * WPForms Lite instance.
+	 */
+	class WPForms_Lite_Instance {
+
+		/**
+		 * The process object, exposed as a property by `__get` so both access styles work.
+		 *
+		 * @var WPForms_Process
+		 */
+		public WPForms_Process $process;
+
+		/**
+		 * Builds the registry objects.
+		 *
+		 * @return void
+		 */
+		public function objects(): void {
+		}
+
+		/**
+		 * One registry object.
+		 *
+		 * @param string $name Name.
+		 * @return WPForms_Process|null
+		 */
+		public function obj( string $name ): ?WPForms_Process {
+			return $this->process;
+		}
+	}
+
+	/**
+	 * The WPForms instance, or false before the plugin booted. Left as `mixed` on purpose: the guard
+	 * defends against a half-booted plugin with `is_object`/`method_exists`, and a precise stub type
+	 * would make PHPStan call those checks redundant.
+	 *
+	 * @return mixed
+	 */
+	function wpforms() {
+		return new WPForms_Lite_Instance();
+	}
+
+	/**
+	 * Contact Form 7 form.
+	 */
+	class WPCF7_ContactForm {
+
+		/**
+		 * Loads a stored form.
+		 *
+		 * @param int $id Form id.
+		 * @return self|null
+		 */
+		public static function get_instance( $id ): ?self {
+			return null;
+		}
+
+		/**
+		 * Builds a form from the default template.
+		 *
+		 * @param array<string,mixed> $options Options.
+		 * @return self
+		 */
+		public static function get_template( array $options = array() ): self {
+			return new self();
+		}
+
+		/**
+		 * Sets form properties.
+		 *
+		 * @param array<string,mixed> $properties Properties.
+		 * @return void
+		 */
+		public function set_properties( array $properties ): void {
+		}
+
+		/**
+		 * Stores the form.
+		 *
+		 * @return int|false
+		 */
+		public function save() {
+			return 0;
+		}
+
+		/**
+		 * Submits the form.
+		 *
+		 * @param array<string,mixed>|string $options Options.
+		 * @return array<string,mixed>
+		 */
+		public function submit( $options = '' ): array {
+			return array();
+		}
+	}
+
+	/**
+	 * Contact Form 7 submission.
+	 */
+	class WPCF7_Submission {
+
+		/**
+		 * Current submission.
+		 *
+		 * @param WPCF7_ContactForm|null $form Form.
+		 * @param array<string,mixed>|string $options Options.
+		 * @return self|null
+		 */
+		public static function get_instance( $form = null, $options = '' ): ?self {
+			return null;
+		}
+
+		/**
+		 * Posted fields.
+		 *
+		 * @param string $name Field name.
+		 * @return string|array<string,mixed>|null
+		 */
+		public function get_posted_data( string $name = '' ) {
+			return null;
+		}
+	}
+
+	/**
+	 * Contact Form 7 version.
+	 */
+	define( 'WPCF7_VERSION', '6.0' );
+}
+
+namespace Automattic\WooCommerce\Utilities {
+
+	/**
+	 * Order storage helpers.
+	 */
+	final class OrderUtil {
+
+		/**
+		 * Whether HPOS is the authoritative store.
+		 *
+		 * @return bool
+		 */
+		public static function custom_orders_table_usage_is_enabled(): bool {
+			return false;
+		}
+	}
+}
+
+namespace Automattic\WooCommerce\Internal\DataStores\Orders {
+
+	/**
+	 * HPOS controller.
+	 */
+	final class CustomOrdersTableController {
+
+		/**
+		 * Whether HPOS is the authoritative store.
+		 *
+		 * @return bool
+		 */
+		public function custom_orders_table_usage_is_enabled(): bool {
+			return false;
+		}
+	}
+}

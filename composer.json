@@ -1,0 +1,145 @@
+{
+	"name": "localspam/lean-antispam",
+	"description": "Local-first anti-spam engine for WordPress and other platforms: no cloud calls, no API key, no visitor data leaves the site.",
+	"type": "wordpress-plugin",
+	"license": "GPL-2.0-or-later",
+	"keywords": [
+		"wordpress",
+		"anti-spam",
+		"spam",
+		"privacy",
+		"woocommerce"
+	],
+	"require": {
+		"php": ">=8.1",
+		"league/commonmark": "^2.10",
+		"psr/cache": "^3.0",
+		"psr/clock": "^1.0",
+		"psr/container": "^2.0",
+		"psr/http-client": "^1.0",
+		"psr/http-message": "^1.0 || ^2.0",
+		"psr/log": "^3.0",
+		"psr/simple-cache": "^3.0"
+	},
+	"require-dev": {
+		"brain/monkey": "^2.6",
+		"dealerdirect/phpcodesniffer-composer-installer": "^1.1",
+		"giorgiosironi/eris": "^1.0",
+		"infection/infection": "^0.29",
+		"php-stubs/wordpress-stubs": "^6.4",
+		"phpcompatibility/phpcompatibility-wp": "^2.1",
+		"phpstan/phpstan": "^1.12",
+		"phpstan/phpstan-deprecation-rules": "^1.2",
+		"phpstan/phpstan-strict-rules": "^1.6",
+		"phpunit/phpunit": "^10.5",
+		"squizlabs/php_codesniffer": "^3.10",
+		"szepeviktor/phpstan-wordpress": "^1.3",
+		"wp-coding-standards/wpcs": "^3.1"
+	},
+	"autoload": {
+		"psr-4": {
+			"AntiSpam\\": "src/"
+		}
+	},
+	"autoload-dev": {
+		"psr-4": {
+			"AntiSpam\\Tests\\": "tests/"
+		}
+	},
+	"config": {
+		"platform": {
+			"php": "8.1.99"
+		},
+		"sort-packages": true,
+		"optimize-autoloader": true,
+		"preferred-install": "dist",
+		"process-timeout": 900,
+		"allow-plugins": {
+			"dealerdirect/phpcodesniffer-composer-installer": true,
+			"infection/extension-installer": false
+		}
+	},
+	"scripts": {
+		"ci": [
+			"@ci:static",
+			"@ci:arch",
+			"@test:unit",
+			"@test:contract",
+			"@test:security",
+			"@test:privacy",
+			"@i18n:check",
+			"@test:i18n",
+			"@test:billing",
+			"@test:chaos",
+			"@test:property",
+			"@test:corpus"
+		],
+		"ci:static": [
+			"@composer validate --strict --no-check-publish",
+			"@stan",
+			"@lint"
+		],
+		"ci:arch": [
+			"@arch:test"
+		],
+		"ci:free": "ANTISPAM_NO_PRO=1 composer ci",
+		"stan": "phpstan analyse --no-progress --memory-limit=1G",
+		"lint": "phpcs",
+		"lint:fix": "phpcbf",
+		"arch:test": "phpunit --testsuite=arch",
+		"test:unit": "phpunit --testsuite=unit",
+		"test:coverage": "phpunit --testsuite=unit,contract,security,privacy --coverage-text",
+		"test:property": "phpunit --testsuite=property",
+		"test:corpus": "phpunit --testsuite=corpus",
+		"test:contract": "phpunit --testsuite=contract",
+		"test:int": "bash bin/wp-tests-env.sh --run",
+		"test:int:ms": "bash bin/wp-tests-env.sh --run --multisite",
+		"test:security": "phpunit --testsuite=security",
+		"test:chaos": "phpunit --testsuite=chaos",
+		"test:privacy": "phpunit --testsuite=privacy",
+		"test:i18n": "phpunit --testsuite=i18n",
+		"i18n:compile": "php bin/make-mo.php languages/lean-antispam-uk.po languages/lean-antispam-de_DE.po languages/lean-antispam-fr_FR.po languages/lean-antispam-es_ES.po languages/lean-antispam-pt_BR.po languages/lean-antispam-nl_NL.po languages/lean-antispam-it_IT.po",
+		"i18n:check": "php bin/make-mo.php --check languages/lean-antispam-uk.po languages/lean-antispam-de_DE.po languages/lean-antispam-fr_FR.po languages/lean-antispam-es_ES.po languages/lean-antispam-pt_BR.po languages/lean-antispam-nl_NL.po languages/lean-antispam-it_IT.po",
+		"test:billing": "phpunit --testsuite=billing",
+		"test:mutation": "bash bin/mutation.sh",
+		"bench": [
+			"@bench:scoring",
+			"@bench:memory",
+			"@bench:cold"
+		],
+		"bench:scoring": "php bin/bench-scoring.php",
+		"bench:paid": "php bin/bench-scoring.php --with=paid",
+		"bench:memory": "php bin/bench-scoring.php --memory",
+		"dataset:hash": "php bin/hash-dataset.php",
+		"dataset:compile": "php bin/compile-datasets.php",
+		"release:check": "bash bin/release-check.sh",
+		"post-install-cmd": [
+			"@lint:config"
+		],
+		"lint:config": "phpcs -i",
+		"audit": "composer audit --no-dev --locked",
+		"audit:npm": "npm audit --omit=dev",
+		"bench:cold": "php bin/bench-scoring.php --dataset"
+	},
+	"scripts-descriptions": {
+		"ci": "Full gate: static analysis, architecture, unit, contract, security, privacy, property and corpus tests.",
+		"ci:free": "The same gate as the catalog build: run with the add-on hidden (ANTISPAM_NO_PRO=1).",
+		"ci:static": "PHPStan level 9 + PHPCS (WPCS) + composer validate.",
+		"ci:arch": "Architecture tests (Core purity, layer direction, OOP rules).",
+		"test:corpus": "Golden-corpus quality gate (FP/recall budgets).",
+		"test:chaos": "Resilience suite: provider failures, corrupt datasets, races.",
+		"release:check": "All release gates before publishing to WordPress.org.",
+		"test:coverage": "Unit + contract tests with line coverage for src/ (target >= 90%).",
+		"audit": "Dependency advisories (T8.12): fails on any high/critical advisory.",
+		"audit:npm": "JavaScript dependency advisories, the half `composer audit` cannot see (ADR-089).",
+		"test:mutation": "Mutation gate (T11): coverage with PCOV, then Infection on src/Core with MSI >= 70%.",
+		"bench": "T10 budgets: warm scoring p95, memory delta, cold start with the real datasets.",
+		"bench:paid": "T10 the same warm budget with the paid detectors switched on (docs/TESTING-FREE-PAID.md PR-5.6).",
+		"bench:cold": "Cold-start profile over the bundled datasets (median of 5 fresh-provider rounds)."
+	},
+	"extra": {
+		"branch-alias": {
+			"dev-main": "0.1.x-dev"
+		}
+	}
+}

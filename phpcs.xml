@@ -1,0 +1,118 @@
+<?xml version="1.0"?>
+<ruleset name="AntiSpam">
+	<description>WordPress Coding Standards + PHP 8.1 compatibility (REASONIX.md §WordPress specifics).</description>
+
+	<file>lean-antispam.php</file>
+	<file>uninstall.php</file>
+	<file>src/</file>
+	<file>bin/</file>
+	<file>tests/</file>
+
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+	<exclude-pattern>*/dist/*</exclude-pattern>
+	<exclude-pattern>*/tests/Fixtures/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+	<arg name="parallel" value="8"/>
+
+	<config name="minimum_supported_wp_version" value="6.4"/>
+	<config name="testVersion" value="8.1-"/>
+
+	<rule ref="WordPress-Extra"/>
+	<rule ref="WordPress-Docs"/>
+	<rule ref="PHPCompatibilityWP"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="lean-antispam"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="antispam"/>
+				<element value="ANTISPAM"/>
+				<element value="AntiSpam"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!--
+		PSR-4 object-oriented code (ADR-019): WordPress naming/file-name rules do not apply to
+		autoloaded classes, and CLI scripts in bin/ are not WordPress runtime globals.
+		Security, i18n, SQL and escaping sniffs stay enabled everywhere.
+	-->
+	<rule ref="WordPress.Files.FileName">
+		<exclude-pattern>*/src/*</exclude-pattern>
+		<exclude-pattern>*/tests/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.NamingConventions.ValidVariableName">
+		<exclude-pattern>*/src/*</exclude-pattern>
+		<exclude-pattern>*/tests/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.NamingConventions.ValidFunctionName">
+		<exclude-pattern>*/src/*</exclude-pattern>
+		<exclude-pattern>*/tests/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<exclude-pattern>*/bin/*</exclude-pattern>
+		<exclude-pattern>*/tests/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.WP.AlternativeFunctions">
+		<exclude-pattern>*/bin/*</exclude-pattern>
+		<exclude-pattern>*/tests/*</exclude-pattern>
+	</rule>
+	<!-- src/Shared reads local dataset files; it is platform code, not WordPress runtime. -->
+	<rule ref="WordPress.WP.AlternativeFunctions">
+		<exclude-pattern>*/src/Shared/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.Security.EscapeOutput">
+		<exclude-pattern>*/bin/*</exclude-pattern>
+		<!-- Exception messages are never echoed; adapters escape at print time (ADR-019). -->
+		<exclude-pattern>*/src/*</exclude-pattern>
+	</rule>
+	<!--
+		Generics: docblocks carry PHPStan types (iterable<Detection>, T) while native signatures
+		stay untyped-by-generics — the sniff cannot express that (ADR-019).
+	-->
+	<rule ref="Squiz.Commenting.FunctionComment.IncorrectTypeHint">
+		<exclude-pattern>*</exclude-pattern>
+	</rule>
+	<!-- False positive on PHP 8.1 enums: their methods ARE object context (ADR-019). -->
+	<rule ref="PHPCompatibility.Variables.ForbiddenThisUseContexts">
+		<exclude-pattern>*/src/*</exclude-pattern>
+	</rule>
+
+	<!--
+		Table identifiers cannot be bound as placeholders; every value in these statements goes
+		through $wpdb->prepare(). Restricting the exclusion to the three data-access files (ADR-031).
+	-->
+	<rule ref="WordPress.DB.PreparedSQL.NotPrepared">
+		<exclude-pattern>*/src/Platform/WordPress/Adapter/WpSuppressionStore.php</exclude-pattern>
+		<exclude-pattern>*/src/Platform/WordPress/Adapter/WpDecisionLog.php</exclude-pattern>
+		<exclude-pattern>*/src/Platform/WordPress/Adapter/WpPrivacyExporter.php</exclude-pattern>
+		<exclude-pattern>*/src/Platform/WordPress/Adapter/WpPrivacyEraser.php</exclude-pattern>
+		<exclude-pattern>*/src/Platform/WordPress/Migration/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.DB.PreparedSQL.InterpolatedNotPrepared">
+		<exclude-pattern>*/src/Platform/WordPress/Adapter/WpSuppressionStore.php</exclude-pattern>
+		<exclude-pattern>*/src/Platform/WordPress/Adapter/WpDecisionLog.php</exclude-pattern>
+		<exclude-pattern>*/src/Platform/WordPress/Adapter/WpPrivacyExporter.php</exclude-pattern>
+		<exclude-pattern>*/src/Platform/WordPress/Adapter/WpPrivacyEraser.php</exclude-pattern>
+		<exclude-pattern>*/src/Platform/WordPress/Migration/*</exclude-pattern>
+	</rule>
+
+	<!-- Tests may use assertions and fixtures freely. -->
+	<rule ref="WordPress.PHP.DevelopmentFunctions">
+		<exclude-pattern>*/tests/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.PHP.DiscouragedPHPFunctions">
+		<exclude-pattern>*/tests/*</exclude-pattern>
+	</rule>
+</ruleset>

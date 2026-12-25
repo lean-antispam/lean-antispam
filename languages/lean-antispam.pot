@@ -1,0 +1,715 @@
+# Copyright (C) 2026 Local Spam
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-10T22:08:13+00:00\n"
+"Project-Id-Version: Lean Anti-Spam 1.2.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/lean-antispam\n"
+"X-Domain: lean-antispam\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: lean-antispam.php:3
+msgid "Lean Anti-Spam"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: lean-antispam.php:4
+msgid "https://github.com/masteritua/lean-antispam"
+msgstr ""
+
+#. Description of the plugin
+#: lean-antispam.php:5
+msgid "Local-first anti-spam for WordPress: honeypot, timing, rate limits and bundled datasets. No cloud calls, no API key, no visitor data leaves the site."
+msgstr ""
+
+#. Author of the plugin
+#: lean-antispam.php:9
+msgid "Local Spam"
+msgstr ""
+
+#. Author URI of the plugin
+#: lean-antispam.php:10
+msgid "https://github.com/masteritua"
+msgstr ""
+
+#: pro/src/Boot.php:256
+msgid "Lean Anti-Spam Pro needs the free Lean Anti-Spam plugin: install and activate it to use your licence."
+msgstr ""
+
+#: src/Platform/WordPress/Adapter/WpPrivacyExporter.php:63
+msgid "Anti-spam decisions"
+msgstr ""
+
+#: src/Platform/WordPress/Adapter/WpPrivacyExporter.php:67
+msgid "Hashed identifier"
+msgstr ""
+
+#: src/Platform/WordPress/Adapter/WpPrivacyExporter.php:71
+msgid "Stored records"
+msgstr ""
+
+#: src/Platform/WordPress/Hook/EarlyRequestGuard.php:275
+msgid "This request was blocked."
+msgstr ""
+
+#: src/Platform/WordPress/PlatformBootstrap.php:358
+#: src/Platform/WordPress/PlatformBootstrap.php:376
+#: src/Platform/WordPress/Support/TranslationKeys.php:48
+#: src/Platform/WordPress/Support/TranslationKeys.php:49
+msgid "Anti-Spam"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:50
+msgid "Local-first spam protection. No data leaves this site."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:51
+msgid "When the remote service is unavailable"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:52
+msgid "Let submissions through (recommended)"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:53
+msgid "Hold submissions for review"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:54
+msgid "Block threshold"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:55
+msgid "Hold orders scoring at least"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:56
+msgid "Review threshold"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:57
+msgid "Challenge threshold"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:58
+msgid "Remote lookup timeout (ms)"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:59
+msgid "Reputation cache lifetime (s)"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:60
+msgid "Reputation API key (optional)"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:61
+msgid "Usage counters"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:62
+msgid "Opt-in, local only: this version sends nothing anywhere. Counted: the events listed below — no IP address, email address, comment text, user agent or site URL is ever stored with them. Switching the option off deletes them."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:63
+msgid "Record anonymous usage counters on this site"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:64
+msgid "activation — that the plugin was switched on, counted once per activation"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:65
+msgid "trial start — that the 14-day trial was begun, counted once, with the plan it unlocks"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:66
+msgid "plan change — that the plan in force changed (for example free to paid, or paid to free), with the two plan names and no account detail"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:67
+msgid "licence rejected — that a key did not verify, or that the public key file on this site is not the one this build was published with, counted once per request"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:68
+msgid "Pause logins from one address after 10 failed attempts in 10 minutes"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:69
+msgid "Keep the decision log for (days)"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:70
+msgid "Refused before the page (30 days)"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:71
+msgid "Would have been refused (30 days)"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:72
+msgid "Crawlers refused"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:73
+msgid "Estimated bytes never sent"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:74
+msgid "Counting"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:75
+msgid "exact (object cache)"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:76
+msgid "sampled (no object cache)"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:77
+msgid "Early layer policy (Studio and Agency)"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:78
+msgid "One JSON document: per-route request windows, addresses and networks you always refuse, addresses you always trust, and the crawlers you want to keep out. Leave it empty to keep the defaults. The same document travels through wp antispam policy export and import, so one site can configure the rest."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:79
+msgid "Example: {\"hardMode\":false,\"routes\":[{\"path\":\"/checkout\",\"limit\":5,\"window\":60}],\"ips\":[\"203.0.113.0/24\"],\"allowIps\":[\"198.51.100.7\"],\"bots\":{\"deny\":[\"bytespider\"]}}"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:80
+msgid "That policy was not applied: the previous one is still in force. Reason"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:81
+msgid "Also refuse a client that sends too many requests (deny instead of only logging)"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:82
+msgid "Counts requests that change something — a comment, a registration, a checkout — per address, and refuses the ones over the limit with a 429 and a Retry-After. Off by default: a shared address (an office, a phone network, a school) can look like a flood. While it is off, the count is still written to the log, so you can see what would have happened."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:83
+msgid "Requests allowed per window"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:84
+msgid "Window length in seconds"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:85
+msgid "Refuse known hostile addresses before the page is built"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:86
+msgid "Requests that change something — a comment, a registration, a checkout — are refused with a 403 when the address is on the signed list. Normal page views, signed-in visitors and the login screen are never touched. Turn this off if a real customer is caught: the decision is still recorded, nothing is blocked."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:87
+msgid "Dry run: record what would have happened, block nothing"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:88
+msgid "Every decision is still scored and logged, and the log shows what the thresholds wanted. Nothing is blocked, held or challenged while this is on — useful for a first week, or before tightening the thresholds."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:89
+msgid "dry run — would have been %action%"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:90
+msgid "Anti-Spam lists"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:91
+msgid "Your own allow and deny lists"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:92
+msgid "Patterns you write yourself, checked before the heuristics: an allow match is never scored again, a deny match blocks on its own. Use * for any run of characters and ? for one."
+msgstr ""
+
+#. translators: %used% is how many patterns are stored.
+#: src/Platform/WordPress/Support/TranslationKeys.php:94
+#, php-format
+msgid "%used% patterns stored."
+msgstr ""
+
+#. translators: %used% is how many patterns are stored, %limit% how many the plan allows.
+#: src/Platform/WordPress/Support/TranslationKeys.php:96
+#, php-format
+msgid "%used% of %limit% patterns stored."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:97
+msgid "List"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:98
+msgid "Matches"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:99
+msgid "Pattern"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:100
+msgid "Remove"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:101
+msgid "Deny (block)"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:102
+msgid "Allow (never touch)"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:103
+msgid "Email address"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:104
+msgid "Email domain"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:105
+msgid "IP address"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:106
+msgid "User agent"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:107
+msgid "Add a pattern"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:108
+msgid "Add"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:109
+msgid "Import CSV"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:110
+msgid "One entry per line: list,kind,pattern — for example deny,email,*@spam.example. Lines starting with # are ignored, and an entry that already exists is skipped."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:111
+msgid "Import"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:112
+msgid "No patterns yet."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:113
+msgid "Pattern added."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:114
+msgid "Pattern removed."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:115
+msgid "Nothing was changed: the pattern was invalid or already in the list."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:116
+msgid "Import finished."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:117
+msgid "The list is full for this plan. Nothing was lost; remove a pattern or move to a plan without a limit."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:118
+msgid "You are not allowed to change these lists."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:119
+msgid "Your own allow and deny lists are part of the paid plans. Nothing was changed."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:120
+msgid "Anti-Spam log"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:121
+msgid "Decision log"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:122
+msgid "Every submission with its score and the reasons behind the chosen action. Subjects are stored as salted hashes — no comment text, email address or IP is kept."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:123
+msgid "No decisions recorded yet."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:124
+msgid "When"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:125
+msgid "Entry point"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:126
+#: src/Platform/WordPress/Support/TranslationKeys.php:193
+msgid "Action"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:127
+#: src/Platform/WordPress/Support/TranslationKeys.php:194
+msgid "Score"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:128
+#: src/Platform/WordPress/Support/TranslationKeys.php:195
+msgid "Reasons"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:129
+msgid "Allow list"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:130
+msgid "Never touch this client"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:131
+msgid "One click adds the hashed subject to the allow list, so it is never scored again."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:132
+msgid "Client added to the allow list."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:133
+msgid "What the log adds up to"
+msgstr ""
+
+#. translators: %days% is how many days the log covers.
+#: src/Platform/WordPress/Support/TranslationKeys.php:135
+#, php-format
+msgid "Aggregates over the last %days% days: no extra storage, the same decisions counted a second way."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:136
+msgid "Actions"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:137
+msgid "Top reasons"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:138
+msgid "Per day"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:139
+msgid "Nothing recorded in this period."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:140
+msgid "You are not allowed to change the allow list."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:141
+msgid "The one-click allow list is part of the suppression workflow plan. Nothing was changed."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:142
+msgid "Decision log export"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:143
+msgid "Download the decision log (CSV)"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:144
+msgid "Timestamps, entry points, actions, scores, reasons and hashed subjects — never comment text, email addresses or IP addresses."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:145
+msgid "Download fresher spam lists when they are published"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:146
+msgid "Opt-in: the site fetches the published list and sends nothing but the plugin version. Every file is checked against its published sha256 before it replaces the bundled one, and a failed check keeps the list you already have."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:147
+msgid "Plan and licence"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:148
+msgid "A licence key unlocks optional extras. It is verified on this site — nothing is sent anywhere, and spam protection works without a key."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:149
+msgid "Licence key"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:150
+msgid "No licence installed — the Free plan."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:151
+msgid "That key is not valid. Check that you pasted all of it; the previous key, if any, was kept."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:152
+msgid "Active: %plan% plan."
+msgstr ""
+
+#. translators: %plan% is the plan name (Solo, Studio, Agency); %days% is how many days the trial has left.
+#: src/Platform/WordPress/Support/TranslationKeys.php:153
+msgid "The licence public key on this site is not the one this build was published with, so no key can be checked. Reinstall the plugin from the official archive."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:155
+#, php-format
+msgid "Trial: %plan% plan, %days% days left."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:156
+msgid "The 14-day trial has ended — the Free plan. Spam protection is unchanged."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:157
+msgid "Start the 14-day trial (no card, every extra included)"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:158
+msgid "Expired: the %plan% plan is no longer active. Extras are off, spam protection is unchanged."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:159
+msgid "This key was refunded or revoked. Extras are off, spam protection is unchanged. If you bought it again, paste the new key."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:160
+msgid "Dataset refresh: %recurrence%."
+msgstr ""
+
+#. translators: %used% is how many sites this install can see, %limit% how many the licence covers.
+#: src/Platform/WordPress/Support/TranslationKeys.php:162
+#, php-format
+msgid "Sites: %used% of %limit%."
+msgstr ""
+
+#. translators: %used% is how many sites this install can see, %limit% how many the licence covers.
+#: src/Platform/WordPress/Support/TranslationKeys.php:164
+#, php-format
+msgid "Sites: %used% of %limit% — this network is over the licence budget. Extras stay on; nothing was switched off, because only the vendor can count your other installs."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:165
+msgid "Recorded so far"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:166
+msgid "Nothing recorded yet."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:167
+msgid "Save changes"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:168
+msgid "You are not allowed to change these settings."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:169
+msgid "Your submission was blocked as spam."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:170
+msgid "We could not verify this order. Please try again or contact us."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:171
+msgid "You are not allowed to do that."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:172
+msgid "That email address is not valid."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:173
+msgid "Too many requests. Please try again in a minute."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:174
+msgid "Too many login attempts from your address. Please wait a few minutes and try again."
+msgstr ""
+
+#. translators: %score% is the risk score of the order.
+#: src/Platform/WordPress/Support/TranslationKeys.php:176
+#, php-format
+msgid "Held for review by Anti-Spam: score %score%. The reasons are in the decision log; approve or cancel the order as usual."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:177
+msgid "You are not allowed to download the decision log."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:178
+msgid "The CSV export is part of the extended retention plan. Nothing was lost: the log is still kept for the days shown on this screen."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:179
+msgid "Existing spam"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:180
+msgid "Anti-Spam cleanup"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:181
+msgid "Check what was on this site before the plugin was installed. Nothing is changed here: this screen only lists what looks like spam and why."
+msgstr ""
+
+#. translators: %scanned% rows read so far.
+#: src/Platform/WordPress/Support/TranslationKeys.php:183
+#, php-format
+msgid "Scanned %scanned%."
+msgstr ""
+
+#. translators: %total% is a rough count of rows in this history.
+#: src/Platform/WordPress/Support/TranslationKeys.php:185
+msgid "About %total% rows in this history."
+msgstr ""
+
+#. translators: %blocked% how many rows look like spam.
+#: src/Platform/WordPress/Support/TranslationKeys.php:187
+#, php-format
+msgid "%blocked% look like spam."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:188
+msgid "Scan the next 100"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:189
+msgid "Start over"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:190
+msgid "Nothing scanned yet. Press the button above to read the first hundred rows."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:191
+msgid "Object"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:192
+msgid "Kind"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:196
+msgid "Clean up what the scan found"
+msgstr ""
+
+#. translators: %count% rows waiting for a decision.
+#: src/Platform/WordPress/Support/TranslationKeys.php:198
+#, php-format
+msgid "%count% rows are waiting for a decision."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:199
+msgid "Spam and trash are reversible: spam can be undone from the comments screen, trash waits in the WordPress trash. Delete is permanent."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:200
+msgid "Mark as spam"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:201
+msgid "Move to trash"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:202
+msgid "Delete permanently"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:203
+msgid "Bulk cleanup is part of the Solo, Studio and Agency plans. Nothing was changed."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:204
+msgid "What this site is doing"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:205
+msgid "One glance: the version that is running, the datasets it has, and what the engine decided in the last thirty days. The same numbers `wp antispam status` prints."
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:206
+msgid "Field"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:207
+msgid "Value"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:208
+msgid "Plugin version"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:209
+msgid "Database schema"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:210
+msgid "Dataset files"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:211
+msgid "Mode"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:212
+msgid "On provider failure"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:213
+msgid "Log kept for (days)"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:214
+msgid "Decisions in 30 days"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:215
+msgid "Fail-open events in 30 days"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:216
+msgid "Last decision"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:217
+msgid "Enforce"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:218
+msgid "Observe only (dry run)"
+msgstr ""
+
+#: src/Platform/WordPress/Support/TranslationKeys.php:219
+msgid "Nothing yet"
+msgstr ""

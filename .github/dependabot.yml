@@ -1,0 +1,49 @@
+# Dependabot: the two package managers this repository actually ships, plus the workflows.
+#
+# Weekly on purpose: a daily PR stream on a solo project is noise, and every dependency here is either
+# a PSR interface (composer) or a dev tool (npm). Security advisories are separate — `composer audit`
+# and `npm audit` in CI fail the build regardless of what Dependabot opens (ADR-089).
+version: 2
+
+updates:
+  - package-ecosystem: composer
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "05:00"
+      timezone: Etc/UTC
+    open-pull-requests-limit: 3
+    versioning-strategy: increase
+    groups:
+      composer-dev:
+        dependency-type: development
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "05:10"
+      timezone: Etc/UTC
+    open-pull-requests-limit: 3
+    groups:
+      npm-dev:
+        dependency-type: development
+        update-types:
+          - minor
+          - patch
+
+  # Actions are pinned to commit SHAs (ADR-089), so a version bump is a deliberate diff — exactly the
+  # kind of change a pull request should show.
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "05:20"
+      timezone: Etc/UTC
+    open-pull-requests-limit: 3

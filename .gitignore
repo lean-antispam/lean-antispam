@@ -1,0 +1,44 @@
+# Dependencies (installed, never committed)
+/vendor/
+/node_modules/
+
+# Build output
+/dist/
+/build/
+*.zip
+
+# Test and analysis caches
+/test-results/
+/playwright-report/
+/.playwright/
+/.phpunit.cache/
+/.phpunit.result.cache
+/coverage/
+/infection.log
+/infection-summary.log
+
+# Local environment
+.env
+.env.*
+!.env.example
+/tmp/
+*.log
+
+# Secrets and keys: a private key in the history is not fixable by a later commit (ADR-089).
+# `release-key.pub` is deliberately not matched — the public half is meant to be committed.
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+*.keystore
+
+# Release signatures are produced at build time and attached to a release, never committed.
+*.sig
+!*.sig.example
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store

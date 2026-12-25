@@ -1,0 +1,508 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"X-Domain: lean-antispam\n"
+
+msgid "Lean Anti-Spam"
+msgstr "Lean Anti-Spam"
+
+msgid "https://github.com/masteritua/lean-antispam"
+msgstr "https://github.com/masteritua/lean-antispam"
+
+msgid "Local-first anti-spam for WordPress: honeypot, timing, rate limits and bundled datasets. No cloud calls, no API key, no visitor data leaves the site."
+msgstr "Локальний антиспам для WordPress: пастка, час заповнення, ліміти запитів і вкладені набори даних. Жодних звернень до хмари, жодного ключа API, жодні дані відвідувача не залишають сайт."
+
+msgid "Local Spam"
+msgstr "Local Spam"
+
+msgid "https://github.com/masteritua"
+msgstr "https://github.com/masteritua"
+
+msgid "Lean Anti-Spam Pro needs the free Lean Anti-Spam plugin: install and activate it to use your licence."
+msgstr "Lean Anti-Spam Pro потребує безкоштовного плагіна Lean Anti-Spam: встановіть і активуйте його, щоб використати ключ."
+
+msgid "Anti-spam decisions"
+msgstr "Рішення антиспаму"
+
+msgid "Hashed identifier"
+msgstr "Хешований ідентифікатор"
+
+msgid "Stored records"
+msgstr "Збережені записи"
+
+msgid "This request was blocked."
+msgstr "Цей запит заблоковано."
+
+msgid "Anti-Spam"
+msgstr "Anti-Spam"
+
+msgid "Local-first spam protection. No data leaves this site."
+msgstr "Локальний захист від спаму. Жодні дані не залишають цей сайт."
+
+msgid "When the remote service is unavailable"
+msgstr "Коли віддалений сервіс недоступний"
+
+msgid "Let submissions through (recommended)"
+msgstr "Пропускати подання (рекомендовано)"
+
+msgid "Hold submissions for review"
+msgstr "Утримувати подання на перевірку"
+
+msgid "Block threshold"
+msgstr "Поріг блокування"
+
+msgid "Hold orders scoring at least"
+msgstr "Утримувати замовлення з оцінкою від"
+
+msgid "Review threshold"
+msgstr "Поріг перевірки"
+
+msgid "Challenge threshold"
+msgstr "Поріг випробування"
+
+msgid "Remote lookup timeout (ms)"
+msgstr "Таймаут віддаленого запиту (мс)"
+
+msgid "Reputation cache lifetime (s)"
+msgstr "Час життя кешу репутації (с)"
+
+msgid "Reputation API key (optional)"
+msgstr "Ключ API репутації (необовʼязково)"
+
+msgid "Usage counters"
+msgstr "Лічильники використання"
+
+msgid "Opt-in, local only: this version sends nothing anywhere. Counted: the events listed below — no IP address, email address, comment text, user agent or site URL is ever stored with them. Switching the option off deletes them."
+msgstr "За згодою, лише локально: ця версія нічого нікуди не надсилає. Рахуються події нижче — IP-адреса, адреса електронної пошти, текст коментаря, user agent чи URL сайту ніколи не зберігаються разом із ними. Вимкнення опції видаляє їх."
+
+msgid "Record anonymous usage counters on this site"
+msgstr "Записувати анонімні лічильники використання на цьому сайті"
+
+msgid "activation — that the plugin was switched on, counted once per activation"
+msgstr "активація — що плагін було ввімкнено, рахується один раз за активацію"
+
+msgid "trial start — that the 14-day trial was begun, counted once, with the plan it unlocks"
+msgstr "початок тріалу — що розпочато 14-денний тріал, рахується один раз, разом із тарифом, який він відкриває"
+
+msgid "plan change — that the plan in force changed (for example free to paid, or paid to free), with the two plan names and no account detail"
+msgstr "зміна тарифу — що чинний тариф змінився (наприклад, з безкоштовного на платний або навпаки), з двома назвами тарифів і без даних акаунта"
+
+msgid "licence rejected — that a key did not verify, or that the public key file on this site is not the one this build was published with, counted once per request"
+msgstr "ключ відхилено — що ключ не пройшов перевірку або що файл публічного ключа на цьому сайті не той, з яким цю збірку опубліковано, рахується раз на запит"
+
+msgid "Pause logins from one address after 10 failed attempts in 10 minutes"
+msgstr "Призупиняти входи з однієї адреси після 10 невдалих спроб за 10 хвилин"
+
+msgid "Keep the decision log for (days)"
+msgstr "Зберігати журнал рішень (днів)"
+
+msgid "Refused before the page (30 days)"
+msgstr "Відмовлено до побудови сторінки (30 днів)"
+
+msgid "Would have been refused (30 days)"
+msgstr "Було б відмовлено (30 днів)"
+
+msgid "Crawlers refused"
+msgstr "Крослерів відмовлено"
+
+msgid "Estimated bytes never sent"
+msgstr "Оцінка байтів, які не надіслано"
+
+msgid "Counting"
+msgstr "Підрахунок"
+
+msgid "exact (object cache)"
+msgstr "точний (обʼєктний кеш)"
+
+msgid "sampled (no object cache)"
+msgstr "вибірковий (без обʼєктного кеша)"
+
+msgid "Early layer policy (Studio and Agency)"
+msgstr "Політика раннього шару (Studio та Agency)"
+
+msgid "One JSON document: per-route request windows, addresses and networks you always refuse, addresses you always trust, and the crawlers you want to keep out. Leave it empty to keep the defaults. The same document travels through wp antispam policy export and import, so one site can configure the rest."
+msgstr "Один JSON-документ: вікна запитів на маршрут, адреси й мережі, яким ви завжди відмовляєте, адреси, яким завжди довіряєте, і крослери, яких хочете не пускати. Залиште порожнім, щоб діяли типові значення. Той самий документ їде через wp antispam policy export та import, тож один сайт може налаштувати решту."
+
+msgid "Example: {\"hardMode\":false,\"routes\":[{\"path\":\"/checkout\",\"limit\":5,\"window\":60}],\"ips\":[\"203.0.113.0/24\"],\"allowIps\":[\"198.51.100.7\"],\"bots\":{\"deny\":[\"bytespider\"]}}"
+msgstr "Приклад: {\"hardMode\":false,\"routes\":[{\"path\":\"/checkout\",\"limit\":5,\"window\":60}],\"ips\":[\"203.0.113.0/24\"],\"allowIps\":[\"198.51.100.7\"],\"bots\":{\"deny\":[\"bytespider\"]}}"
+
+msgid "That policy was not applied: the previous one is still in force. Reason"
+msgstr "Цю політику не застосовано: попередня лишається чинною. Причина"
+
+msgid "Also refuse a client that sends too many requests (deny instead of only logging)"
+msgstr "Також відмовляти клієнту, який надсилає забагато запитів (відмова замість лише запису в журнал)"
+
+msgid "Counts requests that change something — a comment, a registration, a checkout — per address, and refuses the ones over the limit with a 429 and a Retry-After. Off by default: a shared address (an office, a phone network, a school) can look like a flood. While it is off, the count is still written to the log, so you can see what would have happened."
+msgstr "Рахує запити, що щось змінюють — коментар, реєстрацію, оформлення замовлення — за адресою, і відмовляє тим, що перевищили ліміт, з кодом 429 і Retry-After. Типово вимкнено: спільна адреса (офіс, мобільна мережа, школа) може виглядати як флуд. Поки вимкнено, лічба все одно пишеться в журнал, тож ви бачите, що сталося б."
+
+msgid "Requests allowed per window"
+msgstr "Дозволено запитів за вікно"
+
+msgid "Window length in seconds"
+msgstr "Довжина вікна в секундах"
+
+msgid "Refuse known hostile addresses before the page is built"
+msgstr "Відмовляти відомим ворожим адресам до побудови сторінки"
+
+msgid "Requests that change something — a comment, a registration, a checkout — are refused with a 403 when the address is on the signed list. Normal page views, signed-in visitors and the login screen are never touched. Turn this off if a real customer is caught: the decision is still recorded, nothing is blocked."
+msgstr "Запити, що щось змінюють — коментар, реєстрація, оформлення замовлення — відхиляються з кодом 403, якщо адреса є в підписаному списку. Звичайні перегляди сторінок, залогінені відвідувачі й екран входу не зачіпаються ніколи. Вимкніть це, якщо спіймано реального клієнта: рішення все одно записується, нічого не блокується."
+
+msgid "Dry run: record what would have happened, block nothing"
+msgstr "Пробний режим: записувати, що сталося б, нічого не блокуючи"
+
+msgid "Every decision is still scored and logged, and the log shows what the thresholds wanted. Nothing is blocked, held or challenged while this is on — useful for a first week, or before tightening the thresholds."
+msgstr "Кожне рішення все одно оцінюється й записується, і журнал показує, чого хотіли пороги. Нічого не блокується, не утримується й не випробовується, поки це ввімкнено — корисно для першого тижня або перед посиленням порогів."
+
+msgid "dry run — would have been %action%"
+msgstr "пробний режим — було б %action%"
+
+msgid "Anti-Spam lists"
+msgstr "Списки Anti-Spam"
+
+msgid "Your own allow and deny lists"
+msgstr "Ваші власні списки дозволу й заборони"
+
+msgid "Patterns you write yourself, checked before the heuristics: an allow match is never scored again, a deny match blocks on its own. Use * for any run of characters and ? for one."
+msgstr "Шаблони, які ви пишете самі, перевіряються перед евристиками: збіг у списку дозволу більше не оцінюється, збіг у списку заборони блокує сам. Використовуйте * для будь-якої послідовності символів і ? для одного."
+
+msgid "%used% patterns stored."
+msgstr "Збережено шаблонів: %used%."
+
+msgid "%used% of %limit% patterns stored."
+msgstr "Збережено %used% з %limit% шаблонів."
+
+msgid "List"
+msgstr "Список"
+
+msgid "Matches"
+msgstr "Збіги"
+
+msgid "Pattern"
+msgstr "Шаблон"
+
+msgid "Remove"
+msgstr "Видалити"
+
+msgid "Deny (block)"
+msgstr "Заборона (блокувати)"
+
+msgid "Allow (never touch)"
+msgstr "Дозвіл (ніколи не чіпати)"
+
+msgid "Email address"
+msgstr "Адреса електронної пошти"
+
+msgid "Email domain"
+msgstr "Домен електронної пошти"
+
+msgid "IP address"
+msgstr "IP-адреса"
+
+msgid "User agent"
+msgstr "User agent"
+
+msgid "Add a pattern"
+msgstr "Додати шаблон"
+
+msgid "Add"
+msgstr "Додати"
+
+msgid "Import CSV"
+msgstr "Імпорт CSV"
+
+msgid "One entry per line: list,kind,pattern — for example deny,email,*@spam.example. Lines starting with # are ignored, and an entry that already exists is skipped."
+msgstr "Один запис на рядок: список,тип,шаблон — наприклад deny,email,*@spam.example. Рядки, що починаються з #, ігноруються, а наявний запис пропускається."
+
+msgid "Import"
+msgstr "Імпорт"
+
+msgid "No patterns yet."
+msgstr "Шаблонів ще немає."
+
+msgid "Pattern added."
+msgstr "Шаблон додано."
+
+msgid "Pattern removed."
+msgstr "Шаблон видалено."
+
+msgid "Nothing was changed: the pattern was invalid or already in the list."
+msgstr "Нічого не змінено: шаблон недійсний або вже є у списку."
+
+msgid "Import finished."
+msgstr "Імпорт завершено."
+
+msgid "The list is full for this plan. Nothing was lost; remove a pattern or move to a plan without a limit."
+msgstr "Список заповнений для цього тарифу. Нічого не втрачено; видаліть шаблон або перейдіть на тариф без ліміту."
+
+msgid "You are not allowed to change these lists."
+msgstr "Ви не можете змінювати ці списки."
+
+msgid "Your own allow and deny lists are part of the paid plans. Nothing was changed."
+msgstr "Ваші власні списки дозволу й заборони є частиною платних тарифів. Нічого не змінено."
+
+msgid "Anti-Spam log"
+msgstr "Журнал Anti-Spam"
+
+msgid "Decision log"
+msgstr "Журнал рішень"
+
+msgid "Every submission with its score and the reasons behind the chosen action. Subjects are stored as salted hashes — no comment text, email address or IP is kept."
+msgstr "Кожне подання з його оцінкою та причинами обраної дії. Субʼєкти зберігаються як хеші з сіллю — текст коментаря, адреса електронної пошти чи IP не зберігаються."
+
+msgid "No decisions recorded yet."
+msgstr "Рішень ще не записано."
+
+msgid "When"
+msgstr "Коли"
+
+msgid "Entry point"
+msgstr "Точка входу"
+
+msgid "Action"
+msgstr "Дія"
+
+msgid "Score"
+msgstr "Оцінка"
+
+msgid "Reasons"
+msgstr "Причини"
+
+msgid "Allow list"
+msgstr "Список дозволу"
+
+msgid "Never touch this client"
+msgstr "Ніколи не чіпати цього клієнта"
+
+msgid "One click adds the hashed subject to the allow list, so it is never scored again."
+msgstr "Один клік додає хешований субʼєкт до списку дозволу, тож його більше ніколи не оцінюватимуть."
+
+msgid "Client added to the allow list."
+msgstr "Клієнта додано до списку дозволу."
+
+msgid "What the log adds up to"
+msgstr "Що показує журнал у сумі"
+
+msgid "Aggregates over the last %days% days: no extra storage, the same decisions counted a second way."
+msgstr "Зведення за останні %days% днів: без додаткового сховища, ті самі рішення, пораховані вдруге."
+
+msgid "Actions"
+msgstr "Дії"
+
+msgid "Top reasons"
+msgstr "Найчастіші причини"
+
+msgid "Per day"
+msgstr "За днями"
+
+msgid "Nothing recorded in this period."
+msgstr "За цей період нічого не записано."
+
+msgid "You are not allowed to change the allow list."
+msgstr "Ви не можете змінювати список дозволу."
+
+msgid "The one-click allow list is part of the suppression workflow plan. Nothing was changed."
+msgstr "Список дозволу в один клік є частиною тарифу з робочим процесом придушення. Нічого не змінено."
+
+msgid "Decision log export"
+msgstr "Експорт журналу рішень"
+
+msgid "Download the decision log (CSV)"
+msgstr "Завантажити журнал рішень (CSV)"
+
+msgid "Timestamps, entry points, actions, scores, reasons and hashed subjects — never comment text, email addresses or IP addresses."
+msgstr "Час, точки входу, дії, оцінки, причини й хешовані субʼєкти — ніколи текст коментаря, адреси електронної пошти чи IP."
+
+msgid "Download fresher spam lists when they are published"
+msgstr "Завантажувати свіжіші списки спаму, коли їх публікують"
+
+msgid "Opt-in: the site fetches the published list and sends nothing but the plugin version. Every file is checked against its published sha256 before it replaces the bundled one, and a failed check keeps the list you already have."
+msgstr "За згодою: сайт завантажує опублікований список і надсилає лише версію плагіна. Кожен файл звіряється з опублікованим sha256, перш ніж замінити вкладений, а невдала перевірка лишає список, який у вас уже є."
+
+msgid "Plan and licence"
+msgstr "Тариф і ліцензія"
+
+msgid "A licence key unlocks optional extras. It is verified on this site — nothing is sent anywhere, and spam protection works without a key."
+msgstr "Ключ ліцензії відкриває необовʼязкові додатки. Він перевіряється на цьому сайті — нічого нікуди не надсилається, і захист від спаму працює без ключа."
+
+msgid "Licence key"
+msgstr "Ключ ліцензії"
+
+msgid "No licence installed — the Free plan."
+msgstr "Ліцензії немає — безкоштовний тариф."
+
+msgid "That key is not valid. Check that you pasted all of it; the previous key, if any, was kept."
+msgstr "Цей ключ недійсний. Перевірте, чи вставлено його повністю; попередній ключ, якщо був, збережено."
+
+msgid "The licence public key on this site is not the one this build was published with, so no key can be checked. Reinstall the plugin from the official archive."
+msgstr "Файл публічного ключа ліцензії на цьому сайті не той, з яким цю збірку опубліковано, тому жоден ключ перевірити неможливо. Перевстановіть плагін з офіційного архіву."
+
+msgid "Active: %plan% plan."
+msgstr "Активно: тариф %plan%."
+
+msgid "Trial: %plan% plan, %days% days left."
+msgstr "Тріал: тариф %plan%, лишилось днів: %days%."
+
+msgid "The 14-day trial has ended — the Free plan. Spam protection is unchanged."
+msgstr "14-денний тріал завершився — безкоштовний тариф. Захист від спаму не змінився."
+
+msgid "Start the 14-day trial (no card, every extra included)"
+msgstr "Почати 14-денний тріал (без картки, усі додатки включено)"
+
+msgid "Expired: the %plan% plan is no longer active. Extras are off, spam protection is unchanged."
+msgstr "Термін дії минув: тариф %plan% більше не активний. Додатки вимкнено, захист від спаму не змінився."
+
+msgid "This key was refunded or revoked. Extras are off, spam protection is unchanged. If you bought it again, paste the new key."
+msgstr "Цей ключ повернено або відкликано. Додатки вимкнено, захист від спаму не змінився. Якщо ви купили його знову, вставте новий ключ."
+
+msgid "Dataset refresh: %recurrence%."
+msgstr "Оновлення наборів даних: %recurrence%."
+
+msgid "Sites: %used% of %limit%."
+msgstr "Сайти: %used% з %limit%."
+
+msgid "Sites: %used% of %limit% — this network is over the licence budget. Extras stay on; nothing was switched off, because only the vendor can count your other installs."
+msgstr "Сайти: %used% з %limit% — ця мережа перевищує бюджет ліцензії. Додатки лишаються ввімкненими; нічого не вимкнено, бо порахувати інші ваші установки може лише постачальник."
+
+msgid "Recorded so far"
+msgstr "Записано наразі"
+
+msgid "Nothing recorded yet."
+msgstr "Ще нічого не записано."
+
+msgid "Save changes"
+msgstr "Зберегти зміни"
+
+msgid "You are not allowed to change these settings."
+msgstr "Ви не можете змінювати ці налаштування."
+
+msgid "Your submission was blocked as spam."
+msgstr "Ваше подання заблоковано як спам."
+
+msgid "We could not verify this order. Please try again or contact us."
+msgstr "Ми не змогли перевірити це замовлення. Спробуйте ще раз або звʼяжіться з нами."
+
+msgid "You are not allowed to do that."
+msgstr "Вам це не дозволено."
+
+msgid "That email address is not valid."
+msgstr "Ця адреса електронної пошти недійсна."
+
+msgid "Too many requests. Please try again in a minute."
+msgstr "Забагато запитів. Спробуйте ще раз за хвилину."
+
+msgid "Too many login attempts from your address. Please wait a few minutes and try again."
+msgstr "Забагато спроб входу з вашої адреси. Зачекайте кілька хвилин і спробуйте знову."
+
+msgid "Held for review by Anti-Spam: score %score%. The reasons are in the decision log; approve or cancel the order as usual."
+msgstr "Утримано на перевірку Anti-Spam: оцінка %score%. Причини — в журналі рішень; схваліть або скасуйте замовлення як звичайно."
+
+msgid "You are not allowed to download the decision log."
+msgstr "Ви не можете завантажити журнал рішень."
+
+msgid "The CSV export is part of the extended retention plan. Nothing was lost: the log is still kept for the days shown on this screen."
+msgstr "Експорт CSV є частиною тарифу з подовженим зберіганням. Нічого не втрачено: журнал і далі зберігається за дні, показані на цьому екрані."
+
+msgid "Existing spam"
+msgstr "Наявний спам"
+
+msgid "Anti-Spam cleanup"
+msgstr "Чистка Anti-Spam"
+
+msgid "Check what was on this site before the plugin was installed. Nothing is changed here: this screen only lists what looks like spam and why."
+msgstr "Перевірте, що було на цьому сайті до встановлення плагіна. Тут нічого не змінюється: екран лише показує, що виглядає як спам і чому."
+
+msgid "Scanned %scanned%."
+msgstr "Перевірено %scanned%."
+
+msgid "About %total% rows in this history."
+msgstr "Приблизно %total% рядків у цій історії."
+
+msgid "%blocked% look like spam."
+msgstr "%blocked% виглядають як спам."
+
+msgid "Scan the next 100"
+msgstr "Перевірити наступні 100"
+
+msgid "Start over"
+msgstr "Почати заново"
+
+msgid "Nothing scanned yet. Press the button above to read the first hundred rows."
+msgstr "Ще нічого не перевірено. Натисніть кнопку вище, щоб прочитати першу сотню рядків."
+
+msgid "Object"
+msgstr "Обʼєкт"
+
+msgid "Kind"
+msgstr "Тип"
+
+msgid "Clean up what the scan found"
+msgstr "Прибрати те, що знайшов скан"
+
+msgid "%count% rows are waiting for a decision."
+msgstr "%count% рядків чекають на рішення."
+
+msgid "Spam and trash are reversible: spam can be undone from the comments screen, trash waits in the WordPress trash. Delete is permanent."
+msgstr "Спам і кошик оборотні: спам можна скасувати з екрана коментарів, кошик чекає в кошику WordPress. Видалення остаточне."
+
+msgid "Mark as spam"
+msgstr "Позначити як спам"
+
+msgid "Move to trash"
+msgstr "Перемістити в кошик"
+
+msgid "Delete permanently"
+msgstr "Видалити остаточно"
+
+msgid "Bulk cleanup is part of the Solo, Studio and Agency plans. Nothing was changed."
+msgstr "Масова чистка є частиною тарифів Solo, Studio та Agency. Нічого не змінено."
+
+msgid "What this site is doing"
+msgstr "Що робить цей сайт"
+
+msgid "One glance: the version that is running, the datasets it has, and what the engine decided in the last thirty days. The same numbers `wp antispam status` prints."
+msgstr "Один погляд: версія, яка працює, набори даних, які вона має, і що рушій вирішив за останні тридцять днів. Ті самі числа, що друкує `wp antispam status`."
+
+msgid "Field"
+msgstr "Поле"
+
+msgid "Value"
+msgstr "Значення"
+
+msgid "Plugin version"
+msgstr "Версія плагіна"
+
+msgid "Database schema"
+msgstr "Схема бази даних"
+
+msgid "Dataset files"
+msgstr "Файли наборів даних"
+
+msgid "Mode"
+msgstr "Режим"
+
+msgid "On provider failure"
+msgstr "При збої провайдера"
+
+msgid "Log kept for (days)"
+msgstr "Журнал зберігається (днів)"
+
+msgid "Decisions in 30 days"
+msgstr "Рішень за 30 днів"
+
+msgid "Fail-open events in 30 days"
+msgstr "Подій fail-open за 30 днів"
+
+msgid "Last decision"
+msgstr "Останнє рішення"
+
+msgid "Enforce"
+msgstr "Примусово"
+
+msgid "Observe only (dry run)"
+msgstr "Лише спостереження (пробний режим)"
+
+msgid "Nothing yet"
+msgstr "Ще нічого"
+

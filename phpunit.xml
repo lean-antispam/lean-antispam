@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Suites are added as the matching stage lands (docs/PLAN.md):
+	S0 unit+arch · S1 property · S2 corpus · S3 contract+integration · S5 security+privacy+i18n · S6 chaos · S8 billing.
+	Command names in composer.json are stable from S0 on, so a suite must exist before its stage gate can run.
+-->
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+	bootstrap="tests/bootstrap.php"
+	colors="true"
+	cacheDirectory=".phpunit.cache"
+	executionOrder="depends,defects"
+	beStrictAboutOutputDuringTests="true"
+	failOnWarning="true"
+	failOnRisky="true"
+	failOnDeprecation="false"
+	failOnEmptyTestSuite="true"
+>
+	<testsuites>
+		<testsuite name="unit">
+			<directory>tests/Unit</directory>
+		</testsuite>
+		<testsuite name="arch">
+			<directory>tests/Arch</directory>
+		</testsuite>
+		<testsuite name="property">
+			<directory>tests/Property</directory>
+		</testsuite>
+		<testsuite name="corpus">
+			<directory>tests/Corpus</directory>
+		</testsuite>
+		<testsuite name="contract">
+			<directory>tests/Contract</directory>
+		</testsuite>
+		<testsuite name="integration">
+			<directory>tests/Integration</directory>
+		</testsuite>
+		<testsuite name="security">
+			<directory>tests/Security</directory>
+		</testsuite>
+		<testsuite name="chaos">
+			<directory>tests/Chaos</directory>
+		</testsuite>
+		<testsuite name="privacy">
+			<directory>tests/Privacy</directory>
+		</testsuite>
+		<testsuite name="i18n">
+			<directory>tests/I18n</directory>
+		</testsuite>
+		<testsuite name="billing">
+			<directory>tests/Billing</directory>
+		</testsuite>
+	</testsuites>
+
+	<source>
+		<include>
+			<directory suffix=".php">src</directory>
+		</include>
+	</source>
+
+	<php>
+		<ini name="error_reporting" value="-1"/>
+		<ini name="display_errors" value="1"/>
+		<ini name="memory_limit" value="512M"/>
+		<env name="ANTISPAM_ENV" value="test"/>
+	</php>
+</phpunit>

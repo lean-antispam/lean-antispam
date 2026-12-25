@@ -1,0 +1,508 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: nl_NL\n"
+"MIME-Version: 1.0\n"
+"X-Domain: lean-antispam\n"
+
+msgid "Lean Anti-Spam"
+msgstr "Lean Anti-Spam"
+
+msgid "https://github.com/masteritua/lean-antispam"
+msgstr "https://github.com/masteritua/lean-antispam"
+
+msgid "Local-first anti-spam for WordPress: honeypot, timing, rate limits and bundled datasets. No cloud calls, no API key, no visitor data leaves the site."
+msgstr "Lokale anti-spam voor WordPress: honeypot, invultijd, snelheidslimieten en meegeleverde datasets. Geen cloudaanroepen, geen API-sleutel, geen bezoekersgegevens verlaten de site."
+
+msgid "Local Spam"
+msgstr "Local Spam"
+
+msgid "https://github.com/masteritua"
+msgstr "https://github.com/masteritua"
+
+msgid "Lean Anti-Spam Pro needs the free Lean Anti-Spam plugin: install and activate it to use your licence."
+msgstr "Lean Anti-Spam Pro vereist de gratis plugin Lean Anti-Spam: installeer en activeer die om je licentie te gebruiken."
+
+msgid "Anti-spam decisions"
+msgstr "Anti-spambeslissingen"
+
+msgid "Hashed identifier"
+msgstr "Gehashte identificatie"
+
+msgid "Stored records"
+msgstr "Opgeslagen records"
+
+msgid "This request was blocked."
+msgstr "Dit verzoek is geblokkeerd."
+
+msgid "Anti-Spam"
+msgstr "Anti-Spam"
+
+msgid "Local-first spam protection. No data leaves this site."
+msgstr "Lokale spambeveiliging. Er verlaten geen gegevens deze site."
+
+msgid "When the remote service is unavailable"
+msgstr "Als de externe dienst niet bereikbaar is"
+
+msgid "Let submissions through (recommended)"
+msgstr "Inzendingen doorlaten (aanbevolen)"
+
+msgid "Hold submissions for review"
+msgstr "Inzendingen tegenhouden voor controle"
+
+msgid "Block threshold"
+msgstr "Blokkeerdrempel"
+
+msgid "Hold orders scoring at least"
+msgstr "Bestellingen tegenhouden vanaf score"
+
+msgid "Review threshold"
+msgstr "Controledrempel"
+
+msgid "Challenge threshold"
+msgstr "Uitdaagdrempel"
+
+msgid "Remote lookup timeout (ms)"
+msgstr "Time-out externe opvraag (ms)"
+
+msgid "Reputation cache lifetime (s)"
+msgstr "Levensduur reputatiecache (s)"
+
+msgid "Reputation API key (optional)"
+msgstr "Reputatie-API-sleutel (optioneel)"
+
+msgid "Usage counters"
+msgstr "Gebruikstellers"
+
+msgid "Opt-in, local only: this version sends nothing anywhere. Counted: the events listed below — no IP address, email address, comment text, user agent or site URL is ever stored with them. Switching the option off deletes them."
+msgstr "Met toestemming, alleen lokaal: deze versie verstuurt niets. Geteld worden de gebeurtenissen hieronder — IP-adres, e-mailadres, commentaartekst, user agent en site-URL worden er nooit bij opgeslagen. De optie uitzetten verwijdert ze."
+
+msgid "Record anonymous usage counters on this site"
+msgstr "Anonieme gebruikstellers op deze site vastleggen"
+
+msgid "activation — that the plugin was switched on, counted once per activation"
+msgstr "activering — dat de plugin is aangezet, één keer per activering geteld"
+
+msgid "trial start — that the 14-day trial was begun, counted once, with the plan it unlocks"
+msgstr "start van proefperiode — dat de proefperiode van 14 dagen begon, één keer geteld, met het plan dat het opent"
+
+msgid "plan change — that the plan in force changed (for example free to paid, or paid to free), with the two plan names and no account detail"
+msgstr "planwijziging — dat het geldende plan veranderde (bijvoorbeeld van gratis naar betaald, of andersom), met de twee plannamen en zonder accountgegevens"
+
+msgid "licence rejected — that a key did not verify, or that the public key file on this site is not the one this build was published with, counted once per request"
+msgstr "licentie geweigerd — dat een sleutel niet is geverifieerd of dat het bestand met de publieke sleutel op deze site niet het bestand is waarmee deze build is gepubliceerd, één keer per verzoek geteld"
+
+msgid "Pause logins from one address after 10 failed attempts in 10 minutes"
+msgstr "Inloggen vanaf één adres pauzeren na 10 mislukte pogingen in 10 minuten"
+
+msgid "Keep the decision log for (days)"
+msgstr "Beslissingslogboek bewaren (dagen)"
+
+msgid "Refused before the page (30 days)"
+msgstr "Geweigerd vóór de pagina (30 dagen)"
+
+msgid "Would have been refused (30 days)"
+msgstr "Zou zijn geweigerd (30 dagen)"
+
+msgid "Crawlers refused"
+msgstr "Geweigerde crawlers"
+
+msgid "Estimated bytes never sent"
+msgstr "Geschatte nooit verzonden bytes"
+
+msgid "Counting"
+msgstr "Telling"
+
+msgid "exact (object cache)"
+msgstr "exact (objectcache)"
+
+msgid "sampled (no object cache)"
+msgstr "steekproef (geen objectcache)"
+
+msgid "Early layer policy (Studio and Agency)"
+msgstr "Beleid van de vroege laag (Studio en Agency)"
+
+msgid "One JSON document: per-route request windows, addresses and networks you always refuse, addresses you always trust, and the crawlers you want to keep out. Leave it empty to keep the defaults. The same document travels through wp antispam policy export and import, so one site can configure the rest."
+msgstr "Eén JSON-document: verzoekvensters per route, adressen en netwerken die je altijd weigert, adressen die je altijd vertrouwt en de crawlers die je buiten wilt houden. Laat het leeg om de standaardwaarden te houden. Hetzelfde document reist via wp antispam policy export en import, zodat één site de rest kan instellen."
+
+msgid "Example: {\"hardMode\":false,\"routes\":[{\"path\":\"/checkout\",\"limit\":5,\"window\":60}],\"ips\":[\"203.0.113.0/24\"],\"allowIps\":[\"198.51.100.7\"],\"bots\":{\"deny\":[\"bytespider\"]}}"
+msgstr "Voorbeeld: {\"hardMode\":false,\"routes\":[{\"path\":\"/checkout\",\"limit\":5,\"window\":60}],\"ips\":[\"203.0.113.0/24\"],\"allowIps\":[\"198.51.100.7\"],\"bots\":{\"deny\":[\"bytespider\"]}}"
+
+msgid "That policy was not applied: the previous one is still in force. Reason"
+msgstr "Dat beleid is niet toegepast: het vorige blijft van kracht. Reden"
+
+msgid "Also refuse a client that sends too many requests (deny instead of only logging)"
+msgstr "Ook een client weigeren die te veel verzoeken stuurt (weigeren in plaats van alleen loggen)"
+
+msgid "Counts requests that change something — a comment, a registration, a checkout — per address, and refuses the ones over the limit with a 429 and a Retry-After. Off by default: a shared address (an office, a phone network, a school) can look like a flood. While it is off, the count is still written to the log, so you can see what would have happened."
+msgstr "Telt verzoeken die iets wijzigen — een reactie, een registratie, een checkout — per adres, en weigert de verzoeken boven de limiet met een 429 en een Retry-After. Standaard uit: een gedeeld adres (een kantoor, een mobiel netwerk, een school) kan op een flood lijken. Zolang het uit staat wordt de telling alsnog gelogd, zodat je ziet wat er gebeurd zou zijn."
+
+msgid "Requests allowed per window"
+msgstr "Toegestane verzoeken per venster"
+
+msgid "Window length in seconds"
+msgstr "Vensterlengte in seconden"
+
+msgid "Refuse known hostile addresses before the page is built"
+msgstr "Bekende vijandige adressen weigeren voordat de pagina wordt gebouwd"
+
+msgid "Requests that change something — a comment, a registration, a checkout — are refused with a 403 when the address is on the signed list. Normal page views, signed-in visitors and the login screen are never touched. Turn this off if a real customer is caught: the decision is still recorded, nothing is blocked."
+msgstr "Verzoeken die iets wijzigen — een reactie, een registratie, een checkout — worden geweigerd met een 403 als het adres op de ondertekende lijst staat. Gewone paginaweergaven, ingelogde bezoekers en het inlogscherm worden nooit geraakt. Zet dit uit als een echte klant wordt getroffen: de beslissing wordt nog steeds vastgelegd, er wordt niets geblokkeerd."
+
+msgid "Dry run: record what would have happened, block nothing"
+msgstr "Proefmodus: vastleggen wat er gebeurd zou zijn, niets blokkeren"
+
+msgid "Every decision is still scored and logged, and the log shows what the thresholds wanted. Nothing is blocked, held or challenged while this is on — useful for a first week, or before tightening the thresholds."
+msgstr "Elke beslissing wordt nog steeds gescoord en gelogd, en het logboek laat zien wat de drempels wilden. Er wordt niets geblokkeerd, tegengehouden of uitgedaagd zolang dit aan staat — handig in de eerste week, of voordat je de drempels aanscherpt."
+
+msgid "dry run — would have been %action%"
+msgstr "proefmodus — zou %action% zijn geweest"
+
+msgid "Anti-Spam lists"
+msgstr "Anti-Spam-lijsten"
+
+msgid "Your own allow and deny lists"
+msgstr "Je eigen allow- en denylijsten"
+
+msgid "Patterns you write yourself, checked before the heuristics: an allow match is never scored again, a deny match blocks on its own. Use * for any run of characters and ? for one."
+msgstr "Patronen die je zelf schrijft, gecontroleerd vóór de heuristieken: een allow-treffer wordt nooit opnieuw gescoord, een deny-treffer blokkeert op zichzelf. Gebruik * voor een reeks tekens en ? voor één."
+
+msgid "%used% patterns stored."
+msgstr "%used% patronen opgeslagen."
+
+msgid "%used% of %limit% patterns stored."
+msgstr "%used% van %limit% patronen opgeslagen."
+
+msgid "List"
+msgstr "Lijst"
+
+msgid "Matches"
+msgstr "Treffers"
+
+msgid "Pattern"
+msgstr "Patroon"
+
+msgid "Remove"
+msgstr "Verwijderen"
+
+msgid "Deny (block)"
+msgstr "Deny (blokkeren)"
+
+msgid "Allow (never touch)"
+msgstr "Allow (nooit aanraken)"
+
+msgid "Email address"
+msgstr "E-mailadres"
+
+msgid "Email domain"
+msgstr "E-maildomein"
+
+msgid "IP address"
+msgstr "IP-adres"
+
+msgid "User agent"
+msgstr "User agent"
+
+msgid "Add a pattern"
+msgstr "Patroon toevoegen"
+
+msgid "Add"
+msgstr "Toevoegen"
+
+msgid "Import CSV"
+msgstr "CSV importeren"
+
+msgid "One entry per line: list,kind,pattern — for example deny,email,*@spam.example. Lines starting with # are ignored, and an entry that already exists is skipped."
+msgstr "Eén regel per item: lijst,soort,patroon — bijvoorbeeld deny,email,*@spam.example. Regels die met # beginnen worden genegeerd en een item dat al bestaat wordt overgeslagen."
+
+msgid "Import"
+msgstr "Importeren"
+
+msgid "No patterns yet."
+msgstr "Nog geen patronen."
+
+msgid "Pattern added."
+msgstr "Patroon toegevoegd."
+
+msgid "Pattern removed."
+msgstr "Patroon verwijderd."
+
+msgid "Nothing was changed: the pattern was invalid or already in the list."
+msgstr "Er is niets gewijzigd: het patroon was ongeldig of stond al in de lijst."
+
+msgid "Import finished."
+msgstr "Import voltooid."
+
+msgid "The list is full for this plan. Nothing was lost; remove a pattern or move to a plan without a limit."
+msgstr "De lijst is vol voor dit plan. Er ging niets verloren; verwijder een patroon of stap over naar een plan zonder limiet."
+
+msgid "You are not allowed to change these lists."
+msgstr "Je mag deze lijsten niet wijzigen."
+
+msgid "Your own allow and deny lists are part of the paid plans. Nothing was changed."
+msgstr "Je eigen allow- en denylijsten horen bij de betaalde plannen. Er is niets gewijzigd."
+
+msgid "Anti-Spam log"
+msgstr "Anti-Spam-logboek"
+
+msgid "Decision log"
+msgstr "Beslissingslogboek"
+
+msgid "Every submission with its score and the reasons behind the chosen action. Subjects are stored as salted hashes — no comment text, email address or IP is kept."
+msgstr "Elke inzending met score en de redenen achter de gekozen actie. Subjecten worden opgeslagen als gehashte waarden met salt — geen commentaartekst, e-mailadres of IP wordt bewaard."
+
+msgid "No decisions recorded yet."
+msgstr "Nog geen beslissingen vastgelegd."
+
+msgid "When"
+msgstr "Wanneer"
+
+msgid "Entry point"
+msgstr "Invoerpunt"
+
+msgid "Action"
+msgstr "Actie"
+
+msgid "Score"
+msgstr "Score"
+
+msgid "Reasons"
+msgstr "Redenen"
+
+msgid "Allow list"
+msgstr "Allow-lijst"
+
+msgid "Never touch this client"
+msgstr "Deze client nooit aanraken"
+
+msgid "One click adds the hashed subject to the allow list, so it is never scored again."
+msgstr "Eén klik zet het gehashte subject op de allow-lijst, zodat het nooit opnieuw wordt gescoord."
+
+msgid "Client added to the allow list."
+msgstr "Client toegevoegd aan de allow-lijst."
+
+msgid "What the log adds up to"
+msgstr "Wat het logboek optelt"
+
+msgid "Aggregates over the last %days% days: no extra storage, the same decisions counted a second way."
+msgstr "Totalen over de laatste %days% dagen: geen extra opslag, dezelfde beslissingen op een andere manier geteld."
+
+msgid "Actions"
+msgstr "Acties"
+
+msgid "Top reasons"
+msgstr "Meest voorkomende redenen"
+
+msgid "Per day"
+msgstr "Per dag"
+
+msgid "Nothing recorded in this period."
+msgstr "Niets vastgelegd in deze periode."
+
+msgid "You are not allowed to change the allow list."
+msgstr "Je mag de allow-lijst niet wijzigen."
+
+msgid "The one-click allow list is part of the suppression workflow plan. Nothing was changed."
+msgstr "De allow-lijst met één klik hoort bij het plan met onderdrukkingsworkflow. Er is niets gewijzigd."
+
+msgid "Decision log export"
+msgstr "Export van het beslissingslogboek"
+
+msgid "Download the decision log (CSV)"
+msgstr "Beslissingslogboek downloaden (CSV)"
+
+msgid "Timestamps, entry points, actions, scores, reasons and hashed subjects — never comment text, email addresses or IP addresses."
+msgstr "Tijdstempels, invoerpunten, acties, scores, redenen en gehashte subjecten — nooit commentaartekst, e-mailadressen of IP-adressen."
+
+msgid "Download fresher spam lists when they are published"
+msgstr "Versere spamlijsten downloaden zodra ze verschijnen"
+
+msgid "Opt-in: the site fetches the published list and sends nothing but the plugin version. Every file is checked against its published sha256 before it replaces the bundled one, and a failed check keeps the list you already have."
+msgstr "Met toestemming: de site haalt de gepubliceerde lijst op en stuurt alleen de pluginversie. Elk bestand wordt tegen de gepubliceerde sha256 gecontroleerd voordat het de meegeleverde vervangt, en een mislukte controle houdt de lijst die je al hebt."
+
+msgid "Plan and licence"
+msgstr "Plan en licentie"
+
+msgid "A licence key unlocks optional extras. It is verified on this site — nothing is sent anywhere, and spam protection works without a key."
+msgstr "Een licentiesleutel opent optionele extra's. Hij wordt op deze site geverifieerd — er wordt niets verstuurd, en spambeveiliging werkt zonder sleutel."
+
+msgid "Licence key"
+msgstr "Licentiesleutel"
+
+msgid "No licence installed — the Free plan."
+msgstr "Geen licentie geïnstalleerd — het Free-plan."
+
+msgid "That key is not valid. Check that you pasted all of it; the previous key, if any, was kept."
+msgstr "Die sleutel is ongeldig. Controleer of je hem helemaal hebt geplakt; de vorige sleutel, als die er was, is bewaard."
+
+msgid "The licence public key on this site is not the one this build was published with, so no key can be checked. Reinstall the plugin from the official archive."
+msgstr "Het bestand met de publieke licentiesleutel op deze site is niet het bestand waarmee deze build is gepubliceerd, dus geen enkele sleutel kan worden gecontroleerd. Herinstalleer de plugin uit het officiële archief."
+
+msgid "Active: %plan% plan."
+msgstr "Actief: plan %plan%."
+
+msgid "Trial: %plan% plan, %days% days left."
+msgstr "Proef: plan %plan%, nog %days% dagen."
+
+msgid "The 14-day trial has ended — the Free plan. Spam protection is unchanged."
+msgstr "De proefperiode van 14 dagen is afgelopen — het Free-plan. De spambeveiliging is ongewijzigd."
+
+msgid "Start the 14-day trial (no card, every extra included)"
+msgstr "Start de proefperiode van 14 dagen (geen kaart, alle extra's inbegrepen)"
+
+msgid "Expired: the %plan% plan is no longer active. Extras are off, spam protection is unchanged."
+msgstr "Verlopen: het plan %plan% is niet meer actief. Extra's staan uit, de spambeveiliging is ongewijzigd."
+
+msgid "This key was refunded or revoked. Extras are off, spam protection is unchanged. If you bought it again, paste the new key."
+msgstr "Deze sleutel is terugbetaald of ingetrokken. Extra's staan uit, de spambeveiliging is ongewijzigd. Heb je hem opnieuw gekocht, plak dan de nieuwe sleutel."
+
+msgid "Dataset refresh: %recurrence%."
+msgstr "Datasetverversing: %recurrence%."
+
+msgid "Sites: %used% of %limit%."
+msgstr "Sites: %used% van %limit%."
+
+msgid "Sites: %used% of %limit% — this network is over the licence budget. Extras stay on; nothing was switched off, because only the vendor can count your other installs."
+msgstr "Sites: %used% van %limit% — dit netwerk zit boven het licentiebudget. Extra's blijven aan; er is niets uitgezet, omdat alleen de leverancier je andere installaties kan tellen."
+
+msgid "Recorded so far"
+msgstr "Tot nu toe vastgelegd"
+
+msgid "Nothing recorded yet."
+msgstr "Nog niets vastgelegd."
+
+msgid "Save changes"
+msgstr "Wijzigingen opslaan"
+
+msgid "You are not allowed to change these settings."
+msgstr "Je mag deze instellingen niet wijzigen."
+
+msgid "Your submission was blocked as spam."
+msgstr "Je inzending is als spam geblokkeerd."
+
+msgid "We could not verify this order. Please try again or contact us."
+msgstr "We konden deze bestelling niet verifiëren. Probeer het opnieuw of neem contact op."
+
+msgid "You are not allowed to do that."
+msgstr "Dat mag je niet doen."
+
+msgid "That email address is not valid."
+msgstr "Dat e-mailadres is ongeldig."
+
+msgid "Too many requests. Please try again in a minute."
+msgstr "Te veel verzoeken. Probeer het over een minuut opnieuw."
+
+msgid "Too many login attempts from your address. Please wait a few minutes and try again."
+msgstr "Te veel inlogpogingen vanaf je adres. Wacht een paar minuten en probeer opnieuw."
+
+msgid "Held for review by Anti-Spam: score %score%. The reasons are in the decision log; approve or cancel the order as usual."
+msgstr "Tegenhouden voor controle door Anti-Spam: score %score%. De redenen staan in het beslissingslogboek; keur de bestelling goed of annuleer hem zoals gewoonlijk."
+
+msgid "You are not allowed to download the decision log."
+msgstr "Je mag het beslissingslogboek niet downloaden."
+
+msgid "The CSV export is part of the extended retention plan. Nothing was lost: the log is still kept for the days shown on this screen."
+msgstr "De CSV-export hoort bij het plan met verlengde bewaring. Er ging niets verloren: het logboek blijft bewaard voor de dagen die dit scherm toont."
+
+msgid "Existing spam"
+msgstr "Bestaande spam"
+
+msgid "Anti-Spam cleanup"
+msgstr "Anti-Spam opschonen"
+
+msgid "Check what was on this site before the plugin was installed. Nothing is changed here: this screen only lists what looks like spam and why."
+msgstr "Bekijk wat er op deze site stond voordat de plugin werd geïnstalleerd. Hier wordt niets gewijzigd: dit scherm laat alleen zien wat op spam lijkt en waarom."
+
+msgid "Scanned %scanned%."
+msgstr "%scanned% gecontroleerd."
+
+msgid "About %total% rows in this history."
+msgstr "Ongeveer %total% regels in deze geschiedenis."
+
+msgid "%blocked% look like spam."
+msgstr "%blocked% lijken spam."
+
+msgid "Scan the next 100"
+msgstr "De volgende 100 controleren"
+
+msgid "Start over"
+msgstr "Opnieuw beginnen"
+
+msgid "Nothing scanned yet. Press the button above to read the first hundred rows."
+msgstr "Nog niets gecontroleerd. Druk op de knop hierboven om de eerste honderd regels te lezen."
+
+msgid "Object"
+msgstr "Object"
+
+msgid "Kind"
+msgstr "Soort"
+
+msgid "Clean up what the scan found"
+msgstr "Opruimen wat de controle vond"
+
+msgid "%count% rows are waiting for a decision."
+msgstr "%count% regels wachten op een beslissing."
+
+msgid "Spam and trash are reversible: spam can be undone from the comments screen, trash waits in the WordPress trash. Delete is permanent."
+msgstr "Spam en prullenbak zijn omkeerbaar: spam kan ongedaan worden gemaakt op het reactiescherm, de prullenbak wacht in die van WordPress. Verwijderen is definitief."
+
+msgid "Mark as spam"
+msgstr "Als spam markeren"
+
+msgid "Move to trash"
+msgstr "Naar de prullenbak"
+
+msgid "Delete permanently"
+msgstr "Definitief verwijderen"
+
+msgid "Bulk cleanup is part of the Solo, Studio and Agency plans. Nothing was changed."
+msgstr "Massale opschoning hoort bij de plannen Solo, Studio en Agency. Er is niets gewijzigd."
+
+msgid "What this site is doing"
+msgstr "Wat deze site doet"
+
+msgid "One glance: the version that is running, the datasets it has, and what the engine decided in the last thirty days. The same numbers `wp antispam status` prints."
+msgstr "In één oogopslag: de draaiende versie, de datasets die er zijn en wat de engine de laatste dertig dagen besloot. Dezelfde cijfers die `wp antispam status` toont."
+
+msgid "Field"
+msgstr "Veld"
+
+msgid "Value"
+msgstr "Waarde"
+
+msgid "Plugin version"
+msgstr "Pluginversie"
+
+msgid "Database schema"
+msgstr "Databaseschema"
+
+msgid "Dataset files"
+msgstr "Datasetbestanden"
+
+msgid "Mode"
+msgstr "Modus"
+
+msgid "On provider failure"
+msgstr "Bij uitval van de provider"
+
+msgid "Log kept for (days)"
+msgstr "Logboek bewaard (dagen)"
+
+msgid "Decisions in 30 days"
+msgstr "Beslissingen in 30 dagen"
+
+msgid "Fail-open events in 30 days"
+msgstr "Fail-open-gebeurtenissen in 30 dagen"
+
+msgid "Last decision"
+msgstr "Laatste beslissing"
+
+msgid "Enforce"
+msgstr "Handhaven"
+
+msgid "Observe only (dry run)"
+msgstr "Alleen observeren (proefmodus)"
+
+msgid "Nothing yet"
+msgstr "Nog niets"
+

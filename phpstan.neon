@@ -1,0 +1,73 @@
+# PHPStan — ARCHITECTURE.md §3/§10: level 9, no baseline for src/Core.
+# Gate: `composer stan` (part of `composer ci:static`).
+includes:
+    - vendor/phpstan/phpstan-strict-rules/rules.neon
+    - vendor/phpstan/phpstan-deprecation-rules/rules.neon
+    - vendor/szepeviktor/phpstan-wordpress/extension.neon
+
+parameters:
+    level: 9
+    bootstrapFiles:
+        - tests/bootstrap.php
+    # WP-CLI is present on an operator's box, not in this repo. `scanFiles` (not `stubFiles`: a stub
+    # enriches a symbol PHPStan already knows, it cannot introduce one) teaches the analysis the two
+    # symbols the plugin touches, including `WP_CLI::error(): never` (ADR-099).
+    scanFiles:
+        - tests/Support/wp-cli.stub
+        # WooCommerce / CF7 / WPForms are installed in the test WordPress, not in composer.json: the
+        # integration tests that drive them (GAP-2/GAP-3) need the symbols the analysis cannot see.
+        - tests/Support/third-party-plugins.stub
+    phpVersion: 80100
+    paths:
+        - src
+        - tests
+        - lean-antispam.php
+        - bin
+    treatPhpDocTypesAsCertain: true
+    reportUnmatchedIgnoredErrors: true
+    checkUninitializedProperties: true
+    checkExplicitMixed: false
+    checkImplicitMixed: false
+    ignoreErrors: []
+    excludePaths:
+        - tests/Bench/factory-paid.php
+        - tests/Contract/WpLicenseProviderContractTest.php
+        - tests/Integration/BulkCleanupTest.php
+        - tests/Integration/CustomListsTest.php
+        - tests/Integration/ExportTest.php
+        - tests/Integration/PowChallengeTest.php
+        - tests/Integration/ProUninstallTest.php
+        - tests/Integration/StrikeLedgerTest.php
+        - tests/Integration/TrialExpiryTest.php
+        - tests/Integration/WooCommerceHposTest.php
+        - tests/Support/AddonPresence.php
+        - tests/Support/WordPressTestCase.php
+        - tests/Unit/ClaimsTest.php
+        - tests/Unit/CustomListTest.php
+        - tests/Unit/EarlyPolicyTest.php
+        - tests/Unit/EditionTest.php
+        - tests/Unit/EntitlementRegistryTest.php
+        - tests/Unit/ExportHandlerTest.php
+        - tests/Unit/LicenseSectionTest.php
+        - tests/Unit/ListActionHandlerTest.php
+        - tests/Unit/OrderScoringListenerTest.php
+        - tests/Unit/OrderScoringTest.php
+        - tests/Unit/PlanMilestoneTest.php
+        - tests/Unit/PowChallengeGuardTest.php
+        - tests/Unit/PowChallengeTest.php
+        - tests/Unit/ProChallengeAndOrderTest.php
+        - tests/Unit/ProCustomListWiringTest.php
+        - tests/Unit/ProDecisionLogTest.php
+        - tests/Unit/ProRetentionTest.php
+        - tests/Unit/RepeatOffenderTest.php
+        - tests/Unit/SuppressHandlerTest.php
+        - tests/Unit/TrialTest.php
+        - tests/bootstrap.php
+        - tests/Fixtures/*
+        - vendor/*
+        - node_modules/*
+        - dist/*
+    universalObjectCratesClasses:
+        - stdClass
+        - WP_Error
+    # WP symbols come from szepeviktor/phpstan-wordpress (php-stubs/wordpress-stubs).

@@ -14,9 +14,9 @@
 		"env:stop": "bin/e2e-env.sh --stop"
 	},
 	"devDependencies": {
-		"@axe-core/playwright": "^4.13.0",
-		"@playwright/test": "^1.65.2",
-		"@types/node": "^26.6.11",
-		"typescript": "^7.0.2"
+		"@axe-core/playwright": "^4.14.1",
+		"@playwright/test": "^1.66.1",
+		"@types/node": "^26.6.12",
+		"typescript": "^7.1.2"
 	}
 }

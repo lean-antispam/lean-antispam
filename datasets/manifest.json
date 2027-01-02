@@ -1,0 +1,25 @@
+{
+    "schema": 1,
+    "datasets": {
+        "disposable-domains.bloom": {
+            "sha256": "3a7015af217c1bf1e89ba2977b7f40b024c3f9be9704c3f008438041624b6cdd",
+            "bytes": 69150
+        },
+        "disposable-domains.idx": {
+            "sha256": "9dd1864a97d9c09ba34c035a89e13f55df5993350d72df17d678ebe40e42f295",
+            "bytes": 461624
+        },
+        "disposable-domains.json": {
+            "sha256": "633858077d31ea577bbadaea94c75d19daea0641c1fee5bbf90e6d2fed6f8956",
+            "bytes": 1000647
+        },
+        "revoked-licenses.json": {
+            "sha256": "bc8e2c30324438f722b96b54218e92d5adeda0750970f4f3188b22a297b77c77",
+            "bytes": 216
+        },
+        "tor-exit-nodes.json": {
+            "sha256": "5a83f1e05fdaf2263ae0aa2291da2e6f63da0901d4241c29c2667ae215069da9",
+            "bytes": 22007
+        }
+    }
+}

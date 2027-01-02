@@ -1,0 +1,227 @@
+name: Matrix (T12)
+
+# T12 — the compatibility matrix (docs/TESTING.md T12, S7).
+#
+# Every leg downloads the WordPress version under test, installs the *packaged* plugin (vendor/psr
+# inside the zip, no composer after unpacking), activates it and runs docs/examples/wp-smoke.php.
+# A leg is green only when the smoke passes AND `debug.log` stayed empty — from PHP 8.4 up that is
+# the deprecation gate the matrix exists for as much as the functional one.
+#
+# The weekly job in ci.yml keeps the multisite axis; this one is nightly and covers the full
+# PHP x WP x database cross, plus the SQLite drop-in that has no database service at all.
+
+# Heavy in the private repository (2 000 monthly minutes, not purchasable — docs/VPS-PLAN.md
+# «Бюджет CI»): one dispatch of the full cross is 68 legs and cost ~57 job-minutes (four dispatches
+# on 2026-12-28 = ~230 of the month), so the whole workflow is gated on PUBLIC_TREE and never runs
+# in the private monorepo — a private `workflow_dispatch` is now a no-op. Dispatch it in the public
+# repository (unlimited minutes), and the nightly PHP x WP x database cross stays in ci.yml's
+# `compatibility` job, which ships to the public tree (docs/REPO-PLAN.md Ф2.6).
+on:
+  schedule:
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: matrix-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  compat:
+    name: compat php${{ matrix.php }} wp${{ matrix.wp }} ${{ matrix.db }}
+    if: vars.PUBLIC_TREE == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.1', '8.2', '8.3', '8.4', '8.5', '8.6']
+        # Every minor line the site claims (docs/WP-COMPAT-PLAN.md §1): 6.4 (Requires at least) …
+        # 7.2 (Tested up to). `latest` tracks 7.2.x patches.
+        wp: ['6.4', '6.5', '6.6', '6.7', '6.8', '6.9', '7.0', '7.1', 'latest']
+        db: ['mysql', 'mariadb']
+        exclude:
+          # Combos nobody ships: an old PHP with a new WP, and the newest PHP against the oldest line
+          # (that pair is the 6.4 leg's job on 8.1/8.3, not a place to require a clean deprecation log).
+          - php: '8.1'
+            wp: '7.0'
+          - php: '8.1'
+            wp: '7.1'
+          - php: '8.1'
+            wp: 'latest'
+          - php: '8.4'
+            wp: '6.4'
+          # Old WP lines are not obliged to be deprecation-free on the newest PHP
+          # (docs/PHP-COMPAT-PLAN.md §2.2): the 6.4 edge stays covered on 8.1/8.3.
+          - php: '8.5'
+            wp: '6.4'
+          - php: '8.5'
+            wp: '6.5'
+          - php: '8.5'
+            wp: '6.6'
+          - php: '8.6'
+            wp: '6.4'
+          - php: '8.6'
+            wp: '6.5'
+          - php: '8.6'
+            wp: '6.6'
+    services:
+      db:
+        image: ${{ matrix.db == 'mariadb' && 'mariadb:10.11' || 'mysql:8.0' }}
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: wordpress
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -proot --silent"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: shivammathur/setup-php@4424c9aab975b57bd706ee5a39c6b4334d6e4f60 # 2.40.0
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: composer:v2, wp-cli
+      - name: Build the shippable package
+        run: |
+          composer install --prefer-dist --no-progress --no-interaction
+          bin/build-package.sh --out "$RUNNER_TEMP/dist"
+      - name: Install WordPress
+        env:
+          WP_PATH: ${{ runner.temp }}/wp
+          WP_URL: http://localhost:8080
+        run: |
+          set -euo pipefail
+          if [ '${{ matrix.wp }}' = 'latest' ]; then
+            wp core download --path="$WP_PATH"
+          else
+            wp core download --path="$WP_PATH" --version='${{ matrix.wp }}'
+          fi
+          wp config create --path="$WP_PATH" --dbname=wordpress --dbuser=root --dbpass=root \
+            --dbhost=127.0.0.1:3306 --skip-check
+          wp config set WP_DEBUG true --raw --path="$WP_PATH"
+          wp config set WP_DEBUG_LOG true --raw --path="$WP_PATH"
+          wp core install --path="$WP_PATH" --url="$WP_URL" --title="T12" \
+            --admin_user=admin --admin_password=password --admin_email=t12@example.test --skip-email
+      - name: Activate the packaged plugin
+        env:
+          WP_PATH: ${{ runner.temp }}/wp
+        run: |
+          set -euo pipefail
+          # The archive carries its own `lean-antispam/` directory (ADR-163): unpack into `plugins/`.
+          unzip -q "$(ls "$RUNNER_TEMP"/dist/lean-antispam-*.zip | head -1)" -d "$WP_PATH/wp-content/plugins"
+          # The package must be self-sufficient: no composer install after unpacking.
+          test -f "$WP_PATH/wp-content/plugins/lean-antispam/vendor/autoload.php"
+          # The manifest stays (Plugin Check wants it next to vendor/, ADR-041); the lock file does not.
+          test -f "$WP_PATH/wp-content/plugins/lean-antispam/composer.json"
+          test ! -e "$WP_PATH/wp-content/plugins/lean-antispam/composer.lock"
+          wp plugin activate lean-antispam --path="$WP_PATH"
+          wp plugin list --path="$WP_PATH" --status=active --field=name | grep -qx lean-antispam
+      - name: Smoke (guards, decision log, datasets, REST, uninstall path)
+        env:
+          WP_PATH: ${{ runner.temp }}/wp
+        run: wp eval-file docs/examples/wp-smoke.php --path="$WP_PATH"
+      - name: No PHP notices, warnings or deprecations in debug.log
+        env:
+          WP_PATH: ${{ runner.temp }}/wp
+        run: |
+          log="$WP_PATH/wp-content/debug.log"
+          if [ -f "$log" ] && [ -s "$log" ]; then
+            # Fail on this plugin's lines and on real problems anywhere. PHP 8.4 raises
+            # deprecations inside WordPress core on the 6.4-6.6 lines, which is not ours to fix
+            # (docs/WP-COMPAT-PLAN.md §1): they are printed for the record, not counted.
+            if grep -q -E 'PHP (Fatal|Warning|Notice|Parse)' "$log" \
+              || grep -q -E '/wp-content/plugins/lean-antispam/' "$log"; then
+              printf 'PHP diagnostics written during the run:\n' >&2
+              head -40 "$log" >&2
+              exit 1
+            fi
+            printf 'core deprecations ignored (not from lean-antispam):\n' >&2
+            grep -v -E '/wp-includes/|/wp-admin/' "$log" | head -10 >&2
+          fi
+
+  sqlite:
+    name: compat php${{ matrix.php }} wp${{ matrix.wp }} sqlite
+    if: vars.PUBLIC_TREE == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.1', '8.4', '8.5', '8.6']
+        wp: ['6.4', 'latest']
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: shivammathur/setup-php@4424c9aab975b57bd706ee5a39c6b4334d6e4f60 # 2.40.0
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: sqlite3, pdo_sqlite
+          coverage: none
+          tools: composer:v2, wp-cli
+      - name: Build the shippable package
+        run: |
+          composer install --prefer-dist --no-progress --no-interaction
+          bin/build-package.sh --out "$RUNNER_TEMP/dist"
+      - name: Install WordPress on SQLite
+        env:
+          WP_PATH: ${{ runner.temp }}/wp
+          WP_URL: http://localhost:8080
+        run: |
+          set -euo pipefail
+          if [ '${{ matrix.wp }}' = 'latest' ]; then
+            wp core download --path="$WP_PATH"
+          else
+            wp core download --path="$WP_PATH" --version='${{ matrix.wp }}'
+          fi
+          # The official drop-in: WordPress on a SQLite file, no database server at all.
+          # Any `wp plugin …` command boots WordPress and needs wp-config.php, which does not exist
+          # yet — so the plugin is fetched as a zip and unpacked, and the drop-in is wired first.
+          curl -fsSL -o "$RUNNER_TEMP/sqlite.zip" \
+            https://downloads.wordpress.org/plugin/sqlite-database-integration.latest-stable.zip
+          unzip -q "$RUNNER_TEMP/sqlite.zip" -d "$WP_PATH/wp-content/plugins"
+          cp "$WP_PATH/wp-content/plugins/sqlite-database-integration/db.copy" "$WP_PATH/wp-content/db.php"
+          sed -i "s#{SQLITE_IMPLEMENTATION_FOLDER_PATH}#$WP_PATH/wp-content/plugins/sqlite-database-integration#g" "$WP_PATH/wp-content/db.php"
+          sed -i "s#{SQLITE_PLUGIN}#sqlite-database-integration/load.php#g" "$WP_PATH/wp-content/db.php"
+          wp config create --path="$WP_PATH" --dbname=wordpress --dbuser=root --dbpass=root \
+            --dbhost=localhost --skip-check
+          wp config set WP_DEBUG true --raw --path="$WP_PATH"
+          wp config set WP_DEBUG_LOG true --raw --path="$WP_PATH"
+          wp core install --path="$WP_PATH" --url="$WP_URL" --title="T12 SQLite" \
+            --admin_user=admin --admin_password=password --admin_email=t12@example.test --skip-email
+      - name: Activate the packaged plugin
+        env:
+          WP_PATH: ${{ runner.temp }}/wp
+        run: |
+          set -euo pipefail
+          # The archive carries its own `lean-antispam/` directory (ADR-163): unpack into `plugins/`.
+          unzip -q "$(ls "$RUNNER_TEMP"/dist/lean-antispam-*.zip | head -1)" -d "$WP_PATH/wp-content/plugins"
+          test -f "$WP_PATH/wp-content/plugins/lean-antispam/vendor/autoload.php"
+          wp plugin activate lean-antispam --path="$WP_PATH"
+          wp plugin list --path="$WP_PATH" --status=active --field=name | grep -qx lean-antispam
+      - name: Smoke (guards, decision log, datasets, REST, uninstall path)
+        env:
+          WP_PATH: ${{ runner.temp }}/wp
+        run: wp eval-file docs/examples/wp-smoke.php --path="$WP_PATH"
+      - name: No PHP notices, warnings or deprecations in debug.log
+        env:
+          WP_PATH: ${{ runner.temp }}/wp
+        run: |
+          log="$WP_PATH/wp-content/debug.log"
+          if [ -f "$log" ] && [ -s "$log" ]; then
+            # Fail on this plugin's lines and on real problems anywhere. PHP 8.4 raises
+            # deprecations inside WordPress core on the 6.4-6.6 lines, which is not ours to fix
+            # (docs/WP-COMPAT-PLAN.md §1): they are printed for the record, not counted.
+            if grep -q -E 'PHP (Fatal|Warning|Notice|Parse)' "$log" \
+              || grep -q -E '/wp-content/plugins/lean-antispam/' "$log"; then
+              printf 'PHP diagnostics written during the run:\n' >&2
+              head -40 "$log" >&2
+              exit 1
+            fi
+            printf 'core deprecations ignored (not from lean-antispam):\n' >&2
+            grep -v -E '/wp-includes/|/wp-admin/' "$log" | head -10 >&2
+          fi

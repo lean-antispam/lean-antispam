@@ -1,0 +1,43 @@
+# Files that must never reach a release package.
+# `git archive` (and therefore bin/build-package.sh) honours these; bin/release-check.sh asserts it.
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/.editorconfig export-ignore
+/.github export-ignore
+/.gitleaks.toml export-ignore
+/.reasonix export-ignore
+/.githooks export-ignore
+/REASONIX.md export-ignore
+/bin export-ignore
+/TRADEMARK.md export-ignore
+# Node/TS façade: a different runtime, not part of the WordPress archive (ADR-093).
+/adapters export-ignore
+/docs export-ignore
+/site export-ignore
+/tests export-ignore
+/phpcs.xml export-ignore
+/phpstan.neon export-ignore
+/phpunit.xml export-ignore
+/package.json export-ignore
+/package-lock.json export-ignore
+/playwright.config.ts export-ignore
+/tsconfig.json export-ignore
+/dist export-ignore
+/vendor export-ignore
+/node_modules export-ignore
+/languages/.gitkeep export-ignore
+# Local dev and server-side infra: no runtime code reads these, and `deploy/` describes the VPS
+# (nginx, FPM pools, cloud-init) — it must not travel to WordPress.org inside the free package (ADR-166).
+/docker-compose.yml export-ignore
+/infection.json5 export-ignore
+/reasonix.toml export-ignore
+/bench-baseline.json export-ignore
+/deploy export-ignore
+# The Laravel SaaS app (account/) lives in this monorepo but ships as its own release (ADR-228/229);
+# its dotfiles (`.env.example`, `.gitattributes`, `storage/**/.gitignore`) tripped the release check's
+# "no hidden files in the package" gate (bin/release-check.sh §5). `pro/` stays: `--edition=pro`
+# builds the add-on from this very archive.
+/account export-ignore
+# The hosted API service (ADR-246) is its own deployment, like account/: nothing in the plugin
+# reads it, and it must not travel to WordPress.org inside the free package.
+/hosted export-ignore

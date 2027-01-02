@@ -1,0 +1,24 @@
+{
+    "$schema": "vendor/infection/infection/resources/schema.json",
+    "source": {
+        "directories": [
+            "src/Core"
+        ]
+    },
+    "timeout": 60,
+    "tmpDir": "build/infection",
+    "logs": {
+        "text": "build/infection.log",
+        "summary": "build/infection-summary.log",
+        "json": "build/infection.json"
+    },
+    "mutators": {
+        "@default": true,
+        "Concat": false,
+        "ConcatOperandRemoval": false,
+        "CastString": false
+    },
+    "minMsi": 70,
+    "minCoveredMsi": 80,
+    "ignoreMsiWithNoMutations": false
+}

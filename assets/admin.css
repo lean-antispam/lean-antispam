@@ -1,0 +1,1071 @@
+/*
+ * Admin skin for the plugin's own screens (ADR-243).
+ *
+ * Tabler as a *language*, not as a file: the same palette and scale as the account cabinet
+ * (account/public/account.css, ADR-199/200) — no Tabler stylesheet is loaded into wp-admin
+ * (Bootstrap's reset and .card/.form-control fight form-table and widefat, and 990 KB on every
+ * screen buys nothing here). One small admin script for toasts (ADR-263), zero CDN, zero build
+ * step, zero new dependencies.
+ *
+ * The core markup is left alone: form-table, widefat, button and notice keep doing their job, and
+ * every rule below lives under a .las-* class or inside :root. That is the whole safety property —
+ * if core renames a table class, this file degrades to the stock admin look instead of breaking a
+ * page, and no other plugin's screen is ever touched.
+ */
+
+:root {
+	--bg: #eff4fa;
+	--surface: #ffffff;
+	--surface-alt: #f7fafd;
+	--accent: #0b5fb0;
+	--accent-mid: #1b82e0;
+	--accent-ghost: rgba(11, 95, 176, 0.08);
+	--ink: #0b1826;
+	--ink-soft: #3b4f63;
+	/* One step darker than the cabinet's #667a8c on purpose: that one is 4.44:1 on white and 4.24:1 on
+	   --surface-alt, i.e. below WCAG AA for small text, and axe said so on the settings screen. */
+	--ink-faint: #55697b;
+	--line: rgba(11, 24, 38, 0.10);
+	--ok: #1a6b32;
+	--bad: #a4262c;
+	--warn-bg: #fdf3dd;
+	--warn-line: #e6c56a;
+	--radius: 10px;
+	--shadow-sm: 0 1px 2px rgba(11, 24, 38, 0.05), 0 4px 16px rgba(11, 24, 38, 0.05);
+	--wp-admin-theme-color: #0b5fb0;
+	--wp-admin-theme-color-darker-10: #0a539b;
+	--wp-admin-theme-color-darker-20: #094886;
+}
+
+/* Page shell: hero, cards, and the spacing between them. */
+.las-wrap {
+	max-width: 1180px;
+	margin-top: 16px;
+	color: var(--ink);
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	line-height: 1.5;
+}
+
+.las-hero {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 20px 24px;
+	margin: 0 0 18px;
+	background: linear-gradient(135deg, #ffffff, var(--surface-alt));
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow-sm);
+}
+
+.las-hero__title {
+	margin: 0;
+	padding: 0;
+	font-size: 24px;
+	font-weight: 650;
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	color: var(--ink);
+}
+
+.las-hero__sub {
+	margin: 6px 0 0;
+	font-size: 13.5px;
+	color: var(--ink-soft);
+}
+
+.las-hero__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	font-size: 12px;
+	color: var(--ink-faint);
+}
+
+.las-card {
+	position: relative;
+	margin: 0 0 18px;
+	padding: 18px 24px;
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow-sm);
+}
+
+.las-card__title {
+	margin: 0 0 4px;
+	padding: 0;
+	font-size: 15px;
+	font-weight: 650;
+	letter-spacing: 0.01em;
+	text-transform: uppercase;
+	color: var(--ink-soft);
+}
+
+.las-card__help {
+	margin: 0 0 10px;
+	font-size: 13px;
+	color: var(--ink-faint);
+}
+
+/* The core table, breathing inside a card instead of floating in the blue wp-admin background. */
+.las-card .form-table {
+	margin: 8px 0 0;
+}
+
+.las-card .form-table th {
+	padding: 12px 16px 12px 0;
+	font-weight: 600;
+	color: var(--ink);
+}
+
+.las-card .form-table td {
+	padding: 8px 0;
+}
+
+.las-card .form-table p.description {
+	margin: 4px 0 0;
+	color: var(--ink-faint);
+}
+
+.las-card .form-table tr + tr th,
+.las-card .form-table tr + tr td {
+	border-top: 1px solid var(--line);
+}
+
+/* KPI grid: what the plugin is running and what it did. */
+.las-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+	gap: 12px;
+	margin: 12px 0 4px;
+}
+
+.las-stat {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 14px 16px;
+	background: var(--surface-alt);
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+}
+
+.las-stat__value {
+	font-size: 22px;
+	font-weight: 650;
+	line-height: 1.2;
+	color: var(--ink);
+	font-variant-numeric: tabular-nums;
+	overflow-wrap: anywhere;
+}
+
+.las-stat__label {
+	font-size: 12px;
+	line-height: 1.35;
+	color: var(--ink-faint);
+}
+
+/* The plan tile's way to the Plan screen — printed only when the build has one (U2 + U5). */
+.las-stat__link {
+	font-size: 12px;
+	font-weight: 600;
+}
+
+/* Verdict pill: one colour per engine action, AA contrast on the tinted background. */
+.las-pill {
+	display: inline-block;
+	padding: 2px 10px;
+	border: 1px solid var(--line);
+	border-radius: 999px;
+	background: var(--surface-alt);
+	color: var(--ink-soft);
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.6;
+	white-space: nowrap;
+}
+
+.las-pill--allow {
+	background: rgba(26, 107, 50, 0.10);
+	border-color: rgba(26, 107, 50, 0.30);
+	color: var(--ok);
+}
+
+.las-pill--review {
+	background: var(--warn-bg);
+	border-color: var(--warn-line);
+	color: #7a5a10;
+}
+
+.las-pill--block {
+	background: rgba(164, 38, 44, 0.10);
+	border-color: rgba(164, 38, 44, 0.30);
+	color: var(--bad);
+}
+
+.las-pill--challenge {
+	background: var(--accent-ghost);
+	border-color: rgba(11, 95, 176, 0.30);
+	color: var(--accent);
+}
+
+/* Plan badge: one badge next to every heading, one tone per state (docs/WP-UI-PLAN.md U1). */
+.las-badge {
+	display: inline-block;
+	vertical-align: middle;
+	padding: 2px 10px;
+	border: 1px solid var(--line);
+	border-radius: 999px;
+	background: var(--surface-alt);
+	color: var(--ink-soft);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0;
+	line-height: 1.6;
+	text-transform: none;
+	white-space: nowrap;
+}
+
+.las-badge--paid {
+	background: rgba(26, 107, 50, 0.10);
+	border-color: rgba(26, 107, 50, 0.30);
+	color: var(--ok);
+}
+
+.las-badge--trial {
+	background: var(--accent-ghost);
+	border-color: rgba(11, 95, 176, 0.30);
+	color: var(--accent);
+}
+
+.las-badge--muted {
+	background: var(--surface-alt);
+	border-color: var(--line);
+	color: var(--ink-faint);
+}
+
+/* The "Pro" chip beside a field only a paid plan changes (docs/WP-UI-PLAN.md U4, F-13). */
+.las-badge--pro {
+	background: var(--accent-ghost);
+	border-color: rgba(11, 95, 176, 0.30);
+	color: var(--accent);
+	font-size: 11px;
+	padding: 0 7px;
+}
+
+/* Card navigation: plain anchors, no JavaScript (docs/WP-UI-PLAN.md U4, U5). */
+.las-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0 0 16px;
+}
+
+.las-tabs a {
+	display: inline-block;
+	padding: 4px 12px;
+	border: 1px solid var(--line);
+	border-radius: 999px;
+	background: var(--surface-alt);
+	color: var(--ink-soft);
+	font-size: 13px;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.las-tabs a:hover,
+.las-tabs a:focus {
+	border-color: rgba(11, 95, 176, 0.30);
+	color: var(--accent);
+}
+
+.las-card__actions {
+	margin: 12px 0 0;
+}
+
+/* Anchor targets: a heading jumped to must not hide under the admin bar. */
+.las-card[id],
+.las-anchor {
+	scroll-margin-top: 48px;
+}
+
+/* Table wrapper: the core widefat table keeps its markup, the shell adds radius and a sticky head. */
+.las-table {
+	max-height: 70vh;
+	margin: 12px 0;
+	overflow: auto;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow-sm);
+	background: var(--surface);
+}
+
+.las-table table.widefat {
+	margin: 0;
+	border: 0;
+	box-shadow: none;
+	font-variant-numeric: tabular-nums;
+}
+
+.las-table table.widefat thead th {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	background: var(--surface-alt);
+	border-bottom: 1px solid var(--line);
+	font-size: 12px;
+	font-weight: 650;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+	color: var(--ink-soft);
+}
+
+.las-table table.widefat td {
+	border-top: 1px solid var(--line);
+	vertical-align: top;
+	color: var(--ink-soft);
+}
+
+.las-table table.widefat tbody tr:hover td {
+	background: var(--surface-alt);
+}
+
+.las-empty {
+	margin: 12px 0;
+	padding: 22px 24px;
+	background: var(--surface-alt);
+	border: 1px dashed var(--line);
+	border-radius: var(--radius);
+	color: var(--ink-faint);
+	font-size: 13.5px;
+}
+
+/* Recent decisions: one row per verdict, same grammar as the log screen — the coloured pill on
+   the left, the stored timestamp in muted monospace on the right, a hairline between rows. */
+.las-feed {
+	margin: 12px 0 0;
+	padding: 0;
+	overflow: hidden;
+	list-style: none;
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+}
+
+.las-feed__item {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin: 0;
+	padding: 9px 14px;
+	font-size: 13px;
+	line-height: 1.4;
+	color: var(--ink-soft);
+}
+
+.las-feed__item + .las-feed__item {
+	border-top: 1px solid var(--line);
+}
+
+.las-feed__item:hover {
+	background: var(--surface-alt);
+}
+
+.las-feed__time {
+	margin-inline-start: auto;
+	color: var(--ink-faint);
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 12.5px;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.las-feed__none {
+	color: var(--ink-faint);
+}
+
+/* Facts list on the Data tab: one tile per stored thing, the decision log spanning the row. */
+.las-facts {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: 10px;
+	margin: 12px 0 18px;
+	padding: 0;
+	list-style: none;
+}
+
+.las-facts li {
+	position: relative;
+	margin: 0;
+	padding: 11px 14px 11px 32px;
+	background: var(--surface-alt);
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	color: var(--ink-soft);
+	font-size: 13px;
+	font-variant-numeric: tabular-nums;
+	line-height: 1.45;
+}
+
+.las-facts li::before {
+	position: absolute;
+	inset-inline-start: 14px;
+	top: 18px;
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--accent-mid);
+	box-shadow: 0 0 0 3px var(--accent-ghost);
+	content: "";
+}
+
+/* The decision log is the long sentence and the one number with a date: give it the full row. */
+.las-facts li:first-child {
+	grid-column: 1 / -1;
+	background: var(--surface);
+	border-color: rgba(11, 95, 176, 0.22);
+	color: var(--ink);
+	font-weight: 500;
+}
+
+/* Paid aggregate view above the log table: one card, three blocks of counts, one row per name. */
+.las-summary__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	gap: 16px 24px;
+	align-items: start;
+	margin: 12px 0 0;
+}
+
+.las-summary__block .las-group__label {
+	margin-top: 0;
+}
+
+.las-summary__block .description {
+	margin: 0;
+	font-size: 13px;
+	color: var(--ink-faint);
+}
+
+.las-counts {
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+	list-style: none;
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+}
+
+.las-count {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin: 0;
+	padding: 8px 12px;
+	color: var(--ink-soft);
+	font-size: 13px;
+	line-height: 1.4;
+}
+
+.las-count + .las-count {
+	border-top: 1px solid var(--line);
+}
+
+.las-count:hover {
+	background: var(--surface-alt);
+}
+
+.las-count__label {
+	min-width: 0;
+}
+
+.las-count__value {
+	flex: none;
+	color: var(--ink);
+	font-weight: 650;
+	font-variant-numeric: tabular-nums;
+}
+
+.las-note {
+	margin: 12px 0;
+	padding: 12px 16px;
+	background: var(--warn-bg);
+	border: 1px solid var(--warn-line);
+	border-radius: var(--radius);
+	color: #6b4e0c;
+	font-size: 13px;
+}
+
+.las-note--quiet {
+	background: var(--accent-ghost);
+	border-color: rgba(11, 95, 176, 0.30);
+	color: var(--ink-soft);
+}
+
+/* Focus ring: the one place the accent is spent inside a control, next to the primary button. */
+.las-wrap :focus-visible {
+	outline: 2px solid var(--accent-mid);
+	outline-offset: 2px;
+	border-radius: 6px;
+	box-shadow: none;
+}
+
+.las-wrap .button {
+	border-color: var(--line);
+	border-radius: 8px;
+}
+
+.las-wrap .button:hover {
+	border-color: var(--accent-mid);
+}
+
+/* Both classes on the selector on purpose: `.button-primary` alone has the same specificity as
+   `.button`, so a later base rule would paint the label in the accent colour on an accent
+   background — the first manual run found the primary button blank for exactly that reason. */
+.las-wrap .button.button-primary {
+	border-color: var(--accent);
+	background: var(--accent);
+	color: #ffffff;
+}
+
+/* Hover and focus darken the accent: #ffffff on --accent-mid (#1b82e0) is 3.9:1, below AA,
+   and axe caught the backup card's focused export button. */
+.las-wrap .button.button-primary:hover,
+.las-wrap .button.button-primary:focus {
+	border-color: var(--wp-admin-theme-color-darker-20);
+	background: var(--wp-admin-theme-color-darker-10);
+	color: #ffffff;
+}
+
+.las-wrap .regular-text,
+.las-wrap .small-text,
+.las-wrap select,
+.las-wrap textarea {
+	border: 1px solid var(--line);
+	border-radius: 8px;
+	color: var(--ink);
+}
+
+.las-wrap .description {
+	color: var(--ink-faint);
+}
+
+.las-wrap .notice {
+	margin: 12px 0;
+	border-radius: var(--radius);
+}
+
+/* Progress line on the history scan: numbers first, one row, no chart. */
+.las-progress {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 20px;
+	margin: 0 0 14px;
+	padding: 12px 16px;
+	background: var(--surface-alt);
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	font-size: 13px;
+	color: var(--ink-soft);
+	font-variant-numeric: tabular-nums;
+}
+
+/* Rows of the early-layer policy (ADR-247): the same grammar as the site's decision-log card —
+   a dot, a pill that names the state, the value in monospace — so a form replaces a JSON textarea
+   without becoming a spreadsheet. Script-free: a row is added by filling the empty one. */
+.las-group__label {
+	display: block;
+	margin: 16px 0 6px;
+	padding: 0;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--ink-faint);
+}
+
+.las-row {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-inline-size: 0;
+	margin: 0 0 8px;
+	padding: 10px 14px;
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: 10px;
+}
+
+/* Column names above the route rows: decoration only, every input carries its own label. */
+.las-row--head {
+	padding: 2px 14px;
+	border: 0;
+	background: none;
+	color: var(--ink-faint);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.las-row--head .las-row__code,
+.las-row--head .las-row__x {
+	font-family: inherit;
+	font-size: inherit;
+}
+
+/* The empty row that becomes a rule: visibly a form, not a stored row. */
+.las-row--new {
+	border-style: dashed;
+	background: var(--surface-alt);
+}
+
+.las-row__legend {
+	flex: none;
+	min-width: 72px;
+	color: var(--ink-soft);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.las-add {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	gap: 4px;
+	padding: 2px 10px;
+	border: 1px solid var(--line);
+	border-radius: 999px;
+	background: var(--surface-alt);
+	color: var(--accent);
+	cursor: pointer;
+	font-size: 12px;
+	line-height: 1.7;
+}
+
+.las-add:hover,
+.las-add:focus {
+	border-color: var(--accent);
+}
+
+.las-row__error {
+	margin: 0 0 12px;
+	padding: 10px 14px;
+	border: 1px solid var(--bad);
+	border-left-width: 4px;
+	border-radius: 10px;
+	background: var(--surface);
+	color: var(--bad);
+	font-weight: 600;
+}
+
+.las-row__dot {
+	flex: none;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--accent);
+}
+
+.las-row__dot--off {
+	background: var(--line);
+}
+
+.las-row__dot--deny {
+	background: var(--bad);
+}
+
+.las-row__dot--allow {
+	background: var(--ok);
+}
+
+.las-row__code {
+	flex: 1 1 220px;
+	min-width: 140px;
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-size: 12.5px;
+}
+
+.las-row__text {
+	flex: 1;
+	color: var(--ink);
+}
+
+.las-row__text .description {
+	display: block;
+	margin: 2px 0 0;
+	color: var(--ink-faint);
+}
+
+.las-row__num {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	color: var(--ink-faint);
+	font-size: 12px;
+}
+
+.las-row__num input {
+	width: 76px;
+}
+
+.las-row__x,
+.las-chip__x {
+	padding: 0 4px;
+	border: 0;
+	background: none;
+	color: var(--bad);
+	cursor: pointer;
+	font-size: 14px;
+	line-height: 1;
+}
+
+.las-chips {
+	display: flex;
+	flex: 1;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+}
+
+.las-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 2px 8px;
+	border: 1px solid var(--line);
+	border-radius: 999px;
+	background: var(--surface-alt);
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-size: 12px;
+}
+
+.las-chip-add {
+	min-width: 190px;
+	font-size: 12px;
+}
+
+.las-details {
+	margin: 18px 0 0;
+	padding-top: 12px;
+	border-top: 1px solid var(--line);
+}
+
+.las-details summary {
+	cursor: pointer;
+	font-weight: 600;
+	color: var(--ink-soft);
+}
+
+.las-details textarea {
+	width: 100%;
+	margin-top: 8px;
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-size: 12px;
+}
+
+/* "Reset to the plugin defaults" (docs/EARLY-POLICY-UI-PLAN.md P5): the disclosure is the second
+   step, the button is the action. The label says what happens — the colour is never the only sign. */
+.las-danger {
+	border-top-color: var(--warn-line);
+}
+
+.las-danger summary {
+	color: var(--bad);
+}
+
+.las-wrap .button.las-danger__button {
+	border-color: var(--bad);
+	color: var(--bad);
+}
+
+.las-wrap .button.las-danger__button:hover,
+.las-wrap .button.las-danger__button:focus {
+	border-color: var(--bad);
+	background: var(--bad);
+	color: #ffffff;
+}
+
+/*
+ * "What does it give me" beside a feature of the plan matrix: a native <details> disclosure, no JS.
+ * Inline, so the circle sits on the feature name's line, right of it — never on a line of its own
+ * underneath. The panel stays in the flow — the row grows — because the table it sits in scrolls
+ * (`.las-table { overflow: auto }`), and an absolutely positioned panel would be clipped there:
+ * an inline box holding a block is split by the browser, so the <p> still starts a fresh line.
+ */
+.las-info {
+	display: inline;
+	margin: 0 0 0 6px;
+	vertical-align: middle;
+}
+
+/* The label the open panel answers belongs to it: tint its cell while the disclosure is open. */
+.las-table table.widefat tbody th:has(.las-info[open]) {
+	background: var(--accent-ghost);
+	color: var(--ink);
+}
+
+.las-info > summary {
+	list-style: none;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 16px;
+	height: 16px;
+	border: 1px solid var(--ink-faint);
+	border-radius: 999px;
+	color: var(--ink-faint);
+	font-size: 10px;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.las-info > summary::-webkit-details-marker {
+	display: none;
+}
+
+.las-info > summary::marker {
+	content: "";
+}
+
+.las-info > summary::after {
+	content: "i";
+}
+
+.las-info > summary:hover,
+.las-info[open] > summary {
+	color: var(--accent);
+	border-color: currentColor;
+}
+
+.las-info > summary:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
+
+.las-info__panel {
+	margin: 6px 0 0;
+	max-width: 48ch;
+	font-size: 12px;
+	font-weight: 400;
+	line-height: 1.5;
+	color: var(--ink-soft);
+}
+
+/* The pager under a table (Admin\Pager) is core's `tablenav` markup; only its spacing is ours. */
+.las-pager {
+	margin: 0 0 16px;
+}
+
+@media screen and (max-width: 782px) {
+	.las-row {
+		flex-wrap: wrap;
+	}
+}
+
+@media screen and (max-width: 782px) {
+	.las-hero,
+	.las-card {
+		padding: 16px;
+	}
+
+	.las-card .form-table th,
+	.las-card .form-table td {
+		display: block;
+		width: auto;
+		padding: 6px 0;
+	}
+
+	.las-card .form-table tr + tr th {
+		border-top: 1px solid var(--line);
+		padding-top: 12px;
+	}
+
+	.las-card .form-table tr + tr td {
+		border-top: 0;
+	}
+}
+
+/*
+ * Feedback without a reload (docs/ADMIN-TOAST-PLAN.md, ADR-263): the toast stack and the delete
+ * confirmation dialog. Same rule as everything above — only `.las-*` classes, no core markup.
+ */
+.las-toasts {
+	position: fixed;
+	right: 20px;
+	bottom: 20px;
+	z-index: 100000;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	max-width: min(420px, calc(100vw - 40px));
+	pointer-events: none;
+}
+
+.las-toast {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	padding: 10px 12px;
+	border: 1px solid var(--line);
+	border-left: 4px solid var(--ok);
+	border-radius: var(--radius);
+	background: var(--surface);
+	color: var(--ink);
+	box-shadow: var(--shadow-sm);
+	font-size: 13px;
+	line-height: 1.4;
+	pointer-events: auto;
+}
+
+.las-toast--ok {
+	border-left-color: var(--ok);
+}
+
+.las-toast--err {
+	border-left-color: var(--bad);
+}
+
+.las-toast__text {
+	flex: 1 1 auto;
+}
+
+.las-toast__close {
+	flex: 0 0 auto;
+	padding: 0 4px;
+	border: 0;
+	border-radius: 4px;
+	background: transparent;
+	color: inherit;
+	font-size: 16px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.las-toast__close:hover,
+.las-toast__close:focus-visible {
+	background: var(--accent-ghost);
+	outline: 2px solid var(--accent);
+	outline-offset: 1px;
+}
+
+.las-modal {
+	max-width: min(460px, calc(100vw - 40px));
+	padding: 20px;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	background: var(--surface);
+	color: var(--ink);
+	box-shadow: var(--shadow-sm);
+}
+
+.las-modal::backdrop {
+	background: rgba(11, 24, 38, 0.45);
+}
+
+.las-modal__title {
+	margin: 0 0 8px;
+	font-size: 16px;
+	line-height: 1.3;
+}
+
+.las-modal__text {
+	margin: 0 0 8px;
+	font-size: 13px;
+}
+
+.las-modal__arg {
+	margin: 0 0 16px;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--ink-soft);
+	overflow-wrap: anywhere;
+}
+
+.las-modal__actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+}
+
+/* Backup card (ADR-267): the export is a button, the restore lives in its own panel below it, and
+   the native file input wears the admin button language through ::file-selector-button — the
+   browser still paints the chosen file name (and its own localised "no file" text), so the control
+   reads correctly with the script off. */
+.las-backup {
+	max-width: 720px;
+}
+
+.las-backup p {
+	margin: 0 0 10px;
+}
+
+.las-backup__pre a {
+	font-size: 13px;
+}
+
+.las-backup__restore {
+	margin: 14px 0 0;
+	padding: 14px 16px;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	background: var(--surface-alt);
+}
+
+.las-file {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.las-file__label {
+	font-size: 12px;
+	font-weight: 650;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+	color: var(--ink-soft);
+}
+
+.las-file__input {
+	display: block;
+	width: 100%;
+	margin: 0;
+	padding: 4px;
+	border: 1px solid var(--line);
+	border-radius: 8px;
+	background: var(--surface);
+	color: var(--ink-soft);
+	font-size: 13px;
+	line-height: 1.4;
+}
+
+.las-file__input::file-selector-button {
+	margin: 0 12px 0 0;
+	padding: 6px 14px;
+	border: 1px solid var(--line);
+	border-radius: 8px;
+	background: var(--surface);
+	color: var(--ink);
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.las-file__input:hover::file-selector-button {
+	border-color: var(--accent-mid);
+	color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.las-toast,
+	.las-modal {
+		transition: none;
+	}
+}

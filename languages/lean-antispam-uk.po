@@ -1,0 +1,1351 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"X-Domain: lean-antispam\n"
+
+msgid "Lean-AntiSpam"
+msgstr "Lean-AntiSpam"
+
+msgid "Local-first anti-spam for WordPress: honeypot, timing, rate limits and bundled datasets. No cloud calls, no API key, no visitor data leaves the site."
+msgstr "Локальний антиспам для WordPress: пастка, час заповнення, ліміти запитів і вкладені набори даних. Жодних звернень до хмари, жодного ключа API, жодні дані відвідувача не залишають сайт."
+
+msgid "Local Spam"
+msgstr "Local Spam"
+
+msgid "Lean-AntiSpam Pro needs the free Lean-AntiSpam plugin: install and activate it to use your licence."
+msgstr "Lean-AntiSpam Pro потребує безкоштовного плагіна Lean-AntiSpam: встановіть і активуйте його, щоб використати ключ."
+
+msgid "Anti-spam decisions"
+msgstr "Рішення антиспаму"
+
+msgid "Hashed identifier"
+msgstr "Хешований ідентифікатор"
+
+msgid "Stored records"
+msgstr "Збережені записи"
+
+msgid "This request was blocked."
+msgstr "Цей запит заблоковано."
+
+msgid "Local-first spam protection. No data leaves this site."
+msgstr "Локальний захист від спаму. Жодні дані не залишають цей сайт."
+
+msgid "When the remote service is unavailable"
+msgstr "Коли віддалений сервіс недоступний"
+
+msgid "Let submissions through (recommended)"
+msgstr "Пропускати подання (рекомендовано)"
+
+msgid "Hold submissions for review"
+msgstr "Утримувати подання на перевірку"
+
+msgid "Block threshold"
+msgstr "Поріг блокування"
+
+msgid "Hold orders scoring at least"
+msgstr "Утримувати замовлення з оцінкою від"
+
+msgid "Review threshold"
+msgstr "Поріг перевірки"
+
+msgid "Challenge threshold"
+msgstr "Поріг випробування"
+
+msgid "Remote lookup timeout (ms)"
+msgstr "Таймаут віддаленого запиту (мс)"
+
+msgid "Reputation cache lifetime (s)"
+msgstr "Час життя кешу репутації (с)"
+
+msgid "Reputation API key (optional)"
+msgstr "Ключ API репутації (необовʼязково)"
+
+msgid "Usage counters"
+msgstr "Лічильники використання"
+
+msgid "Opt-in, local only: this version sends nothing anywhere. Counted: the events listed below — no IP address, email address, comment text, user agent or site URL is ever stored with them. Switching the option off deletes them."
+msgstr "За згодою, лише локально: ця версія нічого нікуди не надсилає. Рахуються події нижче — IP-адреса, адреса електронної пошти, текст коментаря, user agent чи URL сайту ніколи не зберігаються разом із ними. Вимкнення опції видаляє їх."
+
+msgid "Record anonymous usage counters on this site"
+msgstr "Записувати анонімні лічильники використання на цьому сайті"
+
+msgid "activation — that the plugin was switched on, counted once per activation"
+msgstr "активація — що плагін було ввімкнено, рахується один раз за активацію"
+
+msgid "trial start — that the 14-day trial was begun, counted once, with the plan it unlocks"
+msgstr "початок пробного періоду — що розпочато 14-денний пробний період, рахується один раз, разом із тарифом, який він відкриває"
+
+msgid "plan change — that the plan in force changed (for example free to paid, or paid to free), with the two plan names and no account detail"
+msgstr "зміна тарифу — що чинний тариф змінився (наприклад, з безкоштовного на платний або навпаки), з двома назвами тарифів і без даних акаунта"
+
+msgid "licence rejected — that a key did not verify, or that the public key file on this site is not the one this build was published with, counted once per request"
+msgstr "ключ відхилено — що ключ не пройшов перевірку або що файл публічного ключа на цьому сайті не той, з яким цю збірку опубліковано, рахується раз на запит"
+
+msgid "Pause logins from one address after 10 failed attempts in 10 minutes"
+msgstr "Призупиняти входи з однієї адреси після 10 невдалих спроб за 10 хвилин"
+
+msgid "Keep the decision log for (days)"
+msgstr "Зберігати журнал рішень (днів)"
+
+msgid "Counting"
+msgstr "Підрахунок"
+
+msgid "Rules for blocking before the page loads (Studio and Agency)"
+msgstr "Правила захисту до завантаження сторінки (Studio та Agency)"
+
+msgid "Also refuse a client that sends too many requests (deny instead of only logging)"
+msgstr "Також відмовляти клієнту, який надсилає забагато запитів (відмова замість лише запису в журнал)"
+
+msgid "Counts requests that change something — a comment, a registration, a checkout — per address, and refuses the ones over the limit with a 429 and a Retry-After. Off by default: a shared address (an office, a phone network, a school) can look like a flood. While it is off, the count is still written to the log, so you can see what would have happened."
+msgstr "Рахує запити, що щось змінюють — коментар, реєстрацію, оформлення замовлення — за адресою, і відмовляє тим, що перевищили ліміт, з кодом 429 і Retry-After. Типово вимкнено: спільна адреса (офіс, мобільна мережа, школа) може виглядати як флуд. Поки вимкнено, лічба все одно пишеться в журнал, тож ви бачите, що сталося б."
+
+msgid "Requests allowed per window"
+msgstr "Дозволено запитів за вікно"
+
+msgid "Window length in seconds"
+msgstr "Довжина вікна в секундах"
+
+msgid "Refuse known hostile addresses before the page is built"
+msgstr "Відмовляти відомим ворожим адресам до побудови сторінки"
+
+msgid "Requests that change something — a comment, a registration, a checkout — are refused with a 403 when the address is on the signed list. Normal page views, signed-in visitors and the login screen are never touched. Turn this off if a real customer is caught: the decision is still recorded, nothing is blocked."
+msgstr "Запити, що щось змінюють — коментар, реєстрація, оформлення замовлення — відхиляються з кодом 403, якщо адреса є в підписаному списку. Звичайні перегляди сторінок, залогінені відвідувачі й екран входу не зачіпаються ніколи. Вимкніть це, якщо спіймано реального клієнта: рішення все одно записується, нічого не блокується."
+
+msgid "Dry run: record what would have happened, block nothing"
+msgstr "Лише спостерігає (нічого не блокує): записує, що сталося б"
+
+msgid "Every decision is still scored and logged, and the log shows what the thresholds wanted. Nothing is blocked, held or challenged while this is on — useful for a first week, or before tightening the thresholds."
+msgstr "Кожне рішення все одно оцінюється й записується, і журнал показує, чого хотіли пороги. Нічого не блокується, не утримується й не випробовується, поки це ввімкнено — корисно для першого тижня або перед посиленням порогів."
+
+msgid "dry run — would have been %action%"
+msgstr "лише спостерігає — було б %action%"
+
+msgid "Lists"
+msgstr "Списки"
+
+msgid "Your own allow and deny lists"
+msgstr "Ваші власні списки дозволу й заборони"
+
+msgid "Patterns you write yourself, checked before the heuristics: an allow match is never scored again, a deny match blocks on its own. Use * for any run of characters and ? for one."
+msgstr "Шаблони, які ви пишете самі, перевіряються перед евристиками: збіг у списку дозволу більше не оцінюється, збіг у списку заборони блокує сам. Використовуйте * для будь-якої послідовності символів і ? для одного."
+
+msgid "%used% patterns stored."
+msgstr "Збережено шаблонів: %used%."
+
+msgid "%used% of %limit% patterns stored."
+msgstr "Збережено %used% з %limit% шаблонів."
+
+msgid "List"
+msgstr "Список"
+
+msgid "Matches"
+msgstr "Збіги"
+
+msgid "Pattern"
+msgstr "Шаблон"
+
+msgid "Remove"
+msgstr "Видалити"
+
+msgid "Deny (block)"
+msgstr "Заборона (блокувати)"
+
+msgid "Allow (never touch)"
+msgstr "Дозвіл (ніколи не чіпати)"
+
+msgid "Email address"
+msgstr "Адреса електронної пошти"
+
+msgid "Email domain"
+msgstr "Домен електронної пошти"
+
+msgid "IP address"
+msgstr "IP-адреса"
+
+msgid "User agent"
+msgstr "User agent"
+
+msgid "Add a pattern"
+msgstr "Додати шаблон"
+
+msgid "Add"
+msgstr "Додати"
+
+msgid "Import CSV"
+msgstr "Імпорт CSV"
+
+msgid "One entry per line: list,kind,pattern — for example deny,email,*@spam.example. Lines starting with # are ignored, and an entry that already exists is skipped."
+msgstr "Один запис на рядок: список,тип,шаблон — наприклад deny,email,*@spam.example. Рядки, що починаються з #, ігноруються, а наявний запис пропускається."
+
+msgid "Import"
+msgstr "Імпорт"
+
+msgid "No patterns yet."
+msgstr "Шаблонів ще немає."
+
+msgid "Pattern added."
+msgstr "Шаблон додано."
+
+msgid "Pattern removed."
+msgstr "Шаблон видалено."
+
+msgid "Nothing was changed: the pattern was invalid or already in the list."
+msgstr "Нічого не змінено: шаблон недійсний або вже є у списку."
+
+msgid "Import finished."
+msgstr "Імпорт завершено."
+
+msgid "The list is full for this plan. Nothing was lost; remove a pattern or move to a plan without a limit."
+msgstr "Список заповнений для цього тарифу. Нічого не втрачено; видаліть шаблон або перейдіть на тариф без ліміту."
+
+msgid "You are not allowed to change these lists."
+msgstr "Ви не можете змінювати ці списки."
+
+msgid "Your own allow and deny lists are part of the paid plans. Nothing was changed."
+msgstr "Ваші власні списки дозволу й заборони є частиною платних тарифів. Нічого не змінено."
+
+msgid "Log"
+msgstr "Журнал"
+
+msgid "Decision log"
+msgstr "Журнал рішень"
+
+msgid "Every submission with its score and the reasons behind the chosen action. Subjects are stored as salted hashes — no comment text, email address or IP is kept."
+msgstr "Кожне подання з його оцінкою та причинами обраної дії. Субʼєкти зберігаються як хеші з сіллю — текст коментаря, адреса електронної пошти чи IP не зберігаються."
+
+msgid "No decisions recorded yet."
+msgstr "Рішень ще не записано."
+
+msgid "When"
+msgstr "Коли"
+
+msgid "Entry point"
+msgstr "Точка входу"
+
+msgid "Action"
+msgstr "Дія"
+
+msgid "Score"
+msgstr "Оцінка"
+
+msgid "Reasons"
+msgstr "Причини"
+
+msgid "Hidden honeypot field was filled in"
+msgstr "Заповнено приховане поле-пастку"
+
+msgid "Submitted too quickly"
+msgstr "Надіслано надто швидко"
+
+msgid "Disposable email address"
+msgstr "Одноразова адреса електронної пошти"
+
+msgid "Email address has no domain"
+msgstr "Адреса електронної пошти без домену"
+
+msgid "Role address such as info@ or admin@"
+msgstr "Службова адреса, як-от info@ або admin@"
+
+msgid "Sent through the Tor network"
+msgstr "Надіслано через мережу Tor"
+
+msgid "Sent from a datacenter network"
+msgstr "Надіслано з мережі дата-центру"
+
+msgid "Too many submissions in a short time"
+msgstr "Забагато подань за короткий час"
+
+msgid "Matching spam keywords"
+msgstr "Збігаються спам-ключові слова"
+
+msgid "Matches your own deny list"
+msgstr "Збігається з вашим списком заборони"
+
+msgid "Order scoring"
+msgstr "Оцінювання замовлення"
+
+msgid "Poor sender reputation"
+msgstr "Погана репутація відправника"
+
+msgid "Sender is on your allow list"
+msgstr "Відправник у вашому списку дозволу"
+
+msgid "The remote service was unavailable"
+msgstr "Віддалений сервіс був недоступний"
+
+msgid "Remote lookup budget used up"
+msgstr "Вичерпано бюджет віддалених запитів"
+
+msgid "Sender is not on your allow list"
+msgstr "Відправника немає у вашому списку дозволу"
+
+msgid "Same sender was blocked before"
+msgstr "Цього відправника вже блокували раніше"
+
+msgid "Same text as a previous spam wave"
+msgstr "Той самий текст, що й у попередній хвилі спаму"
+
+msgid "Trusted moderator"
+msgstr "Довірений модератор"
+
+msgid "Trusted author"
+msgstr "Довірений автор"
+
+msgid "Too many requests from this address"
+msgstr "Забагато запитів із цієї адреси"
+
+msgid "Address is on a deny list"
+msgstr "Адреса в списку заборони"
+
+msgid "Site owner rule"
+msgstr "Правило власника сайту"
+
+msgid "Comment"
+msgstr "Коментар"
+
+msgid "Registration"
+msgstr "Реєстрація"
+
+msgid "Checkout"
+msgstr "Оформлення замовлення"
+
+msgid "Contact form"
+msgstr "Контактна форма"
+
+msgid "API"
+msgstr "API"
+
+msgid "User"
+msgstr "Користувач"
+
+msgid "Order"
+msgstr "Замовлення"
+
+msgid "https://lean-antispam.com/"
+msgstr "https://lean-antispam.com/"
+
+msgid "Allow list"
+msgstr "Список дозволу"
+
+msgid "Never touch this client"
+msgstr "Ніколи не чіпати цього клієнта"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Table pages"
+msgstr "Сторінки таблиці"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "%total% rows"
+msgstr "%total% рядків"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Page %current% of %pages%"
+msgstr "Сторінка %current% з %pages%"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Previous"
+msgstr "Назад"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Next"
+msgstr "Далі"
+
+msgid "One click adds the hashed subject to the allow list, so it is never scored again."
+msgstr "Один клік додає хешований субʼєкт до списку дозволу, тож його більше ніколи не оцінюватимуть."
+
+msgid "Client added to the allow list."
+msgstr "Клієнта додано до списку дозволу."
+
+msgid "What the log adds up to"
+msgstr "Що показує журнал у сумі"
+
+msgid "Aggregates over the last %days% days: no extra storage, the same decisions counted a second way."
+msgstr "Зведення за останні %days% днів: без додаткового сховища, ті самі рішення, пораховані вдруге."
+
+msgid "Actions"
+msgstr "Дії"
+
+msgid "Top reasons"
+msgstr "Найчастіші причини"
+
+msgid "Per day"
+msgstr "За днями"
+
+msgid "Nothing recorded in this period."
+msgstr "За цей період нічого не записано."
+
+msgid "You are not allowed to change the allow list."
+msgstr "Ви не можете змінювати список дозволу."
+
+msgid "The one-click allow list is part of the suppression workflow plan. Nothing was changed."
+msgstr "Список дозволу в один клік є частиною тарифу з робочим процесом придушення. Нічого не змінено."
+
+msgid "Decision log export"
+msgstr "Експорт журналу рішень"
+
+msgid "Download the decision log (CSV)"
+msgstr "Завантажити журнал рішень (CSV)"
+
+msgid "Timestamps, entry points, actions, scores, reasons and hashed subjects — never comment text, email addresses or IP addresses."
+msgstr "Час, точки входу, дії, оцінки, причини й хешовані субʼєкти — ніколи текст коментаря, адреси електронної пошти чи IP."
+
+msgid "Download fresher spam lists when they are published"
+msgstr "Завантажувати свіжіші списки спаму, коли їх публікують"
+
+msgid "Opt-in: the site fetches the published list and sends nothing but the plugin version. Every file is checked against its published sha256 before it replaces the bundled one, and a failed check keeps the list you already have."
+msgstr "За згодою: сайт завантажує опублікований список і надсилає лише версію плагіна. Кожен файл звіряється з опублікованим sha256, перш ніж замінити вкладений, а невдала перевірка лишає список, який у вас уже є."
+
+msgid "Plan and licence"
+msgstr "Тариф і ліцензія"
+
+msgid "A licence key unlocks optional extras. It is verified on this site — nothing is sent anywhere, and spam protection works without a key."
+msgstr "Ключ ліцензії відкриває необовʼязкові додатки. Він перевіряється на цьому сайті — нічого нікуди не надсилається, і захист від спаму працює без ключа."
+
+msgid "Licence key"
+msgstr "Ключ ліцензії"
+
+msgid "No licence installed — the Free plan."
+msgstr "Ліцензії немає — безкоштовний тариф."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Key accepted: %label%"
+msgstr "Ключ прийнятий: %label%"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "The key is not signed by this package (license-key.pub differs)"
+msgstr "Ключ не підписаний цим пакетом (файл license-key.pub інший)"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "The key was revoked or reissued"
+msgstr "Ключ відкликано або перевидано"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Save key"
+msgstr "Зберегти ключ"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Remove key"
+msgstr "Прибрати ключ"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Removes the key from this site only: the site goes back to the Free plan and spam protection is unchanged. The key in your purchase email still works, and this does not cancel your subscription."
+msgstr "Прибирає ключ лише з цього сайта: сайт повертається на план Free, а захист від спаму не змінюється. Ключ із листа про покупку далі діє, і підписка не скасовується."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "The key was removed from this site. You are on the Free plan; spam protection is unchanged."
+msgstr "Ключ прибрано з цього сайта. Ви на плані Free; захист від спаму не змінився."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Free plan"
+msgstr "Безкоштовний тариф"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Trial · %days% days left"
+msgstr "Пробний період · лишилось днів: %days%"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Pro · %plan%"
+msgstr "Pro · %plan%"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Pro · %plan% until %date%"
+msgstr "Pro · %plan% до %date%"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Pro · %plan% expired"
+msgstr "Pro · %plan% завершився"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Pro · %plan% expired on %date%"
+msgstr "Pro · %plan% завершився %date%"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Licence revoked"
+msgstr "Ключ відкликано"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Licence not valid"
+msgstr "Ключ недійсний"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Plan"
+msgstr "Тариф"
+
+msgid "That key is not valid. Check that you pasted all of it; the previous key, if any, was kept."
+msgstr "Цей ключ недійсний. Перевірте, чи вставлено його повністю; попередній ключ, якщо був, збережено."
+
+msgid "The licence public key on this site is not the one this build was published with, so no key can be checked. Reinstall the plugin from the official archive."
+msgstr "Файл публічного ключа ліцензії на цьому сайті не той, з яким цю збірку опубліковано, тому жоден ключ перевірити неможливо. Перевстановіть плагін з офіційного архіву."
+
+msgid "Active: %plan% plan."
+msgstr "Активно: тариф %plan%."
+
+msgid "Trial: %plan% plan, %days% days left."
+msgstr "Пробний період: тариф %plan%, лишилось днів: %days%."
+
+msgid "The 14-day trial has ended — the Free plan. Spam protection is unchanged."
+msgstr "14-денний пробний період завершився — безкоштовний тариф. Захист від спаму не змінився."
+
+msgid "Start the 14-day trial (no card, every extra included)"
+msgstr "Почати 14-денний пробний період (без картки, усі додатки включено)"
+
+msgid "Expired: the %plan% plan is no longer active. Extras are off, spam protection is unchanged."
+msgstr "Термін дії минув: тариф %plan% більше не активний. Додатки вимкнено, захист від спаму не змінився."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Email me before the licence expires (14 and 2 days before)"
+msgstr "Надсилати мені лист перед закінченням ліцензії (за 14 і 2 дні)"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Opt-in: the reminder is sent by this site to its administration address. Nothing is sent to the vendor."
+msgstr "За бажанням: нагадування надсилає цей сайт на свою адміністративну адресу. Розробнику нічого не надсилається."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Your %plan% licence expires in %days% days"
+msgstr "Термін дії ліцензії %plan% спливає через %days% дн."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Hello,\n\nThe %plan% licence on this site expires on %date% — %left% days left.\n\nAfter that date the paid extras switch off. Spam protection keeps working exactly as it does now.\n\nThis reminder was sent by your own site because the box is ticked in Settings → Lean-AntiSpam."
+msgstr "Вітаю,\n\nТермін дії ліцензії %plan% на цьому сайті спливає %date% — лишилось %left% дн.\n\nПісля цієї дати платні додатки вимкнуться. Захист від спаму працює так само, як зараз.\n\nЦе нагадування надіслав ваш власний сайт, бо галочка стоїть у Налаштування → Lean-AntiSpam."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Active: %plan% plan until %date% (%left% days left)."
+msgstr "Активно: тариф %plan% до %date% (лишилось %left% дн.)."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Sites left to activate: %remaining% of %sites%."
+msgstr "Залишилось активувати сайтів: %remaining% із %sites%."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Expired: the %plan% plan ended on %date%. Extras are off, spam protection is unchanged."
+msgstr "Термін дії минув: тариф %plan% закінчився %date%. Додатки вимкнено, захист від спаму не змінився."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Your %plan% licence expires on %date% — %left% days left."
+msgstr "Термін дії ліцензії %plan% спливає %date% — лишилось %left% дн."
+
+msgid "This key was refunded or revoked. Extras are off, spam protection is unchanged. If you bought it again, paste the new key."
+msgstr "Цей ключ повернено або відкликано. Додатки вимкнено, захист від спаму не змінився. Якщо ви купили його знову, вставте новий ключ."
+
+msgid "Dataset refresh: %recurrence%."
+msgstr "Оновлення наборів даних: %recurrence%."
+
+msgid "Sites: %used% of %limit%."
+msgstr "Сайти: %used% з %limit%."
+
+msgid "Sites: %used% of %limit% — this network is over the licence budget. Extras stay on; nothing was switched off, because only the vendor can count your other installs."
+msgstr "Сайти: %used% з %limit% — ця мережа перевищує бюджет ліцензії. Додатки лишаються ввімкненими; нічого не вимкнено, бо порахувати інші ваші установки може лише постачальник."
+
+msgid "Recorded so far"
+msgstr "Записано наразі"
+
+msgid "Nothing recorded yet."
+msgstr "Ще нічого не записано."
+
+msgid "Save changes"
+msgstr "Зберегти зміни"
+
+msgid "You are not allowed to change these settings."
+msgstr "Ви не можете змінювати ці налаштування."
+
+msgid "Your submission was blocked as spam."
+msgstr "Ваше подання заблоковано як спам."
+
+msgid "We could not verify this order. Please try again or contact us."
+msgstr "Ми не змогли перевірити це замовлення. Спробуйте ще раз або звʼяжіться з нами."
+
+msgid "You are not allowed to do that."
+msgstr "Вам це не дозволено."
+
+msgid "That email address is not valid."
+msgstr "Ця адреса електронної пошти недійсна."
+
+msgid "Too many requests. Please try again in a minute."
+msgstr "Забагато запитів. Спробуйте ще раз за хвилину."
+
+msgid "Too many login attempts from your address. Please wait a few minutes and try again."
+msgstr "Забагато спроб входу з вашої адреси. Зачекайте кілька хвилин і спробуйте знову."
+
+msgid "Held for review by Lean-AntiSpam: score %score%. The reasons are in the decision log; approve or cancel the order as usual."
+msgstr "Утримано на перевірку Lean-AntiSpam: оцінка %score%. Причини — в журналі рішень; схваліть або скасуйте замовлення як звичайно."
+
+msgid "You are not allowed to download the decision log."
+msgstr "Ви не можете завантажити журнал рішень."
+
+msgid "The CSV export is part of the extended retention plan. Nothing was lost: the log is still kept for the days shown on this screen."
+msgstr "Експорт CSV є частиною тарифу з подовженим зберіганням. Нічого не втрачено: журнал і далі зберігається за дні, показані на цьому екрані."
+
+msgid "Existing spam"
+msgstr "Наявний спам"
+
+msgid "Cleanup"
+msgstr "Чистка"
+
+msgid "Check what was on this site before the plugin was installed. Nothing is changed here: this screen only lists what looks like spam and why."
+msgstr "Перевірте, що було на цьому сайті до встановлення плагіна. Тут нічого не змінюється: екран лише показує, що виглядає як спам і чому."
+
+msgid "Scanned %scanned%."
+msgstr "Перевірено %scanned%."
+
+msgid "About %total% rows in this history."
+msgstr "Приблизно %total% рядків у цій історії."
+
+msgid "%blocked% look like spam."
+msgstr "%blocked% виглядають як спам."
+
+msgid "Scan the next 100"
+msgstr "Перевірити наступні 100"
+
+msgid "Start over"
+msgstr "Почати заново"
+
+msgid "Nothing scanned yet. Press the button above to read the first hundred rows."
+msgstr "Ще нічого не перевірено. Натисніть кнопку вище, щоб прочитати першу сотню рядків."
+
+msgid "Object"
+msgstr "Обʼєкт"
+
+msgid "Kind"
+msgstr "Тип"
+
+msgid "Clean up what the scan found"
+msgstr "Прибрати те, що знайшов скан"
+
+msgid "%count% rows are waiting for a decision."
+msgstr "%count% рядків чекають на рішення."
+
+msgid "Spam and trash are reversible: spam can be undone from the comments screen, trash waits in the WordPress trash. Delete is permanent."
+msgstr "Спам і кошик оборотні: спам можна скасувати з екрана коментарів, кошик чекає в кошику WordPress. Видалення остаточне."
+
+msgid "Mark as spam"
+msgstr "Позначити як спам"
+
+msgid "Move to trash"
+msgstr "Перемістити в кошик"
+
+msgid "Delete permanently"
+msgstr "Видалити остаточно"
+
+msgid "Bulk cleanup is part of the Solo, Studio and Agency plans. Nothing was changed."
+msgstr "Масова чистка є частиною тарифів Solo, Studio та Agency. Нічого не змінено."
+
+msgid "Plugin version"
+msgstr "Версія плагіна"
+
+msgid "Database schema"
+msgstr "Схема бази даних"
+
+msgid "Dataset files"
+msgstr "Файли наборів даних"
+
+msgid "Mode"
+msgstr "Режим"
+
+msgid "On provider failure"
+msgstr "При збої провайдера"
+
+msgid "Last decision"
+msgstr "Останнє рішення"
+
+msgid "Enforce"
+msgstr "Примусово"
+
+msgid "Observe only (dry run)"
+msgstr "Лише спостерігає (нічого не блокує)"
+
+msgid "Lean-AntiSpam"
+msgstr "Lean-AntiSpam"
+
+msgid "Settings"
+msgstr "Налаштування"
+
+msgid "Keep this site's history for a year"
+msgstr "Зберігати історію цього сайту рік"
+
+msgid "Lean-AntiSpam refused %count% submissions on this site in the last 30 days and keeps the reasons for 30 days. The paid add-on keeps them for a year, exports them as CSV, adds your own allow and deny lists, proof-of-work challenges and order scoring for WooCommerce."
+msgstr "Lean-AntiSpam відхилив %count% надсилань на цьому сайті за останні 30 днів і зберігає причини 30 днів. Платний add-on зберігає їх рік, експортує у CSV, додає власні списки дозволених і заборонених, proof-of-work-перевірки та оцінку замовлень для WooCommerce."
+
+msgid "See what the add-on includes"
+msgstr "Подивитися, що входить в add-on"
+
+msgid "Do not show this again"
+msgstr "Більше не показувати"
+
+msgid "The stored licence key does not match this build's public key, so it cannot be verified. Paste a fresh key from your purchase email. Extras are off; spam protection is unchanged."
+msgstr "Збережений ключ ліцензії не відповідає публічному ключу цієї збірки, тому його неможливо перевірити. Вставте новий ключ із листа про покупку. Додаткові функції вимкнено; захист від спаму не змінено."
+
+msgid "The reminder email could not be sent from this site (no sending address or the mailer refused). The notice on this screen still appears."
+msgstr "Лист-нагадування не вдалося надіслати з цього сайту (немає адреси відправника або поштовик відмовив). Повідомлення на цьому екрані все одно з'являється."
+
+msgid "The licence key on this site was refunded or revoked. Paid extras are off and spam protection keeps working. Paste a new key if you bought one again."
+msgstr "Ключ ліцензії на цьому сайті повернуто або відкликано. Платні додаткові функції вимкнено, а захист від спаму працює далі. Вставте новий ключ, якщо ви купили його знову."
+
+msgid "The 14-day trial has ended. Paid extras are off; spam protection and the decision log are unchanged."
+msgstr "14-денний пробний період завершився. Платні додаткові функції вимкнено; захист від спаму й журнал рішень не змінено."
+
+msgid "This site no longer has a paid plan: the extras that came with it are off. Spam protection is unchanged."
+msgstr "Цей сайт більше не має платного плану: додаткові функції вимкнено. Захист від спаму не змінено."
+
+msgid "That scan result has expired. Run the scan again to clean up what it found."
+msgstr "Результат того сканування застарів. Запустіть сканування ще раз, щоб прибрати знайдене."
+
+msgid "Cleanup finished: %count% rows changed."
+msgstr "Прибирання завершено: змінено рядків — %count%."
+
+msgid "Protection"
+msgstr "Захист"
+
+msgid "Blocking before the page loads"
+msgstr "Захист до завантаження сторінки"
+
+msgid "Data & privacy"
+msgstr "Дані й приватність"
+
+msgid "Verified locally"
+msgstr "Перевірено локально"
+
+msgid "Undo and block author"
+msgstr "Скасувати й заблокувати автора"
+
+msgid "State"
+msgstr "Стан"
+
+msgid "The policy applies"
+msgstr "Політика застосовується"
+
+msgid "Off — blocking before the page loads runs on the plugin defaults only."
+msgstr "Вимкнено — захист до завантаження сторінки працює лише на типових значеннях плагіна."
+
+msgid "Hard mode"
+msgstr "Жорсткий режим"
+
+msgid "A spent window also refuses safe methods (GET and HEAD). A fresh address is never touched."
+msgstr "Вичерпане вікно відмовляє і безпечним методам (GET і HEAD). Свіжа адреса не зачіпається."
+
+msgid "On"
+msgstr "Увімкнено"
+
+msgid "Off"
+msgstr "Вимкнено"
+
+msgid "Path, for example /checkout"
+msgstr "Шлях, наприклад /checkout"
+
+msgid "requests"
+msgstr "запитів"
+
+msgid "s"
+msgstr "с"
+
+msgid "Addresses we always refuse (max %max%)"
+msgstr "Адреси, які завжди відмовляємо (макс. %max%)"
+
+msgid "Addresses we always trust (max %max%)"
+msgstr "Адреси, яким завжди довіряємо (макс. %max%)"
+
+msgid "Add address or CIDR"
+msgstr "Додати адресу або CIDR"
+
+msgid "Bots (max %max% per list)"
+msgstr "Боти (макс. %max% на список)"
+
+msgid "Refuse"
+msgstr "Не пускати"
+
+msgid "Exempt from counters"
+msgstr "Виключити з лічильників"
+
+msgid "Add marker"
+msgstr "Додати маркер"
+
+msgid "Advanced: JSON document"
+msgstr "Розширено: документ JSON"
+
+msgid "The same document the command line and git carry. An edit here wins over the fields above, and unknown fields are refused."
+msgstr "Той самий документ, що рухають командний рядок і git. Правка тут перемагає поля вище, а невідомі поля відхиляються."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Now"
+msgstr "Зараз"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Working"
+msgstr "Працює"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Observing only (nothing is blocked)"
+msgstr "Лише спостерігає (нічого не блокує)"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Waiting for the first decision"
+msgstr "Очікує першого рішення"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "No decision yet"
+msgstr "Ще не було жодного рішення"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Allowed"
+msgstr "Пропущено"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Held for review"
+msgstr "Відкладено на перевірку"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Blocked"
+msgstr "Відмовлено"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Challenged"
+msgstr "Виклик"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "In the last %days% days"
+msgstr "За %days% днів"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Bots refused before the page was built"
+msgstr "Відмовили ботів до побудови сторінки"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Submissions refused"
+msgstr "Відмовили надсилання"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Held for manual review"
+msgstr "Відклали на ручну перевірку"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Passed to the fallback plan"
+msgstr "Пропустили на запасний план"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "The first row comes from blocking before the page loads; the rest come from the decision log. Window: %days% days."
+msgstr "Перший рядок — захист до завантаження сторінки; решта — журнал рішень. Вікно: %days% днів."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Technical details"
+msgstr "Технічні деталі"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Exact: every request is counted (this host has an object cache)."
+msgstr "Точно: рахується кожен запит (на цьому хости є об’єктний кеш)."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Sampled: this host has no object cache, so the counters are estimates."
+msgstr "Вибірково: на цьому хости немає об’єктного кеша, тому лічильники приблизні."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Log kept for %window% days (plan ceiling %ceiling% days; Pro keeps %pro%)."
+msgstr "Журнал зберігається %window% днів (стеля тарифу %ceiling% днів; на Pro — %pro%)."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Your paid plan ended on %lapsed%. Records older than 30 days will be deleted on %purge%."
+msgstr "Тариф завершився %lapsed%. Записи, старші за 30 днів, буде видалено %purge%."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Download the CSV now"
+msgstr "Завантажити CSV зараз"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Mark as spam is reversible: the comment can be approved again in Comments."
+msgstr "«Позначити спамом» можна відкотити: коментар знову схвалюється в розділі «Коментарі»."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Move to trash is reversible until WordPress empties the trash (%days% days)."
+msgstr "«У кошик» можна відкотити, доки WordPress не спорожнить кошик (%days% днів)."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Delete permanently cannot be undone: %count% rows are deleted for good."
+msgstr "«Видалити назавжди» відкотити неможливо: %count% рядків буде стерто."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "External services"
+msgstr "Зовнішні сервіси"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Settings sections"
+msgstr "Розділи налаштувань"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Score 0 to 100: %at_block% and above blocks, %at_challenge% and above asks for a challenge, %at_review% and above holds for review."
+msgstr "Бал 0…100: від %at_block% — блокування, від %at_challenge% — перевірка, від %at_review% — на ручний розгляд."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Kept for up to %ceiling% days. Next purge: %next%."
+msgstr "Зберігається до %ceiling% днів. Наступна чистка: %next%."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "What is counted, and by whom"
+msgstr "Що рахується і хто це бачить"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Your plan settings were saved."
+msgstr "Налаштування тарифу збережено."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Pro"
+msgstr "Pro"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Status"
+msgstr "Стан"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "What this site is doing right now, and what is stored here."
+msgstr "Що цей сайт робить просто зараз і що тут зберігається."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Status sections"
+msgstr "Розділи стану"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Data"
+msgstr "Дані"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Last 20 decisions"
+msgstr "Останні 20 рішень"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "All decisions"
+msgstr "Усі рішення"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "What to do if…"
+msgstr "Що робити, якщо…"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Observe mode is on: %count% submissions would have been refused. Turn it off on the Protection card."
+msgstr "Режим спостереження увімкнено: %count% надсилань було б відхилено. Вимкніть його на картці «Захист»."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Nothing needs doing right now."
+msgstr "Зараз нічого робити не потрібно."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Open the Protection settings"
+msgstr "Відкрити налаштування захисту"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "What is stored on this site"
+msgstr "Що зберігається на цьому сайті"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Decision log: %rows% rows, kept for %days% days; next purge %next%."
+msgstr "Журнал рішень: %rows% рядків, зберігається %days% днів; наступна чистка %next%."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Suppressions: %count%."
+msgstr "Придушення: %count%."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "History scan candidates: %count%."
+msgstr "Кандидати сканування історії: %count%."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Custom list patterns: %count%."
+msgstr "Шаблони власних списків: %count%."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Dataset files: %count%."
+msgstr "Файли наборів даних: %count%."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Usage counters: %state%."
+msgstr "Лічильники використання: %state%."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "on"
+msgstr "увімкнено"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "off"
+msgstr "вимкнено"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Dataset versions you can restore"
+msgstr "Версії наборів даних, які можна відкотити"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Restore the previous version"
+msgstr "Повернути попередню версію"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "The previous dataset version has been restored."
+msgstr "Попередню версію набору даних відновлено."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "The previous dataset version could not be restored."
+msgstr "Не вдалося відновити попередню версію набору даних."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "All data stored by Lean-AntiSpam on this site has been deleted."
+msgstr "Усі дані, які зберігав Lean-AntiSpam на цьому сайті, видалено."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Delete everything"
+msgstr "Видалити все"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Deleting removes the log, suppressions, scan candidates, custom lists and dataset history. Only your own backup can bring that back — download a backup first."
+msgstr "Видалення стирає журнал, придушення, кандидатів сканування, власні списки й історію наборів даних. Повернути це можна лише зі свого бекапу — завантажте резервну копію зараз."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Delete all data now"
+msgstr "Видалити всі дані зараз"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "This cannot be undone. Delete every row this plugin stored on this site?"
+msgstr "Цю дію не можна скасувати. Видалити всі рядки, які плагін зберіг на цьому сайті?"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Your plan"
+msgstr "Ваш тариф"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "The licence key, your plan, and what each plan includes."
+msgstr "Ключ ліцензії, ваш тариф і що входить у кожен тариф."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "What each plan includes"
+msgstr "Що входить у кожен тариф"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Feature"
+msgstr "Можливість"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "This site: %plan%."
+msgstr "Цей сайт: %plan%."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Buy or renew"
+msgstr "Купити або продовжити"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Custom allow and deny lists"
+msgstr "Власні списки дозволених і заборонених шаблонів"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Log summary and analytics"
+msgstr "Зведення й аналітика журналу"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Proof-of-work challenge"
+msgstr "Перевірка proof-of-work"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "WooCommerce order scoring"
+msgstr "Оцінювання замовлень WooCommerce"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Log kept for 365 days and CSV export"
+msgstr "Журнал на 365 днів і експорт CSV"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Suppression workflow"
+msgstr "Процес придушення"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Hourly dataset refresh"
+msgstr "Щогодинне оновлення наборів даних"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Repeat-offender ledger"
+msgstr "Журнал повторних порушників"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Content hash blocklist"
+msgstr "Блок-лист хешів вмісту"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Policy as a file: export and import"
+msgstr "Політика як файл: експорт та імпорт"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Bulk cleanup of old comments"
+msgstr "Масове прибирання старих коментарів"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Email audit"
+msgstr "Аудит email-адрес"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Rules for blocking before the page loads"
+msgstr "Правила захисту до завантаження сторінки"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Trusted author badge and undo"
+msgstr "Позначка довіреного автора та скасування"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "What does it give me: %feature%"
+msgstr "Що це дає: %feature%"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Your own allow and deny lists: emails, domains, IP addresses, user agents and wildcards, with CSV import. A match is settled before any detector runs — up to 500 entries on Solo, no cap on Studio and Agency."
+msgstr "Власні списки дозволених і заборонених шаблонів: email, домени, IP-адреси, user-agent і маски, з імпортом CSV. Збіг вирішується ще до запуску детекторів — до 500 записів на Solo, без обмежень на Studio та Agency."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "A summary above the decision log: the most frequent reasons and detectors, and a daily trend, counted from the rows the plugin already writes. No new table, nothing leaves the site."
+msgstr "Зведення над журналом рішень: найчастіші причини й детектори та денний тренд, пораховані з рядків, які плагін уже пише. Жодної нової таблиці, ніщо не виходить за межі сайта."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Instead of blocking a suspicious submission, the browser solves a small puzzle: the visitor notices nothing, while a spam script pays processor time for every attempt. Works with no Google and no network call."
+msgstr "Замість блокування підозрілого надсилання браузер розв’язує невеличку задачу: відвідувач нічого не помічає, а спам-скрипт платить процесорним часом за кожну спробу. Працює без Google і без мережевих запитів."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Orders are scored on the same signals — velocity, a one-off email address, a first order over 500 — and a suspicious one is put on hold, never failed, so a real customer does not lose the order."
+msgstr "Замовлення оцінюються за тими самими ознаками — швидкість, одноразова email-адреса, перше замовлення понад 500 — і підозріле ставиться на утримання, а не скасовується, тож реальний покупець не втрачає замовлення."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "The decision log is kept for 365 days instead of 30, and the whole year can be exported as CSV. Same table, a longer retention ceiling."
+msgstr "Журнал рішень зберігається 365 днів замість 30, і весь рік можна вивантажити в CSV. Та сама таблиця, лише довша стеля зберігання."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "One click in the decision log adds the sender to a suppression list, and the plugin never decides about them again — the address stops reaching the detectors at all."
+msgstr "Один клік у журналі рішень додає відправника до списку придушення, і плагін більше ніколи не ухвалює рішень про нього — адреса взагалі не доходить до детекторів."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Datasets refresh hourly instead of daily, over the same opt-in channel. Nothing about the site is sent; the plugin just downloads a newer signed list more often."
+msgstr "Набори даних оновлюються щогодини замість щодня, тим самим каналом, на який ви погодилися. Про сайт нічого не надсилається — плагін лише частіше завантажує новіший підписаний список."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "A sender who keeps coming back is escalated: the third strike sends a submission to review, the fifth blocks it. Counted from the log the plugin already keeps."
+msgstr "Відправник, який повертається, отримує ескалацію: третій раз — надсилання йде на перевірку, п’ятий — блокується. Рахується за журналом, який плагін уже веде."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Texts of a campaign that has already been seen are blocked by a fingerprint of their content. The text itself is never stored, so no personal data is kept."
+msgstr "Тексти кампанії, яку вже бачили, блокуються за відбитком їхнього вмісту. Сам текст не зберігається, тож персональних даних не лишається."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "The whole policy — thresholds, lists and the rules for blocking before the page loads — as one JSON document: export it on one site, import it on the next with wp antispam policy, keep it in Git."
+msgstr "Уся політика — пороги, списки й правила захисту до завантаження сторінки — одним JSON-документом: експортуйте на одному сайті, імпортуйте на іншому через wp antispam policy, тримайте в Git."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "A scan over the comments already on the site shows what the plugin would have blocked, then removes it in batches of 100. Trash is an undo; deleting for good needs an explicit flag."
+msgstr "Скан наявних коментарів на сайті показує, що плагін заблокував би, і прибирає це партіями по 100. Кошик — це скасування; остаточне видалення потребує явного прапорця."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "A walk over the addresses the site already has (users, subscribers, comments): how many sit on a dead domain and which domains are worst. Read-only — it deletes nothing."
+msgstr "Прохід по адресах, які вже є на сайті (користувачі, підписники, коментарі): скільки з них на мертвому домені й які домени найгірші. Лише читання — нічого не видаляється."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Rules for blocking before the page loads: per-route windows, your own CIDR rules, a crawler policy and a strict mode, in the same policy document that wp antispam policy moves between sites."
+msgstr "Правила захисту до завантаження сторінки: вікна на маршрут, власні правила CIDR, політика крослерів і жорсткий режим — у тому самому документі політики, який wp antispam policy переносить між сайтами."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "A badge in the comments list for a comment the plugin approved because the author is known, and one click to undo it and put the address on the deny list. The rule itself is free."
+msgstr "Позначка в списку коментарів для коментаря, який плагін схвалив, бо автор відомий, і один клік, щоб скасувати це й додати адресу до списку заборонених. Саме правило — безкоштовне."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Manage plan"
+msgstr "Керувати тарифом"
+
+msgid "Limits per route, addresses you always refuse or always trust, and crawlers you keep out — applied before the page is built. Leave everything empty to use the plugin defaults; the same document travels through wp antispam policy export and import."
+msgstr "Ліміти на маршрут, адреси, яким завжди відмовляєте або завжди довіряєте, і крослери, яких не пускаєте — ще до побудови сторінки. Залиште все порожнім, щоб діяли типові значення плагіна; той самий документ їде через wp antispam policy export та import."
+
+msgid "That policy was not applied: the previous one is still in force."
+msgstr "Цю політику не застосовано: попередня чинна далі."
+
+msgid "Nothing to add: the field is empty."
+msgstr "Нічого додати: поле порожнє."
+
+msgid "Request limits per route (max %max%)"
+msgstr "Ліміти запитів на маршрут (макс. %max%)"
+
+msgid "New route"
+msgstr "Новий маршрут"
+
+msgid "Path"
+msgstr "Шлях"
+
+msgid "Requests"
+msgstr "Запити"
+
+msgid "Seconds"
+msgstr "Секунди"
+
+msgid "Fill in the new route and press + to add it."
+msgstr "Заповніть новий маршрут і натисніть +, щоб додати його."
+
+msgid "A trailing * matches a prefix: /checkout* also covers /checkout-thanks."
+msgstr "Зірочка в кінці означає префікс: /checkout* ловить і /checkout-thanks."
+
+msgid "Rule %n%"
+msgstr "Правило %n%"
+
+msgid "Rule %n% needs a path, requests and seconds — or clear the whole row."
+msgstr "Правилу %n% потрібні шлях, запити й секунди — або очистьте весь рядок."
+
+msgid "No route rules yet — the plugin defaults apply."
+msgstr "Правил для маршрутів ще немає — діють типові значення плагіна."
+
+msgid "The list is empty."
+msgstr "Список порожній."
+
+msgid "Reset to the plugin defaults…"
+msgstr "Скинути до типових значень плагіна…"
+
+msgid "Removes route rules: %routes%, addresses: %ips%, bot markers: %bots%. The plugin defaults apply afterwards; git or wp antispam policy import can bring the document back."
+msgstr "Прибере правила маршрутів: %routes%, адреси: %ips%, маркери ботів: %bots%. Після цього діятимуть типові значення плагіна; повернути документ можна з git або командою wp antispam policy import."
+
+msgid "Yes, reset"
+msgstr "Так, скинути"
+
+msgid "Reset: the plugin defaults are in effect now."
+msgstr "Скинуто: тепер діють типові значення плагіна."
+
+msgid "Add route"
+msgstr "Додати маршрут"
+
+msgid "A trusted address is exempt from the counters and from your own rules — never from the signed list. Press + after typing; several addresses may be pasted at once, separated by a comma."
+msgstr "Довірена адреса звільняється від лічильників і ваших правил — але ніколи від підписаного списку. Після вводу натисніть +; кілька адрес можна вставити одразу через кому."
+
+msgid "Remove and save"
+msgstr "Прибрати й зберегти"
+
+msgid "Remove %name%"
+msgstr "Прибрати %name%"
+
+msgid "The advanced document is not valid JSON."
+msgstr "Розширений документ — не валідний JSON."
+
+msgid "The advanced document has a field this version does not know."
+msgstr "У розширеному документі є поле, якого ця версія не знає."
+
+msgid "The routes are not a list of rules."
+msgstr "Маршрути — не список правил."
+
+msgid "There are too many route rules."
+msgstr "Правил для маршрутів забагато."
+
+msgid "A route is not a rule with a path, requests and seconds."
+msgstr "Маршрут — не правило зі шляхом, запитами й секундами."
+
+msgid "A route path must start with / and be at most 191 characters."
+msgstr "Шлях маршруту має починатися з / і бути не довшим за 191 символ."
+
+msgid "The number of requests must be between 1 and 1000."
+msgstr "Кількість запитів має бути від 1 до 1000."
+
+msgid "The window must be between 1 and 3600 seconds."
+msgstr "Вікно має бути від 1 до 3600 секунд."
+
+msgid "The addresses are not a list."
+msgstr "Адреси — не список."
+
+msgid "There are too many addresses."
+msgstr "Адрес забагато."
+
+msgid "An address must be an IP address or a CIDR block, for example 203.0.113.0/24."
+msgstr "Адреса має бути IP-адресою або блоком CIDR, наприклад 203.0.113.0/24."
+
+msgid "The bot lists are not lists."
+msgstr "Списки ботів — не списки."
+
+msgid "There are too many bot markers."
+msgstr "Маркерів ботів забагато."
+
+msgid "A bot marker is 2 to 32 lowercase letters, digits or hyphens."
+msgstr "Маркер бота — від 2 до 32 малих літер, цифр або дефісів."
+
+msgid "The policy could not be parsed."
+msgstr "Політику не вдалося розібрати."
+
+msgid "This scan found nothing that looks like spam."
+msgstr "Цей скан не знайшов нічого схожого на спам."
+
+msgid "Saved."
+msgstr "Збережено."
+
+msgid "Deleted."
+msgstr "Видалено."
+
+msgid "Added."
+msgstr "Додано."
+
+msgid "Imported."
+msgstr "Імпортовано."
+
+msgid "Plan saved."
+msgstr "Тариф збережено."
+
+msgid "Dataset restored."
+msgstr "Набір даних відновлено."
+
+msgid "Cleanup finished: %count% removed."
+msgstr "Чистку завершено: видалено %count%."
+
+msgid "Scan finished."
+msgstr "Сканування завершено."
+
+msgid "Something went wrong. Nothing was changed."
+msgstr "Щось пішло не так. Нічого не змінено."
+
+msgid "Saving…"
+msgstr "Збереження…"
+
+msgid "Dismiss"
+msgstr "Закрити"
+
+msgid "Delete permanently?"
+msgstr "Видалити назавжди?"
+
+msgid "This cannot be undone."
+msgstr "Цю дію не можна скасувати."
+
+msgid "Delete"
+msgstr "Видалити"
+
+msgid "Cancel"
+msgstr "Скасувати"
+
+msgid "Backup and restore"
+msgstr "Резервна копія та відновлення"
+
+msgid "One JSON file with everything this plugin stores on this site: the settings, the decision log, suppressions, scan candidates and your own lists. Licence keys and API keys are never written to the file."
+msgstr "Один JSON-файл з усім, що плагін зберігає на цьому сайті: налаштування, журнал рішень, придушення, кандидати сканування й ваші власні списки. Ліцензійні ключі та API-ключі у файл не потрапляють."
+
+msgid "Download the backup (JSON)"
+msgstr "Завантажити резервну копію (JSON)"
+
+msgid "Download the copy saved before the last restore"
+msgstr "Завантажити копію, збережену перед останнім відновленням"
+
+msgid "Restore from a backup"
+msgstr "Відновити з резервної копії"
+
+msgid "Replaces the settings and tables with what the file holds. The current state is saved first, so the restore can be undone from this card."
+msgstr "Замінює налаштування й таблиці тим, що є у файлі. Поточний стан зберігається спершу, тож відновлення можна відкотити з цієї ж картки."
+
+msgid "Backup file (JSON)"
+msgstr "Файл резервної копії (JSON)"
+
+msgid "Backup restored: %rows% rows and %options% settings."
+msgstr "Копію відновлено: %rows% рядків і %options% налаштувань."
+
+msgid "The backup was not restored: %reason%."
+msgstr "Копію не відновлено: %reason%."
+
+msgid "it is not a Lean-AntiSpam backup file"
+msgstr "це не файл резервної копії Lean-AntiSpam"
+
+msgid "it was written by a newer version of the plugin"
+msgstr "його записала новіша версія плагіна"
+
+msgid "the file was not uploaded"
+msgstr "файл не завантажено"
+
+msgid "There is no copy from before a restore."
+msgstr "Копії з-перед відновлення немає."
+
+msgid "Some tables were cut when the backup was written, so the oldest rows are not in the file."
+msgstr "Деякі таблиці були обрізані під час запису копії, тож найстаріших рядків у файлі немає."
+
+msgid "Backups are part of the paid plans: the file holds the log and the settings of a site that keeps them longer than 30 days."
+msgstr "Бекапи входять у платні плани: файл несе журнал і налаштування сайту, який тримає їх довше за 30 днів."

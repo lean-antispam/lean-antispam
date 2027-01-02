@@ -1,0 +1,98 @@
+name: Datasets refresh
+
+# Daily freshness for the bundled lists (ADR-272, K3 in docs/DATASETS-FREE-PLAN.md). Only two things
+# in `datasets/` actually move: the Tor exit list (~10 % turnover in three weeks) and, barely, the
+# disposable-domain list (0.02 %). Fetching them is CI's job — `bin/refresh-datasets.php` reads the two
+# downloaded files and rewrites the JSON deterministically, so an unchanged upstream produces no diff
+# and no commit. The public tree it is exported into *is* the update channel (ADR-271, raw.githubusercontent),
+# so a green run here is what "refreshed from a hash-pinned manifest" in readme.txt means.
+#
+# Inert without `PUBLIC_REPO_TOKEN`: the commit still lands in this repository and `datasets.yml`
+# publishes the artifact, but the public push is skipped and says so.
+
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: datasets-refresh
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    name: refresh, gate and publish the lists
+    runs-on: ${{ fromJSON(vars.CI_RUNNER || '["ubuntu-latest"]') }}
+    timeout-minutes: 15
+    env:
+      PUBLIC_REPO_TOKEN: ${{ secrets.PUBLIC_REPO_TOKEN }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: shivammathur/setup-php@4424c9aab975b57bd706ee5a39c6b4334d6e4f60 # 2.40.0
+        with:
+          php-version: '8.3'
+          coverage: none
+          tools: composer:v2
+
+      - name: Install runtime dependencies
+        run: composer install --no-dev --no-scripts --no-interaction --prefer-dist --no-progress
+
+      # The network lives here and only here: the script itself is offline and testable.
+      - name: Download the upstream lists
+        run: |
+          set -eu
+          curl -fsS --retry 3 --max-time 60 https://check.torproject.org/torbulkexitlist -o "$RUNNER_TEMP/tor.txt"
+          curl -fsS --retry 3 --max-time 60 https://raw.githubusercontent.com/FGRibreau/mailchecker/master/list.txt -o "$RUNNER_TEMP/mc.txt"
+
+      # `--readme=readme.txt` rewrites the marketing count ("57 702") to the refreshed one in the same
+      # run, so the copy cannot drift from the data committed here (F-04/F-05, ADR-278).
+      - name: Refresh the datasets
+        run: php bin/refresh-datasets.php --tor="$RUNNER_TEMP/tor.txt" --mailchecker="$RUNNER_TEMP/mc.txt" --readme=readme.txt
+
+      # Compiled first, hashed last: the manifest pins the `.bloom`/`.idx` bytes too (ADR-090), so a
+      # hash taken before the compile would be stale the moment the compile rewrites them (ADR-279).
+      - name: Regenerate the compiled artifacts and the manifest
+        run: |
+          set -eu
+          php bin/compile-datasets.php
+          php bin/hash-dataset.php
+
+      - name: Gates — manifest, compiled pair and published artifact must agree
+        run: |
+          set -eu
+          php bin/hash-dataset.php --check
+          php bin/compile-datasets.php --check
+          php bin/publish-datasets.php --out="$RUNNER_TEMP/ds"
+          php bin/publish-datasets.php --out="$RUNNER_TEMP/ds" --check
+
+      - name: Commit when the lists actually moved
+        id: commit
+        run: |
+          set -eu
+          git config user.name "lean-antispam"
+          git config user.email "noreply@lean-antispam.invalid"
+          git add datasets readme.txt
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "datasets unchanged — nothing to commit"
+            exit 0
+          fi
+          git commit -m "chore(datasets): daily refresh from upstream lists"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # The public tree is the channel: exporting it is publishing. Without the token the commit is
+      # still in this repository and the owner pushes the tree by hand.
+      - name: Publish the public tree (the update channel)
+        if: steps.commit.outputs.changed == 'true'
+        run: |
+          set -eu
+          if [ -z "$PUBLIC_REPO_TOKEN" ]; then
+            echo "::warning::PUBLIC_REPO_TOKEN is not set — the refreshed lists are committed but the public tree was not pushed."
+            exit 0
+          fi
+          git remote add public "https://x-access-token:$PUBLIC_REPO_TOKEN@github.com/lean-antispam/lean-antispam.git"
+          bin/export-public-tree.sh --push --remote public

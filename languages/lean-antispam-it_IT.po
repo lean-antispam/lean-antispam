@@ -1,0 +1,1351 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: it_IT\n"
+"MIME-Version: 1.0\n"
+"X-Domain: lean-antispam\n"
+
+msgid "Lean-AntiSpam"
+msgstr "Lean-AntiSpam"
+
+msgid "Local-first anti-spam for WordPress: honeypot, timing, rate limits and bundled datasets. No cloud calls, no API key, no visitor data leaves the site."
+msgstr "Antispam locale per WordPress: honeypot, tempo di compilazione, limiti di richieste e dataset inclusi. Nessuna chiamata al cloud, nessuna chiave API, nessun dato del visitatore lascia il sito."
+
+msgid "Local Spam"
+msgstr "Local Spam"
+
+msgid "Lean-AntiSpam Pro needs the free Lean-AntiSpam plugin: install and activate it to use your licence."
+msgstr "Lean-AntiSpam Pro richiede il plugin gratuito Lean-AntiSpam: installalo e attivalo per usare la tua licenza."
+
+msgid "Anti-spam decisions"
+msgstr "Decisioni antispam"
+
+msgid "Hashed identifier"
+msgstr "Identificatore con hash"
+
+msgid "Stored records"
+msgstr "Record salvati"
+
+msgid "This request was blocked."
+msgstr "Questa richiesta è stata bloccata."
+
+msgid "Local-first spam protection. No data leaves this site."
+msgstr "Protezione antispam locale. Nessun dato lascia questo sito."
+
+msgid "When the remote service is unavailable"
+msgstr "Quando il servizio remoto non è disponibile"
+
+msgid "Let submissions through (recommended)"
+msgstr "Lasciar passare gli invii (consigliato)"
+
+msgid "Hold submissions for review"
+msgstr "Trattenere gli invii per la revisione"
+
+msgid "Block threshold"
+msgstr "Soglia di blocco"
+
+msgid "Hold orders scoring at least"
+msgstr "Trattenere gli ordini con punteggio almeno"
+
+msgid "Review threshold"
+msgstr "Soglia di revisione"
+
+msgid "Challenge threshold"
+msgstr "Soglia di verifica"
+
+msgid "Remote lookup timeout (ms)"
+msgstr "Timeout della richiesta remota (ms)"
+
+msgid "Reputation cache lifetime (s)"
+msgstr "Durata della cache di reputazione (s)"
+
+msgid "Reputation API key (optional)"
+msgstr "Chiave API di reputazione (facoltativa)"
+
+msgid "Usage counters"
+msgstr "Contatori d’uso"
+
+msgid "Opt-in, local only: this version sends nothing anywhere. Counted: the events listed below — no IP address, email address, comment text, user agent or site URL is ever stored with them. Switching the option off deletes them."
+msgstr "Con consenso, solo in locale: questa versione non invia nulla da nessuna parte. Si contano gli eventi elencati sotto — indirizzo IP, email, testo del commento, user agent e URL del sito non vengono mai salvati insieme a essi. Disattivare l’opzione li cancella."
+
+msgid "Record anonymous usage counters on this site"
+msgstr "Registrare contatori d’uso anonimi su questo sito"
+
+msgid "activation — that the plugin was switched on, counted once per activation"
+msgstr "attivazione — che il plugin è stato attivato, contata una volta per attivazione"
+
+msgid "trial start — that the 14-day trial was begun, counted once, with the plan it unlocks"
+msgstr "inizio prova — che è iniziata la prova di 14 giorni, contata una volta, con il piano che sblocca"
+
+msgid "plan change — that the plan in force changed (for example free to paid, or paid to free), with the two plan names and no account detail"
+msgstr "cambio piano — che il piano in vigore è cambiato (per esempio da gratuito a pagato, o viceversa), con i due nomi di piano e senza dati dell’account"
+
+msgid "licence rejected — that a key did not verify, or that the public key file on this site is not the one this build was published with, counted once per request"
+msgstr "licenza rifiutata: una chiave non ha superato la verifica oppure il file della chiave pubblica su questo sito non è quello con cui è stata pubblicata questa build, conteggiato una volta per richiesta"
+
+msgid "Pause logins from one address after 10 failed attempts in 10 minutes"
+msgstr "Sospendere gli accessi da un indirizzo dopo 10 tentativi falliti in 10 minuti"
+
+msgid "Keep the decision log for (days)"
+msgstr "Conservare il registro delle decisioni (giorni)"
+
+msgid "Counting"
+msgstr "Conteggio"
+
+msgid "Rules for blocking before the page loads (Studio and Agency)"
+msgstr "Criteri di protezione prima del caricamento della pagina (Studio e Agency)"
+
+msgid "Also refuse a client that sends too many requests (deny instead of only logging)"
+msgstr "Rifiutare anche un client che invia troppe richieste (rifiutare invece di registrare soltanto)"
+
+msgid "Counts requests that change something — a comment, a registration, a checkout — per address, and refuses the ones over the limit with a 429 and a Retry-After. Off by default: a shared address (an office, a phone network, a school) can look like a flood. While it is off, the count is still written to the log, so you can see what would have happened."
+msgstr "Conta le richieste che cambiano qualcosa — un commento, una registrazione, un checkout — per indirizzo, e rifiuta quelle oltre il limite con 429 e Retry-After. Disattivato per impostazione predefinita: un indirizzo condiviso (un ufficio, una rete mobile, una scuola) può sembrare un flood. Finché è disattivato, il conteggio viene comunque registrato, così vedi cosa sarebbe successo."
+
+msgid "Requests allowed per window"
+msgstr "Richieste consentite per finestra"
+
+msgid "Window length in seconds"
+msgstr "Durata della finestra in secondi"
+
+msgid "Refuse known hostile addresses before the page is built"
+msgstr "Rifiutare indirizzi ostili noti prima di costruire la pagina"
+
+msgid "Requests that change something — a comment, a registration, a checkout — are refused with a 403 when the address is on the signed list. Normal page views, signed-in visitors and the login screen are never touched. Turn this off if a real customer is caught: the decision is still recorded, nothing is blocked."
+msgstr "Le richieste che cambiano qualcosa — un commento, una registrazione, un checkout — vengono rifiutate con 403 quando l’indirizzo è nella lista firmata. Le normali visualizzazioni, gli utenti connessi e la schermata di accesso non vengono mai toccati. Disattivalo se viene bloccato un cliente reale: la decisione viene comunque registrata, nulla viene bloccato."
+
+msgid "Dry run: record what would have happened, block nothing"
+msgstr "Modalità di prova: registra cosa sarebbe successo, non bloccare nulla"
+
+msgid "Every decision is still scored and logged, and the log shows what the thresholds wanted. Nothing is blocked, held or challenged while this is on — useful for a first week, or before tightening the thresholds."
+msgstr "Ogni decisione viene ancora valutata e registrata, e il registro mostra cosa volevano le soglie. Nulla viene bloccato, trattenuto o messo alla prova finché è attivo — utile la prima settimana o prima di stringere le soglie."
+
+msgid "dry run — would have been %action%"
+msgstr "modalità di prova — sarebbe stato %action%"
+
+msgid "Lists"
+msgstr "Liste"
+
+msgid "Your own allow and deny lists"
+msgstr "Le tue liste di autorizzazione e blocco"
+
+msgid "Patterns you write yourself, checked before the heuristics: an allow match is never scored again, a deny match blocks on its own. Use * for any run of characters and ? for one."
+msgstr "Pattern che scrivi tu, controllati prima delle euristiche: una corrispondenza di autorizzazione non viene più valutata, una di blocco blocca da sola. Usa * per qualsiasi sequenza di caratteri e ? per uno."
+
+msgid "%used% patterns stored."
+msgstr "%used% pattern salvati."
+
+msgid "%used% of %limit% patterns stored."
+msgstr "%used% pattern salvati su %limit%."
+
+msgid "List"
+msgstr "Lista"
+
+msgid "Matches"
+msgstr "Corrispondenze"
+
+msgid "Pattern"
+msgstr "Pattern"
+
+msgid "Remove"
+msgstr "Rimuovi"
+
+msgid "Deny (block)"
+msgstr "Blocca (deny)"
+
+msgid "Allow (never touch)"
+msgstr "Autorizza (non toccare mai)"
+
+msgid "Email address"
+msgstr "Indirizzo email"
+
+msgid "Email domain"
+msgstr "Dominio email"
+
+msgid "IP address"
+msgstr "Indirizzo IP"
+
+msgid "User agent"
+msgstr "User agent"
+
+msgid "Add a pattern"
+msgstr "Aggiungi un pattern"
+
+msgid "Add"
+msgstr "Aggiungi"
+
+msgid "Import CSV"
+msgstr "Importa CSV"
+
+msgid "One entry per line: list,kind,pattern — for example deny,email,*@spam.example. Lines starting with # are ignored, and an entry that already exists is skipped."
+msgstr "Una voce per riga: lista,tipo,pattern — per esempio deny,email,*@spam.example. Le righe che iniziano con # sono ignorate e una voce già presente viene saltata."
+
+msgid "Import"
+msgstr "Importa"
+
+msgid "No patterns yet."
+msgstr "Ancora nessun pattern."
+
+msgid "Pattern added."
+msgstr "Pattern aggiunto."
+
+msgid "Pattern removed."
+msgstr "Pattern rimosso."
+
+msgid "Nothing was changed: the pattern was invalid or already in the list."
+msgstr "Nulla è cambiato: il pattern non era valido o era già nella lista."
+
+msgid "Import finished."
+msgstr "Importazione completata."
+
+msgid "The list is full for this plan. Nothing was lost; remove a pattern or move to a plan without a limit."
+msgstr "La lista è piena per questo piano. Nulla è andato perso; rimuovi un pattern o passa a un piano senza limite."
+
+msgid "You are not allowed to change these lists."
+msgstr "Non puoi modificare queste liste."
+
+msgid "Your own allow and deny lists are part of the paid plans. Nothing was changed."
+msgstr "Le tue liste di autorizzazione e blocco fanno parte dei piani a pagamento. Nulla è cambiato."
+
+msgid "Log"
+msgstr "Registro"
+
+msgid "Decision log"
+msgstr "Registro delle decisioni"
+
+msgid "Every submission with its score and the reasons behind the chosen action. Subjects are stored as salted hashes — no comment text, email address or IP is kept."
+msgstr "Ogni invio con il suo punteggio e i motivi dell’azione scelta. I soggetti sono salvati come hash con sale — nessun testo di commento, email o IP viene conservato."
+
+msgid "No decisions recorded yet."
+msgstr "Nessuna decisione registrata finora."
+
+msgid "When"
+msgstr "Quando"
+
+msgid "Entry point"
+msgstr "Punto d’ingresso"
+
+msgid "Action"
+msgstr "Azione"
+
+msgid "Score"
+msgstr "Punteggio"
+
+msgid "Reasons"
+msgstr "Motivi"
+
+msgid "Hidden honeypot field was filled in"
+msgstr "È stato compilato un campo honeypot nascosto"
+
+msgid "Submitted too quickly"
+msgstr "Inviato troppo in fretta"
+
+msgid "Disposable email address"
+msgstr "Indirizzo e-mail temporaneo"
+
+msgid "Email address has no domain"
+msgstr "L’indirizzo e-mail non ha dominio"
+
+msgid "Role address such as info@ or admin@"
+msgstr "Indirizzo generico come info@ o admin@"
+
+msgid "Sent through the Tor network"
+msgstr "Inviato attraverso la rete Tor"
+
+msgid "Sent from a datacenter network"
+msgstr "Inviato da una rete di data center"
+
+msgid "Too many submissions in a short time"
+msgstr "Troppi invii in poco tempo"
+
+msgid "Matching spam keywords"
+msgstr "Parole chiave di spam corrispondenti"
+
+msgid "Matches your own deny list"
+msgstr "Corrisponde alla tua lista di blocco"
+
+msgid "Order scoring"
+msgstr "Punteggio dell’ordine"
+
+msgid "Poor sender reputation"
+msgstr "Cattiva reputazione del mittente"
+
+msgid "Sender is on your allow list"
+msgstr "Il mittente è nella tua lista di autorizzazione"
+
+msgid "The remote service was unavailable"
+msgstr "Il servizio remoto non era disponibile"
+
+msgid "Remote lookup budget used up"
+msgstr "Budget di richieste remote esaurito"
+
+msgid "Sender is not on your allow list"
+msgstr "Il mittente non è nella tua lista di autorizzazione"
+
+msgid "Same sender was blocked before"
+msgstr "Lo stesso mittente è già stato bloccato"
+
+msgid "Same text as a previous spam wave"
+msgstr "Stesso testo di una precedente ondata di spam"
+
+msgid "Trusted moderator"
+msgstr "Moderatore fidato"
+
+msgid "Trusted author"
+msgstr "Autore fidato"
+
+msgid "Too many requests from this address"
+msgstr "Troppe richieste da questo indirizzo"
+
+msgid "Address is on a deny list"
+msgstr "L’indirizzo è in una lista di blocco"
+
+msgid "Site owner rule"
+msgstr "Regola del proprietario del sito"
+
+msgid "Comment"
+msgstr "Commento"
+
+msgid "Registration"
+msgstr "Registrazione"
+
+msgid "Checkout"
+msgstr "Checkout"
+
+msgid "Contact form"
+msgstr "Modulo di contatto"
+
+msgid "API"
+msgstr "API"
+
+msgid "User"
+msgstr "Utente"
+
+msgid "Order"
+msgstr "Ordine"
+
+msgid "https://lean-antispam.com/"
+msgstr "https://lean-antispam.com/"
+
+msgid "Allow list"
+msgstr "Lista di autorizzazione"
+
+msgid "Never touch this client"
+msgstr "Non toccare mai questo client"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Table pages"
+msgstr "Pagine della tabella"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "%total% rows"
+msgstr "%total% righe"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Page %current% of %pages%"
+msgstr "Pagina %current% di %pages%"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Previous"
+msgstr "Precedente"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Next"
+msgstr "Successivo"
+
+msgid "One click adds the hashed subject to the allow list, so it is never scored again."
+msgstr "Un clic aggiunge il soggetto con hash alla lista di autorizzazione, così non viene più valutato."
+
+msgid "Client added to the allow list."
+msgstr "Client aggiunto alla lista di autorizzazione."
+
+msgid "What the log adds up to"
+msgstr "Cosa somma il registro"
+
+msgid "Aggregates over the last %days% days: no extra storage, the same decisions counted a second way."
+msgstr "Totali degli ultimi %days% giorni: nessun archivio aggiuntivo, le stesse decisioni contate in un altro modo."
+
+msgid "Actions"
+msgstr "Azioni"
+
+msgid "Top reasons"
+msgstr "Motivi più frequenti"
+
+msgid "Per day"
+msgstr "Per giorno"
+
+msgid "Nothing recorded in this period."
+msgstr "Nulla registrato in questo periodo."
+
+msgid "You are not allowed to change the allow list."
+msgstr "Non puoi modificare la lista di autorizzazione."
+
+msgid "The one-click allow list is part of the suppression workflow plan. Nothing was changed."
+msgstr "La lista di autorizzazione in un clic fa parte del piano con flusso di soppressione. Nulla è cambiato."
+
+msgid "Decision log export"
+msgstr "Esportazione del registro delle decisioni"
+
+msgid "Download the decision log (CSV)"
+msgstr "Scarica il registro delle decisioni (CSV)"
+
+msgid "Timestamps, entry points, actions, scores, reasons and hashed subjects — never comment text, email addresses or IP addresses."
+msgstr "Date e ore, punti d’ingresso, azioni, punteggi, motivi e soggetti con hash — mai il testo dei commenti, gli indirizzi email o gli IP."
+
+msgid "Download fresher spam lists when they are published"
+msgstr "Scaricare liste di spam più recenti quando vengono pubblicate"
+
+msgid "Opt-in: the site fetches the published list and sends nothing but the plugin version. Every file is checked against its published sha256 before it replaces the bundled one, and a failed check keeps the list you already have."
+msgstr "Con consenso: il sito scarica la lista pubblicata e invia solo la versione del plugin. Ogni file viene confrontato con lo sha256 pubblicato prima di sostituire quello incluso, e un controllo fallito mantiene la lista che hai già."
+
+msgid "Plan and licence"
+msgstr "Piano e licenza"
+
+msgid "A licence key unlocks optional extras. It is verified on this site — nothing is sent anywhere, and spam protection works without a key."
+msgstr "Una chiave di licenza sblocca extra facoltativi. Viene verificata su questo sito — nulla viene inviato da nessuna parte e la protezione antispam funziona senza chiave."
+
+msgid "Licence key"
+msgstr "Chiave di licenza"
+
+msgid "No licence installed — the Free plan."
+msgstr "Nessuna licenza installata — piano Free."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Key accepted: %label%"
+msgstr "Chiave accettata: %label%"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "The key is not signed by this package (license-key.pub differs)"
+msgstr "La chiave non è firmata da questo pacchetto (license-key.pub è diverso)"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "The key was revoked or reissued"
+msgstr "La chiave è stata revocata o riemessa"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Save key"
+msgstr "Salva chiave"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Remove key"
+msgstr "Rimuovi chiave"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Removes the key from this site only: the site goes back to the Free plan and spam protection is unchanged. The key in your purchase email still works, and this does not cancel your subscription."
+msgstr "Rimuove la chiave solo da questo sito: il sito torna al piano Free e la protezione antispam resta invariata. La chiave nell’e-mail di acquisto resta valida e l’abbonamento non viene annullato."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "The key was removed from this site. You are on the Free plan; spam protection is unchanged."
+msgstr "La chiave è stata rimossa da questo sito. Sei sul piano Free; la protezione antispam resta invariata."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Free plan"
+msgstr "Piano Free"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Trial · %days% days left"
+msgstr "Prova · %days% giorni rimasti"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Pro · %plan%"
+msgstr "Pro · %plan%"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Pro · %plan% until %date%"
+msgstr "Pro · %plan% fino al %date%"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Pro · %plan% expired"
+msgstr "Pro · %plan% scaduto"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Pro · %plan% expired on %date%"
+msgstr "Pro · %plan% scaduto il %date%"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Licence revoked"
+msgstr "Licenza revocata"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Licence not valid"
+msgstr "Licenza non valida"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Plan"
+msgstr "Piano"
+
+msgid "That key is not valid. Check that you pasted all of it; the previous key, if any, was kept."
+msgstr "Questa chiave non è valida. Controlla di averla incollata per intero; la chiave precedente, se c’era, è stata mantenuta."
+
+msgid "The licence public key on this site is not the one this build was published with, so no key can be checked. Reinstall the plugin from the official archive."
+msgstr "Il file della chiave pubblica della licenza su questo sito non è quello con cui è stata pubblicata questa build, quindi nessuna chiave può essere verificata. Reinstalla il plugin dall'archivio ufficiale."
+
+msgid "Active: %plan% plan."
+msgstr "Attivo: piano %plan%."
+
+msgid "Trial: %plan% plan, %days% days left."
+msgstr "Prova: piano %plan%, %days% giorni rimasti."
+
+msgid "The 14-day trial has ended — the Free plan. Spam protection is unchanged."
+msgstr "La prova di 14 giorni è terminata — piano Free. La protezione antispam è invariata."
+
+msgid "Start the 14-day trial (no card, every extra included)"
+msgstr "Inizia la prova di 14 giorni (senza carta, tutti gli extra inclusi)"
+
+msgid "Expired: the %plan% plan is no longer active. Extras are off, spam protection is unchanged."
+msgstr "Scaduta: il piano %plan% non è più attivo. Gli extra sono spenti, la protezione antispam è invariata."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Email me before the licence expires (14 and 2 days before)"
+msgstr "Inviami un'e-mail prima della scadenza della licenza (14 e 2 giorni prima)"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Opt-in: the reminder is sent by this site to its administration address. Nothing is sent to the vendor."
+msgstr "Facoltativo: il promemoria viene inviato da questo sito al proprio indirizzo di amministrazione. Nulla viene inviato al fornitore."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Your %plan% licence expires in %days% days"
+msgstr "La tua licenza %plan% scade tra %days% giorni"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Hello,\n\nThe %plan% licence on this site expires on %date% — %left% days left.\n\nAfter that date the paid extras switch off. Spam protection keeps working exactly as it does now.\n\nThis reminder was sent by your own site because the box is ticked in Settings → Lean-AntiSpam."
+msgstr "Ciao,\n\nLa licenza %plan% su questo sito scade il %date% — mancano %left% giorni.\n\nDa quella data gli extra a pagamento si disattivano. La protezione antispam continua a funzionare come ora.\n\nQuesto promemoria è stato inviato dal tuo sito perché la casella è selezionata in Impostazioni → Lean-AntiSpam."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Active: %plan% plan until %date% (%left% days left)."
+msgstr "Attivo: piano %plan% fino al %date% (mancano %left% giorni)."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Sites left to activate: %remaining% of %sites%."
+msgstr "Siti ancora da attivare: %remaining% di %sites%."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Expired: the %plan% plan ended on %date%. Extras are off, spam protection is unchanged."
+msgstr "Scaduto: il piano %plan% è terminato il %date%. Gli extra sono disattivati, la protezione antispam non cambia."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Your %plan% licence expires on %date% — %left% days left."
+msgstr "La tua licenza %plan% scade il %date% — mancano %left% giorni."
+
+msgid "This key was refunded or revoked. Extras are off, spam protection is unchanged. If you bought it again, paste the new key."
+msgstr "Questa chiave è stata rimborsata o revocata. Gli extra sono spenti, la protezione antispam è invariata. Se l’hai ricomprata, incolla la nuova chiave."
+
+msgid "Dataset refresh: %recurrence%."
+msgstr "Aggiornamento dei dataset: %recurrence%."
+
+msgid "Sites: %used% of %limit%."
+msgstr "Siti: %used% di %limit%."
+
+msgid "Sites: %used% of %limit% — this network is over the licence budget. Extras stay on; nothing was switched off, because only the vendor can count your other installs."
+msgstr "Siti: %used% di %limit% — questa rete supera il budget della licenza. Gli extra restano attivi; nulla è stato spento, perché solo il fornitore può contare le tue altre installazioni."
+
+msgid "Recorded so far"
+msgstr "Registrato finora"
+
+msgid "Nothing recorded yet."
+msgstr "Ancora nulla registrato."
+
+msgid "Save changes"
+msgstr "Salva le modifiche"
+
+msgid "You are not allowed to change these settings."
+msgstr "Non puoi modificare queste impostazioni."
+
+msgid "Your submission was blocked as spam."
+msgstr "Il tuo invio è stato bloccato come spam."
+
+msgid "We could not verify this order. Please try again or contact us."
+msgstr "Non siamo riusciti a verificare questo ordine. Riprova o contattaci."
+
+msgid "You are not allowed to do that."
+msgstr "Non puoi farlo."
+
+msgid "That email address is not valid."
+msgstr "Quell’indirizzo email non è valido."
+
+msgid "Too many requests. Please try again in a minute."
+msgstr "Troppe richieste. Riprova tra un minuto."
+
+msgid "Too many login attempts from your address. Please wait a few minutes and try again."
+msgstr "Troppi tentativi di accesso dal tuo indirizzo. Attendi qualche minuto e riprova."
+
+msgid "Held for review by Lean-AntiSpam: score %score%. The reasons are in the decision log; approve or cancel the order as usual."
+msgstr "Trattenuto per revisione da Lean-AntiSpam: punteggio %score%. I motivi sono nel registro delle decisioni; approva o annulla l’ordine come al solito."
+
+msgid "You are not allowed to download the decision log."
+msgstr "Non puoi scaricare il registro delle decisioni."
+
+msgid "The CSV export is part of the extended retention plan. Nothing was lost: the log is still kept for the days shown on this screen."
+msgstr "L’esportazione CSV fa parte del piano con conservazione estesa. Nulla è andato perso: il registro è conservato per i giorni mostrati in questa schermata."
+
+msgid "Existing spam"
+msgstr "Spam esistente"
+
+msgid "Cleanup"
+msgstr "Pulizia"
+
+msgid "Check what was on this site before the plugin was installed. Nothing is changed here: this screen only lists what looks like spam and why."
+msgstr "Controlla cosa c’era su questo sito prima di installare il plugin. Qui nulla viene modificato: questa schermata elenca solo ciò che sembra spam e perché."
+
+msgid "Scanned %scanned%."
+msgstr "%scanned% controllati."
+
+msgid "About %total% rows in this history."
+msgstr "Circa %total% righe in questa cronologia."
+
+msgid "%blocked% look like spam."
+msgstr "%blocked% sembrano spam."
+
+msgid "Scan the next 100"
+msgstr "Controlla le prossime 100"
+
+msgid "Start over"
+msgstr "Ricomincia"
+
+msgid "Nothing scanned yet. Press the button above to read the first hundred rows."
+msgstr "Ancora nulla controllato. Premi il pulsante qui sopra per leggere le prime cento righe."
+
+msgid "Object"
+msgstr "Oggetto"
+
+msgid "Kind"
+msgstr "Tipo"
+
+msgid "Clean up what the scan found"
+msgstr "Pulisci ciò che il controllo ha trovato"
+
+msgid "%count% rows are waiting for a decision."
+msgstr "%count% righe attendono una decisione."
+
+msgid "Spam and trash are reversible: spam can be undone from the comments screen, trash waits in the WordPress trash. Delete is permanent."
+msgstr "Spam e cestino sono reversibili: lo spam si annulla dalla schermata dei commenti, il cestino attende in quello di WordPress. L’eliminazione è definitiva."
+
+msgid "Mark as spam"
+msgstr "Segna come spam"
+
+msgid "Move to trash"
+msgstr "Sposta nel cestino"
+
+msgid "Delete permanently"
+msgstr "Elimina definitivamente"
+
+msgid "Bulk cleanup is part of the Solo, Studio and Agency plans. Nothing was changed."
+msgstr "La pulizia massiva fa parte dei piani Solo, Studio e Agency. Nulla è cambiato."
+
+msgid "Plugin version"
+msgstr "Versione del plugin"
+
+msgid "Database schema"
+msgstr "Schema del database"
+
+msgid "Dataset files"
+msgstr "File dei dataset"
+
+msgid "Mode"
+msgstr "Modalità"
+
+msgid "On provider failure"
+msgstr "In caso di guasto del fornitore"
+
+msgid "Last decision"
+msgstr "Ultima decisione"
+
+msgid "Enforce"
+msgstr "Applica"
+
+msgid "Observe only (dry run)"
+msgstr "Solo osservazione (modalità di prova)"
+
+msgid "Lean-AntiSpam"
+msgstr "Lean-AntiSpam"
+
+msgid "Settings"
+msgstr "Impostazioni"
+
+msgid "Keep this site's history for a year"
+msgstr "Conserva la cronologia di questo sito per un anno"
+
+msgid "Lean-AntiSpam refused %count% submissions on this site in the last 30 days and keeps the reasons for 30 days. The paid add-on keeps them for a year, exports them as CSV, adds your own allow and deny lists, proof-of-work challenges and order scoring for WooCommerce."
+msgstr "Lean-AntiSpam ha rifiutato %count% invii su questo sito negli ultimi 30 giorni e conserva i motivi per 30 giorni. L’add-on a pagamento li conserva per un anno, li esporta in CSV e aggiunge le tue liste di autorizzazione e blocco, verifiche proof-of-work e valutazione degli ordini per WooCommerce."
+
+msgid "See what the add-on includes"
+msgstr "Scopri cosa include l’add-on"
+
+msgid "Do not show this again"
+msgstr "Non mostrare più"
+
+msgid "The stored licence key does not match this build's public key, so it cannot be verified. Paste a fresh key from your purchase email. Extras are off; spam protection is unchanged."
+msgstr "La chiave di licenza salvata non corrisponde alla chiave pubblica di questa build, quindi non può essere verificata. Incolla una chiave nuova dall'e-mail di acquisto. Le funzioni extra sono disattivate; la protezione antispam resta invariata."
+
+msgid "The reminder email could not be sent from this site (no sending address or the mailer refused). The notice on this screen still appears."
+msgstr "L'e-mail di promemoria non è stato inviato da questo sito (nessun indirizzo di invio o il mailer ha rifiutato). L'avviso su questa schermata compare comunque."
+
+msgid "The licence key on this site was refunded or revoked. Paid extras are off and spam protection keeps working. Paste a new key if you bought one again."
+msgstr "La chiave di licenza su questo sito è stata rimborsata o revocata. Le funzioni extra a pagamento sono disattivate e la protezione antispam continua a funzionare. Incolla una chiave nuova se ne hai acquistata un'altra."
+
+msgid "The 14-day trial has ended. Paid extras are off; spam protection and the decision log are unchanged."
+msgstr "La prova di 14 giorni è terminata. Le funzioni extra a pagamento sono disattivate; la protezione antispam e il registro delle decisioni restano invariati."
+
+msgid "This site no longer has a paid plan: the extras that came with it are off. Spam protection is unchanged."
+msgstr "Questo sito non ha più un piano a pagamento: le funzioni extra incluse sono disattivate. La protezione antispam resta invariata."
+
+msgid "That scan result has expired. Run the scan again to clean up what it found."
+msgstr "Quel risultato della scansione è scaduto. Esegui di nuovo la scansione per ripulire ciò che ha trovato."
+
+msgid "Cleanup finished: %count% rows changed."
+msgstr "Pulizia completata: %count% righe modificate."
+
+msgid "Protection"
+msgstr "Protezione"
+
+msgid "Blocking before the page loads"
+msgstr "Protezione prima del caricamento della pagina"
+
+msgid "Data & privacy"
+msgstr "Dati e privacy"
+
+msgid "Verified locally"
+msgstr "Verificato localmente"
+
+msgid "Undo and block author"
+msgstr "Annulla e blocca l’autore"
+
+msgid "State"
+msgstr "Stato"
+
+msgid "The policy applies"
+msgstr "La politica si applica"
+
+msgid "Off — blocking before the page loads runs on the plugin defaults only."
+msgstr "Disattivato — la protezione prima del caricamento della pagina funziona solo con i valori predefiniti del plugin."
+
+msgid "Hard mode"
+msgstr "Modalità rigorosa"
+
+msgid "A spent window also refuses safe methods (GET and HEAD). A fresh address is never touched."
+msgstr "Una finestra esaurita rifiuta anche i metodi sicuri (GET e HEAD). Un indirizzo nuovo non viene mai toccato."
+
+msgid "On"
+msgstr "Attivo"
+
+msgid "Off"
+msgstr "Disattivo"
+
+msgid "Path, for example /checkout"
+msgstr "Percorso, per esempio /checkout"
+
+msgid "requests"
+msgstr "richieste"
+
+msgid "s"
+msgstr "s"
+
+msgid "Addresses we always refuse (max %max%)"
+msgstr "Indirizzi a cui rifiutiamo sempre l'accesso (max %max%)"
+
+msgid "Addresses we always trust (max %max%)"
+msgstr "Indirizzi di cui ci fidiamo sempre (max %max%)"
+
+msgid "Add address or CIDR"
+msgstr "Aggiungi indirizzo o CIDR"
+
+msgid "Bots (max %max% per list)"
+msgstr "Bot (max %max% per elenco)"
+
+msgid "Refuse"
+msgstr "Rifiuta"
+
+msgid "Exempt from counters"
+msgstr "Escludi dai contatori"
+
+msgid "Add marker"
+msgstr "Aggiungi marcatore"
+
+msgid "Advanced: JSON document"
+msgstr "Avanzate: documento JSON"
+
+msgid "The same document the command line and git carry. An edit here wins over the fields above, and unknown fields are refused."
+msgstr "Lo stesso documento che muovono la riga di comando e git. Una modifica qui prevale sui campi sopra, e i campi sconosciuti vengono rifiutati."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Now"
+msgstr "Adesso"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Working"
+msgstr "In funzione"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Observing only (nothing is blocked)"
+msgstr "Solo osservazione (nulla viene bloccato)"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Waiting for the first decision"
+msgstr "In attesa della prima decisione"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "No decision yet"
+msgstr "Nessuna decisione finora"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Allowed"
+msgstr "Consentito"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Held for review"
+msgstr "Trattenuto per revisione"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Blocked"
+msgstr "Bloccato"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Challenged"
+msgstr "Sfida"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "In the last %days% days"
+msgstr "Negli ultimi %days% giorni"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Bots refused before the page was built"
+msgstr "Bot rifiutati prima della costruzione della pagina"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Submissions refused"
+msgstr "Invii rifiutati"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Held for manual review"
+msgstr "Trattenuti per revisione manuale"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Passed to the fallback plan"
+msgstr "Passati al piano di riserva"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "The first row comes from blocking before the page loads; the rest come from the decision log. Window: %days% days."
+msgstr "La prima riga arriva dalla protezione prima del caricamento della pagina; il resto dal registro delle decisioni. Finestra: %days% giorni."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Technical details"
+msgstr "Dettagli tecnici"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Exact: every request is counted (this host has an object cache)."
+msgstr "Esatto: ogni richiesta viene contata (questo host ha una cache di oggetti)."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Sampled: this host has no object cache, so the counters are estimates."
+msgstr "Campionato: questo host non ha una cache di oggetti, quindi i contatori sono stime."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Log kept for %window% days (plan ceiling %ceiling% days; Pro keeps %pro%)."
+msgstr "Registro conservato %window% giorni (tetto del piano %ceiling% giorni; Pro: %pro% giorni)."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Your paid plan ended on %lapsed%. Records older than 30 days will be deleted on %purge%."
+msgstr "Il tuo piano a pagamento è terminato il %lapsed%. I record più vecchi di 30 giorni saranno eliminati il %purge%."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Download the CSV now"
+msgstr "Scarica il CSV adesso"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Mark as spam is reversible: the comment can be approved again in Comments."
+msgstr "«Segna come spam» è reversibile: il commento può essere approvato di nuovo in Commenti."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Move to trash is reversible until WordPress empties the trash (%days% days)."
+msgstr "«Sposta nel cestino» è reversibile finché WordPress non svuota il cestino (%days% giorni)."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Delete permanently cannot be undone: %count% rows are deleted for good."
+msgstr "«Elimina definitivamente» non è reversibile: %count% righe verranno cancellate."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "External services"
+msgstr "Servizi esterni"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Settings sections"
+msgstr "Sezioni delle impostazioni"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Score 0 to 100: %at_block% and above blocks, %at_challenge% and above asks for a challenge, %at_review% and above holds for review."
+msgstr "Punteggio da 0 a 100: da %at_block% blocco, da %at_challenge% una sfida, da %at_review% revisione."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Kept for up to %ceiling% days. Next purge: %next%."
+msgstr "Conservato fino a %ceiling% giorni. Prossima pulizia: %next%."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "What is counted, and by whom"
+msgstr "Cosa viene contato e chi lo vede"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Your plan settings were saved."
+msgstr "Le impostazioni del piano sono state salvate."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Pro"
+msgstr "Pro"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Status"
+msgstr "Stato"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "What this site is doing right now, and what is stored here."
+msgstr "Cosa sta facendo questo sito in questo momento e cosa viene conservato qui."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Status sections"
+msgstr "Sezioni dello stato"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Data"
+msgstr "Dati"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Last 20 decisions"
+msgstr "Le ultime 20 decisioni"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "All decisions"
+msgstr "Tutte le decisioni"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "What to do if…"
+msgstr "Cosa fare se…"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Observe mode is on: %count% submissions would have been refused. Turn it off on the Protection card."
+msgstr "La modalità osservazione è attiva: %count% invii sarebbero stati rifiutati. Disattivala sulla scheda \"Protezione\"."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Nothing needs doing right now."
+msgstr "Al momento non c’è nulla da fare."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Open the Protection settings"
+msgstr "Apri le impostazioni di protezione"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "What is stored on this site"
+msgstr "Cosa viene conservato su questo sito"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Decision log: %rows% rows, kept for %days% days; next purge %next%."
+msgstr "Registro delle decisioni: %rows% righe, conservato %days% giorni; prossima pulizia %next%."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Suppressions: %count%."
+msgstr "Soppressioni: %count%."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "History scan candidates: %count%."
+msgstr "Candidati della scansione dello storico: %count%."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Custom list patterns: %count%."
+msgstr "Pattern delle liste personalizzate: %count%."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Dataset files: %count%."
+msgstr "File dei set di dati: %count%."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Usage counters: %state%."
+msgstr "Contatori di utilizzo: %state%."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "on"
+msgstr "attivi"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "off"
+msgstr "spenti"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Dataset versions you can restore"
+msgstr "Versioni dei set di dati che puoi ripristinare"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Restore the previous version"
+msgstr "Ripristina la versione precedente"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "The previous dataset version has been restored."
+msgstr "La versione precedente del set di dati è stata ripristinata."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "The previous dataset version could not be restored."
+msgstr "Non è stato possibile ripristinare la versione precedente del set di dati."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "All data stored by Lean-AntiSpam on this site has been deleted."
+msgstr "Tutti i dati conservati da Lean-AntiSpam su questo sito sono stati eliminati."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Delete everything"
+msgstr "Elimina tutto"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Deleting removes the log, suppressions, scan candidates, custom lists and dataset history. Only your own backup can bring that back — download a backup first."
+msgstr "L’eliminazione cancella registro, soppressioni, candidati della scansione, liste personalizzate e storico dei set di dati. Solo un tuo backup può riportarli indietro: scarica prima il backup."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Delete all data now"
+msgstr "Elimina tutti i dati ora"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "This cannot be undone. Delete every row this plugin stored on this site?"
+msgstr "Questa operazione non può essere annullata. Eliminare tutte le righe che questo plugin ha conservato su questo sito?"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Your plan"
+msgstr "Il tuo piano"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "The licence key, your plan, and what each plan includes."
+msgstr "La chiave di licenza, il tuo piano e cosa include ogni piano."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "What each plan includes"
+msgstr "Cosa include ogni piano"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Feature"
+msgstr "Funzione"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "This site: %plan%."
+msgstr "Questo sito: %plan%."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Buy or renew"
+msgstr "Acquista o rinnova"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Custom allow and deny lists"
+msgstr "Liste personalizzate di consentiti e bloccati"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Log summary and analytics"
+msgstr "Riepilogo e analisi del registro"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Proof-of-work challenge"
+msgstr "Sfida proof-of-work"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "WooCommerce order scoring"
+msgstr "Valutazione degli ordini WooCommerce"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Log kept for 365 days and CSV export"
+msgstr "Registro conservato 365 giorni ed esportazione CSV"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Suppression workflow"
+msgstr "Flusso di soppressione"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Hourly dataset refresh"
+msgstr "Aggiornamento orario dei set di dati"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Repeat-offender ledger"
+msgstr "Registro dei recidivi"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Content hash blocklist"
+msgstr "Lista di blocco per hash del contenuto"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Policy as a file: export and import"
+msgstr "Politica come file: esportazione e importazione"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Bulk cleanup of old comments"
+msgstr "Pulizia in blocco dei vecchi commenti"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Email audit"
+msgstr "Audit delle email"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Rules for blocking before the page loads"
+msgstr "Regole di protezione prima del caricamento della pagina"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Trusted author badge and undo"
+msgstr "Badge per autore affidabile e annullamento"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "What does it give me: %feature%"
+msgstr "Che cosa mi dà: %feature%"
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Your own allow and deny lists: emails, domains, IP addresses, user agents and wildcards, with CSV import. A match is settled before any detector runs — up to 500 entries on Solo, no cap on Studio and Agency."
+msgstr "Le tue liste di autorizzazione e blocco: email, domini, indirizzi IP, user agent e wildcard, con importazione CSV. Una corrispondenza viene decisa prima che qualunque rilevatore parta — fino a 500 voci su Solo, senza limite su Studio e Agency."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "A summary above the decision log: the most frequent reasons and detectors, and a daily trend, counted from the rows the plugin already writes. No new table, nothing leaves the site."
+msgstr "Un riepilogo sopra il registro delle decisioni: i motivi e i rilevatori più frequenti e un andamento giornaliero, contati dalle righe che il plugin già scrive. Nessuna tabella nuova, nulla esce dal sito."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Instead of blocking a suspicious submission, the browser solves a small puzzle: the visitor notices nothing, while a spam script pays processor time for every attempt. Works with no Google and no network call."
+msgstr "Invece di bloccare un invio sospetto, il browser risolve un piccolo enigma: il visitatore non se ne accorge, mentre uno script di spam paga tempo di CPU per ogni tentativo. Funziona senza Google e senza chiamate di rete."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Orders are scored on the same signals — velocity, a one-off email address, a first order over 500 — and a suspicious one is put on hold, never failed, so a real customer does not lose the order."
+msgstr "Gli ordini vengono valutati sugli stessi segnali — velocità, un indirizzo email usa e getta, un primo ordine sopra 500 — e uno sospetto viene messo in attesa, mai fallito, così un cliente reale non perde l’ordine."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "The decision log is kept for 365 days instead of 30, and the whole year can be exported as CSV. Same table, a longer retention ceiling."
+msgstr "Il registro delle decisioni è conservato per 365 giorni invece di 30, e l’intero anno si può esportare in CSV. Stessa tabella, limite di conservazione più lungo."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "One click in the decision log adds the sender to a suppression list, and the plugin never decides about them again — the address stops reaching the detectors at all."
+msgstr "Un clic nel registro delle decisioni aggiunge il mittente a una lista di soppressione e il plugin non decide mai più su di lui — l’indirizzo non arriva più ai rilevatori."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Datasets refresh hourly instead of daily, over the same opt-in channel. Nothing about the site is sent; the plugin just downloads a newer signed list more often."
+msgstr "I set di dati si aggiornano ogni ora invece che ogni giorno, sullo stesso canale opt-in. Nulla del sito viene inviato; il plugin scarica solo più spesso una lista firmata più recente."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "A sender who keeps coming back is escalated: the third strike sends a submission to review, the fifth blocks it. Counted from the log the plugin already keeps."
+msgstr "Un mittente che continua a tornare viene escalato: al terzo richiamo l’invio va in revisione, al quinto viene bloccato. Contato dal registro che il plugin già tiene."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Texts of a campaign that has already been seen are blocked by a fingerprint of their content. The text itself is never stored, so no personal data is kept."
+msgstr "I testi di una campagna già vista vengono bloccati tramite un’impronta del loro contenuto. Il testo in sé non viene mai salvato, quindi non restano dati personali."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "The whole policy — thresholds, lists and the rules for blocking before the page loads — as one JSON document: export it on one site, import it on the next with wp antispam policy, keep it in Git."
+msgstr "L’intera politica — soglie, liste e regole di protezione prima del caricamento della pagina — in un unico documento JSON: esportala su un sito, importala sul successivo con wp antispam policy, tienila in Git."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "A scan over the comments already on the site shows what the plugin would have blocked, then removes it in batches of 100. Trash is an undo; deleting for good needs an explicit flag."
+msgstr "Una scansione dei commenti già presenti sul sito mostra cosa il plugin avrebbe bloccato e li rimuove a lotti di 100. Il cestino è un annulla; eliminare definitivamente richiede un flag esplicito."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "A walk over the addresses the site already has (users, subscribers, comments): how many sit on a dead domain and which domains are worst. Read-only — it deletes nothing."
+msgstr "Una passata sugli indirizzi che il sito già possiede (utenti, iscritti, commenti): quanti stanno su un dominio morto e quali domini sono i peggiori. Sola lettura — non cancella nulla."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Rules for blocking before the page loads: per-route windows, your own CIDR rules, a crawler policy and a strict mode, in the same policy document that wp antispam policy moves between sites."
+msgstr "Regole di protezione prima del caricamento della pagina: finestre per rotta, le tue regole CIDR, una politica per i crawler e una modalità rigorosa, nello stesso documento di politica che wp antispam policy sposta tra i siti."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "A badge in the comments list for a comment the plugin approved because the author is known, and one click to undo it and put the address on the deny list. The rule itself is free."
+msgstr "Un badge nell’elenco dei commenti per un commento che il plugin ha approvato perché l’autore è noto, e un clic per annullarlo e mettere l’indirizzo nella lista di blocco. La regola in sé è gratuita."
+
+#: src/Platform/WordPress/Support/TranslationKeys.php
+msgid "Manage plan"
+msgstr "Gestisci il piano"
+
+msgid "Limits per route, addresses you always refuse or always trust, and crawlers you keep out — applied before the page is built. Leave everything empty to use the plugin defaults; the same document travels through wp antispam policy export and import."
+msgstr "Limiti per route, indirizzi a cui rifiuti o di cui ti fidi sempre, e crawler che tieni fuori — applicati prima che la pagina venga costruita. Lascia tutto vuoto per usare i valori predefiniti del plugin; lo stesso documento viaggia con wp antispam policy export e import."
+
+msgid "That policy was not applied: the previous one is still in force."
+msgstr "Quella politica non è stata applicata: la precedente è ancora in vigore."
+
+msgid "Nothing to add: the field is empty."
+msgstr "Niente da aggiungere: il campo è vuoto."
+
+msgid "Request limits per route (max %max%)"
+msgstr "Limiti di richieste per route (max %max%)"
+
+msgid "New route"
+msgstr "Nuova route"
+
+msgid "Path"
+msgstr "Percorso"
+
+msgid "Requests"
+msgstr "Richieste"
+
+msgid "Seconds"
+msgstr "Secondi"
+
+msgid "Fill in the new route and press + to add it."
+msgstr "Compila la nuova route e premi + per aggiungerla."
+
+msgid "A trailing * matches a prefix: /checkout* also covers /checkout-thanks."
+msgstr "Un * finale indica un prefisso: /checkout* copre anche /checkout-thanks."
+
+msgid "Rule %n%"
+msgstr "Regola %n%"
+
+msgid "Rule %n% needs a path, requests and seconds — or clear the whole row."
+msgstr "La regola %n% richiede un percorso, richieste e secondi — oppure svuota l'intera riga."
+
+msgid "No route rules yet — the plugin defaults apply."
+msgstr "Ancora nessuna regola di route — valgono i valori predefiniti del plugin."
+
+msgid "The list is empty."
+msgstr "L'elenco è vuoto."
+
+msgid "Reset to the plugin defaults…"
+msgstr "Ripristina i valori predefiniti del plugin…"
+
+msgid "Removes route rules: %routes%, addresses: %ips%, bot markers: %bots%. The plugin defaults apply afterwards; git or wp antispam policy import can bring the document back."
+msgstr "Rimuove regole di route: %routes%, indirizzi: %ips%, marcatori di bot: %bots%. Poi valgono i valori predefiniti del plugin; git o wp antispam policy import possono riportare indietro il documento."
+
+msgid "Yes, reset"
+msgstr "Sì, ripristina"
+
+msgid "Reset: the plugin defaults are in effect now."
+msgstr "Ripristinato: ora valgono i valori predefiniti del plugin."
+
+msgid "Add route"
+msgstr "Aggiungi route"
+
+msgid "A trusted address is exempt from the counters and from your own rules — never from the signed list. Press + after typing; several addresses may be pasted at once, separated by a comma."
+msgstr "Un indirizzo fidato è esente dai contatori e dalle tue regole — mai dall'elenco firmato. Premi + dopo aver digitato; più indirizzi possono essere incollati insieme, separati da una virgola."
+
+msgid "Remove and save"
+msgstr "Rimuovi e salva"
+
+msgid "Remove %name%"
+msgstr "Rimuovi %name%"
+
+msgid "The advanced document is not valid JSON."
+msgstr "Il documento avanzato non è un JSON valido."
+
+msgid "The advanced document has a field this version does not know."
+msgstr "Il documento avanzato contiene un campo che questa versione non conosce."
+
+msgid "The routes are not a list of rules."
+msgstr "Le route non sono un elenco di regole."
+
+msgid "There are too many route rules."
+msgstr "Ci sono troppe regole di route."
+
+msgid "A route is not a rule with a path, requests and seconds."
+msgstr "Una route non è una regola con percorso, richieste e secondi."
+
+msgid "A route path must start with / and be at most 191 characters."
+msgstr "Un percorso di route deve iniziare con / e avere al massimo 191 caratteri."
+
+msgid "The number of requests must be between 1 and 1000."
+msgstr "Il numero di richieste deve essere compreso tra 1 e 1000."
+
+msgid "The window must be between 1 and 3600 seconds."
+msgstr "La finestra deve essere compresa tra 1 e 3600 secondi."
+
+msgid "The addresses are not a list."
+msgstr "Gli indirizzi non sono un elenco."
+
+msgid "There are too many addresses."
+msgstr "Ci sono troppi indirizzi."
+
+msgid "An address must be an IP address or a CIDR block, for example 203.0.113.0/24."
+msgstr "Un indirizzo deve essere un indirizzo IP o un blocco CIDR, ad esempio 203.0.113.0/24."
+
+msgid "The bot lists are not lists."
+msgstr "Gli elenchi di bot non sono elenchi."
+
+msgid "There are too many bot markers."
+msgstr "Ci sono troppi marcatori di bot."
+
+msgid "A bot marker is 2 to 32 lowercase letters, digits or hyphens."
+msgstr "Un marcatore di bot è di 2 a 32 lettere minuscole, cifre o trattini."
+
+msgid "The policy could not be parsed."
+msgstr "Non è stato possibile analizzare la politica."
+
+msgid "This scan found nothing that looks like spam."
+msgstr "Questa scansione non ha trovato nulla che sembri spam."
+
+msgid "Saved."
+msgstr "Salvato."
+
+msgid "Deleted."
+msgstr "Eliminato."
+
+msgid "Added."
+msgstr "Aggiunto."
+
+msgid "Imported."
+msgstr "Importato."
+
+msgid "Plan saved."
+msgstr "Piano salvato."
+
+msgid "Dataset restored."
+msgstr "Set di dati ripristinato."
+
+msgid "Cleanup finished: %count% removed."
+msgstr "Pulizia completata: %count% rimossi."
+
+msgid "Scan finished."
+msgstr "Scansione completata."
+
+msgid "Something went wrong. Nothing was changed."
+msgstr "Qualcosa è andato storto. Nulla è stato modificato."
+
+msgid "Saving…"
+msgstr "Salvataggio…"
+
+msgid "Dismiss"
+msgstr "Chiudi"
+
+msgid "Delete permanently?"
+msgstr "Eliminare definitivamente?"
+
+msgid "This cannot be undone."
+msgstr "Questa azione non può essere annullata."
+
+msgid "Delete"
+msgstr "Elimina"
+
+msgid "Cancel"
+msgstr "Annulla"
+
+msgid "Backup and restore"
+msgstr "Backup e ripristino"
+
+msgid "One JSON file with everything this plugin stores on this site: the settings, the decision log, suppressions, scan candidates and your own lists. Licence keys and API keys are never written to the file."
+msgstr "Un file JSON con tutto ciò che questo plugin salva su questo sito: le impostazioni, il registro delle decisioni, le soppressioni, i candidati della scansione e le tue liste. Le chiavi di licenza e le chiavi API non vengono mai scritte nel file."
+
+msgid "Download the backup (JSON)"
+msgstr "Scarica il backup (JSON)"
+
+msgid "Download the copy saved before the last restore"
+msgstr "Scarica la copia salvata prima dell’ultimo ripristino"
+
+msgid "Restore from a backup"
+msgstr "Ripristina da un backup"
+
+msgid "Replaces the settings and tables with what the file holds. The current state is saved first, so the restore can be undone from this card."
+msgstr "Sostituisce impostazioni e tabelle con il contenuto del file. Lo stato attuale viene salvato prima, quindi il ripristino può essere annullato da questa scheda."
+
+msgid "Backup file (JSON)"
+msgstr "File di backup (JSON)"
+
+msgid "Backup restored: %rows% rows and %options% settings."
+msgstr "Backup ripristinato: %rows% righe e %options% impostazioni."
+
+msgid "The backup was not restored: %reason%."
+msgstr "Il backup non è stato ripristinato: %reason%."
+
+msgid "it is not a Lean-AntiSpam backup file"
+msgstr "non è un file di backup di Lean-AntiSpam"
+
+msgid "it was written by a newer version of the plugin"
+msgstr "è stato scritto da una versione più recente del plugin"
+
+msgid "the file was not uploaded"
+msgstr "il file non è stato caricato"
+
+msgid "There is no copy from before a restore."
+msgstr "Non c’è alcuna copia precedente a un ripristino."
+
+msgid "Some tables were cut when the backup was written, so the oldest rows are not in the file."
+msgstr "Alcune tabelle sono state troncate durante la scrittura del backup, quindi le righe più vecchie non sono nel file."
+
+msgid "Backups are part of the paid plans: the file holds the log and the settings of a site that keeps them longer than 30 days."
+msgstr "I backup fanno parte dei piani a pagamento: il file contiene il registro e le impostazioni di un sito che li conserva per più di 30 giorni."
